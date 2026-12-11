@@ -238,7 +238,7 @@ a[data-dial]{cursor:pointer;-webkit-tap-highlight-color:rgba(235,164,31,.35)}
 </div></nav>
 <script>window.I18N_DEFAULT="th";   // เปิดครั้งแรกเป็นภาษาไทย (กด EN เปลี่ยนได้ ระบบจำไว้)
 // ?solo=1 = เปิดหน้าเดียวจากริชเมนู (เช่น ใบเสนอราคาจากบัญชีฝ่ายขาย) ไม่แสดงแถบเมนูด้านล่าง
-if(/[?&]solo=1\b/.test(location.search)) document.documentElement.classList.add("solo");</script>
+try{ if(/[?&]solo=1\b/.test(decodeURIComponent(location.search+location.hash))) document.documentElement.classList.add("solo"); }catch(_){}   // ใน LINE ค่ามาแบบเข้ารหัส (liff.state)</script>
 <style>.solo .nav{display:none}.solo main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}</style>
 
 <script>
