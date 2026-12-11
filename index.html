@@ -782,6 +782,10 @@ async function mock(action,p){
 
 /* ============ Boot & router ============ */
 async function boot(){
+  // ลิงก์เดียวใช้ได้ทุกที่ (คอม / เบราว์เซอร์ / LINE): ถ้าเปิดจากเบราว์เซอร์ในแอป LINE บนมือถือ (ยังไม่ใช่ MINI App) ส่งต่อไปเปิดเป็น MINI App
+  try{ const ua=navigator.userAgent||"", q=location.search+location.hash;
+    if(!DEMO&&CONFIG.LIFF_ID&&/\bLine\//i.test(ua)&&/Android|iPhone|iPad|iPod/i.test(ua)&&!/LIFF/i.test(ua)&&!/liff\.state|liffClientId|liffRedirectUri|env=dev/.test(q)&&!sessionStorage.getItem("ats_to_mini")){
+      sessionStorage.setItem("ats_to_mini","1"); location.replace("https://miniapp.line.me/"+CONFIG.LIFF_ID+location.search+location.hash); return; } }catch(_){}
   try{
     // เปิดในแอป LINE = ล็อกอินด้วย LINE · เปิดจากเว็บเบราว์เซอร์ (คอม/มือถือ) = ใช้แบบผู้เยี่ยมชม ไม่ต้องล็อกอิน
     const inLine=/\bLine\//i.test(navigator.userAgent)||/liff\.state|liffClientId/.test(location.search);
