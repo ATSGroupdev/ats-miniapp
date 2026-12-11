@@ -606,7 +606,7 @@ I18N.start();
 <script>
 /* ============ ตั้งค่า (ทีมไอทีแก้เฉพาะส่วนนี้) ============ */
 const CONFIG = {
-  LIFF_ID: "2013126985-Ip5CKdn1",            // จาก LINE Developers Console
+  LIFF_ID: "2013126987-n3KVB4ry", LIFF_ID_DEV: "2013126985-Ip5CKdn1",            // จาก LINE Developers Console
   API_URL: "https://script.google.com/macros/s/AKfycbzytTsaQAo9PBA47cgAD7KIky5wSnI_U5ruFn6n9RCAMQXgE57S8Vur4JVCyG_G0-xx/exec",  // URL Web App ของ Apps Script (Code.gs)
   LIFF_SDK: "https://static.line-scdn.net/liff/edge/versions/2.31.2/sdk.js", // ต้อง 2.31.1 ขึ้นไป
   SOCIAL: { facebook:"#", line:"#", instagram:"#" },   // ใส่ลิงก์จริง
@@ -783,7 +783,7 @@ async function boot(){
     const inLine=/\bLine\//i.test(navigator.userAgent)||/liff\.state|liffClientId/.test(location.search);
     S.web=!DEMO&&!(CONFIG.LIFF_ID&&inLine);
     if(CONFIG.LIFF_ID&&inLine){
-      await loadScript(CONFIG.LIFF_SDK); await liff.init({liffId:CONFIG.LIFF_ID});
+      await loadScript(CONFIG.LIFF_SDK); await liff.init({liffId:(/[?&]env=dev\b/.test(location.search)&&CONFIG.LIFF_ID_DEV)||CONFIG.LIFF_ID});
       if(!liff.isLoggedIn()){liff.login();return;}
       S.profile=await liff.getProfile(); S.idToken=liff.getIDToken();
     } else if(S.web){ S.profile={displayName:""}; S.linked=false; }
