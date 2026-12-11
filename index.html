@@ -779,13 +779,18 @@ async function mock(action,p){
 /* ============ Boot & router ============ */
 async function boot(){
   try{
-    if(CONFIG.LIFF_ID){
+    // เปิดในแอป LINE = ล็อกอินด้วย LINE · เปิดจากเว็บเบราว์เซอร์ (คอม/มือถือ) = ใช้แบบผู้เยี่ยมชม ไม่ต้องล็อกอิน
+    const inLine=/\bLine\//i.test(navigator.userAgent)||/liff\.state|liffClientId/.test(location.search);
+    S.web=!DEMO&&!(CONFIG.LIFF_ID&&inLine);
+    if(CONFIG.LIFF_ID&&inLine){
       await loadScript(CONFIG.LIFF_SDK); await liff.init({liffId:CONFIG.LIFF_ID});
       if(!liff.isLoggedIn()){liff.login();return;}
       S.profile=await liff.getProfile(); S.idToken=liff.getIDToken();
-    } else { S.profile={displayName:""}; S.linked=true; document.body.insertAdjacentHTML("beforeend",'<span class="demo">โหมดตัวอย่าง</span>'); }
+    } else if(S.web){ S.profile={displayName:""}; S.linked=false; }
+    else { S.profile={displayName:""}; S.linked=true; document.body.insertAdjacentHTML("beforeend",'<span class="demo">โหมดตัวอย่าง</span>'); }
     if(!DEMO){ try{ applyConfig(await api("config")); }catch(_){ /* ใช้ค่าเริ่มต้นในไฟล์ถ้าดึงไม่ได้ */ } }
-    const me=await api("me"); S.linked=me.linked; S.customer=me.customer; S.jobs=me.jobs||[];
+    if(S.web){ S.customer=null; S.jobs=[]; }
+    else { const me=await api("me"); S.linked=me.linked; S.customer=me.customer; S.jobs=me.jobs||[]; }
   }catch(e){ render(`<div class="err">${esc(e.message)}</div>`); return; }
   // รองรับลิงก์จากริชเมนูแบบ ?page=track (ปลอดภัยกว่า # เมื่อเปิดผ่าน LIFF)
   const pg=new URLSearchParams(location.search).get("page");
@@ -949,7 +954,7 @@ function viewIssue(){
     if(!f.jobNo.trim()) return "กรอกเลขที่ INVOICE";
     if(!f.category) return "เลือกหัวข้อปัญหาที่พบ";
     if(!f.phone.trim()) return "กรอกเบอร์ติดต่อกลับ";
-    f.name=S.profile?.displayName||S.customer?.customerName||"ลูกค้า LINE";
+    f.name=S.profile?.displayName||S.customer?.customerName||(S.web?"ลูกค้า (เว็บไซต์)":"ลูกค้า LINE");
   });
 }
 function drawPhotos(){
