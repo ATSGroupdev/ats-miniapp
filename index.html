@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATS Cross Border</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDF1E3; --card:#FFFFFF; --ink:#1A1A1A; --muted:#707070; --red:#9E1B14; --red-ink:#FFFFFF;
+  --amber:#EBA41F; --gold:#FFB400; --gold-ink:#1A1A1A; --soft:#F2F2F2; --tcard:#A3A09C; --tcard-ink:#FFFFFF;
+  --hero:#EBA41F; --chip:#FFFFFF;
+  --font:"Kanit","Noto Sans Thai","Leelawadee UI","Thonburi",system-ui,sans-serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1D1611; --card:#2A211A; --ink:#F5ECE3; --muted:#BDB0A4; --red:#C9362C; --amber:#E9A82E; --gold:#FFBE2E;
+  --soft:#3A3028; --tcard:#4B4540; --hero:#7A520E; --chip:#2A211A; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#1D1611; --card:#2A211A; --ink:#F5ECE3; --muted:#BDB0A4; --red:#C9362C; --amber:#E9A82E; --gold:#FFBE2E;
+  --soft:#3A3028; --tcard:#4B4540; --hero:#7A520E; --chip:#2A211A; color-scheme:dark;}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:20px 16px calc(92px + env(safe-area-inset-bottom,0px))}
+.grid{display:grid;gap:18px}
+@media (min-width:880px){.grid.two{grid-template-columns:1fr 1fr;align-items:start}.grid.fb{grid-template-columns:1.6fr 1fr;align-items:start}}
+
+/* title pill */
+.tpill{display:inline-flex;align-items:center;gap:14px;background:var(--red);color:var(--red-ink);border-radius:999px;padding:8px 26px 8px 8px;margin:4px 0 18px;max-width:100%}
+.tpill img{width:58px;height:58px;border-radius:50%;background:#fff;flex:none}
+.tpill h1{margin:0;font-size:clamp(20px,4.6vw,32px);font-weight:700;line-height:1.15}
+.tpill.plain{padding:6px 28px}
+.logo-dot{width:44px;height:44px;border-radius:50%;background:#fff}
+
+/* cards & fields */
+.card{background:var(--card);border:2px solid var(--amber);border-radius:28px;padding:22px}
+.card h2{margin:0 0 14px;font-size:20px;font-weight:700;line-height:1.3;display:flex;align-items:center;gap:10px}
+.num{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-size:15px;font-weight:700;flex:none}
+.req{color:var(--red)}
+.field,select.field,textarea.field{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--amber);border-radius:999px;padding:12px 22px;appearance:none}
+textarea.field{border-radius:22px;min-height:150px;resize:vertical}
+select.field{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 26px) 52%,calc(100% - 20px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
+.field::placeholder{color:var(--muted)}
+.field:focus{outline:none;box-shadow:0 0 0 4px rgba(235,164,31,.3)}
+.field.grey{background:var(--soft);border-color:var(--soft)}
+.iconfield{position:relative}
+.iconfield svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted)}
+.iconfield .field{padding-left:52px}
+.row{display:grid;gap:14px}
+@media (min-width:560px){.row.c2{grid-template-columns:1fr 1fr}}
+.stack>*+*{margin-top:14px}
+.btn{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:18px;border:0;border-radius:999px;padding:15px 20px;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);color:var(--gold-ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.light{background:var(--soft);color:var(--ink);font-size:16px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn.sm{width:auto;font-size:16px;padding:11px 24px}
+.note{font-size:14px;color:var(--muted)}
+.err{background:#FBE3E1;color:#8A1610;border-radius:16px;padding:10px 16px;font-size:15px;margin-top:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--red);flex:none}
+
+/* tracking */
+.search{display:flex;gap:10px}
+.search .field{flex:1;min-width:0}
+.mine{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:14px;color:var(--muted)}
+.mine button{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+.tcard{background:var(--tcard);color:var(--tcard-ink);border-radius:28px;padding:24px 28px}
+.tcard .lbl{font-weight:700;font-size:18px}
+.tcard .no{font-weight:700;font-size:28px;color:var(--ink);margin-bottom:14px;border-bottom:2px solid rgba(255,255,255,.8);padding-bottom:14px}
+:root[data-theme="dark"] .tcard .no{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tcard .no{color:#fff}}
+.leg{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;align-items:center;text-align:center}
+.leg .cc{color:var(--red);font-weight:700;font-size:20px;line-height:1.1}
+:root[data-theme="dark"] .leg .cc,:root[data-theme="dark"] .leg .end{color:#FFC9A8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .leg .cc,:root:not([data-theme="light"]) .leg .end{color:#FFC9A8}}
+.leg .city{font-weight:700;font-size:19px;line-height:1.2}
+.leg .end{color:var(--red);font-weight:600;font-size:15px}
+.bar{height:16px;background:#fff;border-radius:999px;overflow:hidden;margin:0 auto 6px;max-width:150px}
+.bar i{display:block;height:100%;background:var(--amber);border-radius:999px}
+.leg .truck{font-size:14px;font-weight:600;line-height:1.35}
+.tk{display:grid;gap:18px;max-width:780px;margin:0 auto}
+.field.grey{background:#EFEFEF;border-color:#C9C9C9}
+.invchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;font-size:13px;color:var(--muted)}
+.invchips button{font:inherit;font-size:12px;font-weight:700;color:#7A4A00;background:#FFF3C4;border:1px solid #F3D46B;border-radius:999px;padding:3px 12px;cursor:pointer;min-height:28px}
+.tk .leg{grid-template-columns:minmax(0,auto) minmax(110px,1fr) minmax(0,auto);gap:14px}
+.tk .bar{max-width:none}
+.ihead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ihead .tpill{margin:0}
+.xbtn{flex:none;width:52px;height:52px;border-radius:50%;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:30px;line-height:1}
+.xbtn svg{width:22px;height:22px}
+.iform{display:grid;gap:18px}
+.iform label{display:grid;gap:10px;font-weight:700}
+.iform select.field{background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%231A1A1A' stroke-width='2.5'%2F%3E%3C%2Fsvg%3E") no-repeat right 22px center/18px;padding-right:52px}
+.iform textarea.field{border-radius:28px;min-height:150px;resize:vertical}
+.iform .field.grey{border-color:var(--amber)}
+.iform .btn{margin-top:6px}
+.ucard{padding:18px 22px}
+.ucard summary{list-style:none;cursor:pointer}
+.ucard summary::-webkit-details-marker{display:none}
+.ucard .uh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:17px}
+.ucard .uh b{min-width:0;overflow-wrap:anywhere}
+.ucard .up{font-weight:700;color:var(--red);flex:none}
+.ucard .ubar{height:10px;background:#EFEFEF;border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.ucard .ubar i{display:block;height:100%;background:var(--amber);border-radius:999px}
+.ucard .unote{font-size:14px;color:var(--muted)}
+.ucard .utog{margin-top:8px;font-size:13px;font-weight:600;color:var(--red)}
+.ucard .utog .o,.ucard[open] .utog .c{display:none}
+.ucard[open] .utog .o{display:inline}
+.ucard[open] .tl{margin-top:14px}
+.tl{list-style:none;margin:6px 0 0;padding:0}
+.tl li{position:relative;padding:0 0 26px 44px}
+.tl li::before{content:"";position:absolute;left:13px;top:8px;bottom:-8px;width:3px;background:#BDBDBD}
+.tl li:last-child::before{bottom:0}
+.tl li::after{content:"";position:absolute;left:3px;top:6px;width:23px;height:23px;border-radius:50%;background:#BDBDBD}
+.tl li:first-child::after{background:var(--red)}
+.tl .at{font-size:15px}
+.tl .msg{font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.seai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;border-top:2px solid rgba(255,255,255,.8);margin-top:16px;padding-top:14px;font-size:14px}
+.seai b{display:block;color:var(--ink);font-size:15px;overflow-wrap:anywhere}
+:root[data-theme="dark"] .seai b{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seai b{color:#fff}}
+@media (max-width:480px){.seai{grid-template-columns:minmax(0,1fr)}}
+.isrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #E6E1DA}.isrow:first-of-type{border-top:0;padding-top:0}
+.isrow small{display:block;color:var(--muted);font-size:13px}
+.ist{white-space:nowrap;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;background:var(--soft);color:var(--ink)}
+.ist.new{background:#FFF1C2;color:#6B4E00}.ist.doing{background:#DCEBFF;color:#123E7A}.ist.done{background:#DDF3E4;color:#14532D}
+
+/* issue */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cat{position:relative;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid #E6E1DA;border-radius:16px;padding:14px;cursor:pointer;min-height:140px}
+.cat[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.cat .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}
+.cat .ic svg{width:20px;height:20px}
+.cat b{display:block;font-size:15px;line-height:1.3}
+.cat small{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:4px}
+.cat .need{position:absolute;top:12px;right:10px;background:#FDE2E2;color:#B3261E;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chips button{font:inherit;font-size:14px;background:var(--chip);color:var(--ink);border:1.5px solid #E2DDD6;border-radius:999px;padding:6px 14px;cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--red);color:var(--red);font-weight:600}
+.photos{display:flex;flex-wrap:wrap;gap:10px}
+.ph{width:118px;height:118px;border-radius:16px;position:relative;overflow:hidden;background:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph button{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.add{width:118px;height:118px;border:2px dashed #CFC8BF;border-radius:16px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14px;cursor:pointer}
+.add svg{width:26px;height:26px;display:block;margin:0 auto 4px}
+.phead{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px;font-weight:600}
+
+/* stars */
+.starrow{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px solid var(--amber);border-radius:999px;padding:8px 14px 8px 26px;background:var(--card)}
+.starrow span{font-weight:600}
+.stars{display:flex}
+.stars button{background:none;border:0;padding:2px;color:#D3D3D3;cursor:pointer}
+.stars button.on{color:var(--gold)}
+.stars svg{width:32px;height:32px}
+@media (max-width:480px){.starrow{flex-direction:column;align-items:flex-start;border-radius:24px;padding:12px 18px;gap:4px}.stars svg{width:38px;height:38px}}
+
+/* info card */
+.info{background:var(--card);border-radius:20px;padding:24px 28px;border-top:6px solid var(--red);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.info h3{margin:0 0 12px;font-size:19px}
+.info p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.irow{display:flex;gap:12px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.irow svg{width:20px;height:20px;flex:none}
+.irow>span{flex:1;min-width:0;overflow-wrap:anywhere}
+@media (max-width:480px){.tcard{padding:20px}.leg .city{font-size:16px}.leg .cc{font-size:18px}.leg .truck{font-size:12.5px}.tpill{padding-right:18px}.tpill img{width:48px;height:48px}}
+.copy{font:inherit;font-size:13px;border:1.5px solid var(--amber);background:#FFF6E0;color:#1A1A1A;border-radius:999px;padding:2px 12px;cursor:pointer}
+.social{display:flex;gap:12px;margin-top:8px}
+.social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.social svg{width:22px;height:22px}
+
+/* contact */
+.hero{background:var(--hero);margin:-20px -16px 22px;padding:28px 16px 30px;overflow:hidden;position:relative}
+.hero .in{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.18)}
+.blk{display:inline-flex;align-items:center;gap:12px;margin-bottom:8px}
+.blk span{background:#111;color:#fff;font-weight:700;font-size:20px;padding:8px 22px;border-radius:6px}
+.hero h1{margin:4px 0 12px;font-size:clamp(28px,6vw,48px);line-height:1.05;font-weight:700;color:#141414}
+.hero .rp{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:18px;border-radius:999px;padding:8px 26px}
+@media (min-width:880px){.cgrid{grid-template-columns:2fr 1.15fr !important}}
+.staff{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.sc{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.07);display:flex;flex-direction:column;gap:16px}
+.sc .top{display:flex;gap:14px;align-items:flex-start}
+.av{width:72px;height:72px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.sc h3{margin:0 0 8px;font-size:20px}
+.tel{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--amber);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600;text-decoration:none;font-size:15px;cursor:pointer}
+.tel:active{background:var(--amber);color:#1A1A1A}
+.tel,a[data-dial]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.telrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+a[data-dial]{cursor:pointer;-webkit-tap-highlight-color:rgba(235,164,31,.35)}
+#dtoast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);max-width:min(92vw,520px);background:#1A1A1A;color:#fff;padding:12px 18px;border-radius:16px;font-size:14px;line-height:1.45;text-align:center;z-index:50;opacity:0;transition:.2s;pointer-events:none}
+#dtoast.on{opacity:1;transform:translate(-50%,0)}
+.tel svg{width:16px;height:16px}
+.mail{display:flex;gap:10px;align-items:center;justify-content:center;background:var(--soft);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:15px;word-break:break-all}
+.mail svg{width:16px;height:16px;flex:none}
+.loc{background:var(--card);border:2px solid var(--amber);border-radius:24px;padding:18px}
+.loc .hd{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.tag{background:var(--soft);font-size:13px;border-radius:999px;padding:2px 12px;white-space:nowrap}
+.map{margin:14px 0;border-radius:16px;overflow:hidden;background:#EEF1EC;border:1px solid #DADDD6}
+.map svg{display:block;width:100%;height:auto}
+.addr{border:1px solid #E5E0D8;border-radius:14px;padding:14px;position:relative}
+.addr b{display:block;font-size:15px;padding-right:70px}
+.addr .copy{position:absolute;top:12px;right:12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:14px 0;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;text-align:right;font-weight:600}
+.two-btn{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.two-btn .btn{font-size:15px;padding:12px}
+.ok{text-align:center}
+.ok .ref{font-size:26px;font-weight:700;margin:6px 0}
+
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--red);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;color:rgba(255,255,255,.75);text-decoration:none;font-size:11.5px;line-height:1.2;text-align:center}
+.nav a svg{width:22px;height:22px}
+.nav a[aria-current="page"]{color:#fff;font-weight:600;background:rgba(0,0,0,.18)}
+.demo{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:52px;z-index:7;background:#111;color:#FFD15C;font-size:12px;padding:3px 10px;border-radius:999px}
+</style>
+</head>
+<body>
+<button id="lng" data-raw aria-label="Language / ภาษา" style="position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;z-index:8;border:0;border-radius:999px;padding:4px 12px;background:#111;color:#fff;font:600 12px var(--font);cursor:pointer"></button>
+<main id="view" tabindex="-1"><p class="empty">กำลังโหลด…</p></main>
+<nav class="nav" aria-label="เมนูหลัก"><div class="in">
+  <a href="#track" data-tab="track"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 6h12v9H2zM14 9h4l3 3.5V15h-7z"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Tracking</a>
+  <a href="#quote" data-tab="quote"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h8l5 5v15H6zM9 12h7v1.6H9zm0 3.5h7v1.6H9z"/></svg>ขอราคา</a>
+  <a href="#contact" data-tab="contact"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a7 7 0 0 0-7 7v3a2 2 0 0 0 2 2h1v-6H7a5 5 0 0 1 10 0h-1v6h1.5a5.6 5.6 0 0 1-4.5 2.9V18h-2v3h2a7.6 7.6 0 0 0 7-7.2V10a7 7 0 0 0-7-7"/></svg>ติดต่อ CS</a>
+  <a href="#feedback" data-tab="feedback"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 13.5S6 10 6 6.4A3.3 3.3 0 0 1 12 5a3.3 3.3 0 0 1 6 1.4c0 3.6-6 7.1-6 7.1M3 15h3l5 2h4.5a1.5 1.5 0 0 1 0 3H9v1h7l5-3-1-2-5 2h-4"/></svg>ข้อเสนอแนะ</a>
+  <!-- แจ้งปัญหาไม่อยู่ในแถบเมนู: เปิดจากปุ่ม "แจ้งปัญหาการขนส่ง" ในหน้า Tracking หรือลิงก์ ?page=issue · เรื่องเข้ากล่องเคสของ ATS Workspace -->
+  <a href="#sale" data-tab="sale"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>ฝ่ายขาย</a>
+</div></nav>
+
+<script>
+/* ===== ภาษา TH / EN (แปลข้อความบนหน้าจออัตโนมัติ ข้อมูลที่ผู้ใช้พิมพ์ไม่ถูกแปล) ===== */
+const I18N = (() => {
+  const KEY = "ats_lang";
+  let lang = "th";
+  // ค่าเริ่มต้น: ตามที่ผู้ใช้เคยเลือก > ค่าที่หน้าเว็บกำหนด (CRM = ไทย) > ภาษาของเครื่อง (MINI App)
+  try { lang = localStorage.getItem(KEY) || window.I18N_DEFAULT || ((navigator.language || "").toLowerCase().startsWith("th") ? "th" : "en"); } catch (_) { lang = window.I18N_DEFAULT || "th"; }
+  const MON = {"ม.ค.":"Jan","ก.พ.":"Feb","มี.ค.":"Mar","เม.ย.":"Apr","พ.ค.":"May","มิ.ย.":"Jun","ก.ค.":"Jul","ส.ค.":"Aug","ก.ย.":"Sep","ต.ค.":"Oct","พ.ย.":"Nov","ธ.ค.":"Dec"};
+  const D = Object.create(null); const P = [];
+  const has = s => Object.prototype.hasOwnProperty.call(D, s);
+  function one(core){
+    if (!core || !/[\u0E00-\u0E7F]/.test(core)) return null;
+    if (has(core)) return D[core];
+    for (const [re, rep] of P){ const m = core.match(re); if (m) return typeof rep === "function" ? rep(...m) : core.replace(re, rep); }
+    const strip = core.match(/^([‹+*(\[]\s*)?([\s\S]*?)(\s*[:*)\].…]+)?$/);
+    if (strip && (strip[1] || strip[3]) && strip[2] && strip[2] !== core){ const r = one(strip[2]); if (r != null) return (strip[1]||"") + r + (strip[3]||""); }
+    return null;
+  }
+  function t(s){
+    if (lang === "th" || s == null) return s;
+    s = String(s);
+    if (s.indexOf("\n") >= 0) return s.split("\n").map(t).join("\n");
+    const m = s.match(/^(\s*(?:·\s+)?)([\s\S]*?)((?:\s+·)?\s*)$/); const core = m[2];
+    let r = one(core);
+    const list = (sep) => { const parts = core.split(sep); const tr = parts.map(p => { const x = one(p.trim()); return x == null ? p : x; }); return tr.some((x,i)=>x!==parts[i]) ? tr.join(sep) : null; };
+    if (r == null && core.indexOf(" · ") >= 0) r = list(" · ");
+    if (r == null && core.indexOf(", ") >= 0) r = list(", ");
+    return r == null ? s : m[1] + r + m[3];
+  }
+  const ATTRS = ["placeholder","title","aria-label","alt"];
+  const SKIP = {SCRIPT:1, STYLE:1, TEXTAREA:1, NOSCRIPT:1};
+  function apply(node){
+    if (lang === "th" || !node) return;
+    if (node.nodeType === 3){ const p = node.parentNode; if (p && SKIP[p.nodeName]) return; const v = node.nodeValue, n = t(v); if (n !== v) node.nodeValue = n; return; }
+    if (node.nodeType === 1 && node.nodeName === "TEXTAREA") { ATTRS.forEach(a => { if (node.hasAttribute(a)){ const v=node.getAttribute(a), n=t(v); if (n!==v) node.setAttribute(a,n); } }); return; }   // ช่องพิมพ์: แปลเฉพาะ placeholder ไม่แตะข้อความที่ลูกค้าพิมพ์
+    if (node.nodeType !== 1 || SKIP[node.nodeName] || node.closest && node.closest("[data-raw]")) return;
+    ATTRS.forEach(a => { if (node.hasAttribute && node.hasAttribute(a)){ const v = node.getAttribute(a), n = t(v); if (n !== v) node.setAttribute(a, n); } });
+    const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let c; while ((c = w.nextNode())){
+      if (c.nodeType === 1){ if (c.nodeName === "TEXTAREA" && !c.hasAttribute("data-raw")) ATTRS.forEach(a => { if (c.hasAttribute(a)){ const v=c.getAttribute(a), n=t(v); if (n!==v) c.setAttribute(a,n); } });
+        if (SKIP[c.nodeName] || c.hasAttribute("data-raw")) continue; ATTRS.forEach(a => { if (c.hasAttribute(a)){ const v=c.getAttribute(a), n=t(v); if (n!==v) c.setAttribute(a,n); } }); }
+      else if (!SKIP[c.parentNode.nodeName] && !(c.parentNode.closest && c.parentNode.closest("[data-raw]"))){ const v=c.nodeValue, n=t(v); if (n!==v) c.nodeValue=n; }
+    }
+  }
+  let obs = null;
+  function start(){
+    document.documentElement.lang = lang;
+    if (lang === "th") return;
+    document.title = t(document.title);
+    apply(document.body);
+    if (!obs){ obs = new MutationObserver(ms => ms.forEach(m => { if (m.type === "characterData") apply(m.target); else if (m.type === "attributes") apply(m.target); else m.addedNodes.forEach(apply); }));
+      obs.observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:ATTRS}); }
+  }
+  return {
+    get lang(){ return lang; },
+    loc(){ return lang === "th" ? "th-TH" : "en-GB"; },
+    t, add(dict){ Object.assign(D, dict); }, pat(list){ P.push(...list); }, MON,
+    // keep = true: ไม่โหลดหน้าใหม่ (หน้าที่วาดใหม่ทั้งหมดจากต้นฉบับได้เอง เช่น CRM)
+    set(l, rerender, keep){ try{ localStorage.setItem(KEY, l); }catch(_){}
+      if (l === "th" && !keep){ location.reload(); return; }   // กลับเป็นไทย: โหลดหน้าใหม่ให้ข้อความต้นฉบับกลับมาทั้งหมด
+      lang = l; document.documentElement.lang = l; if (l !== "th") start(); if (rerender) rerender(); },
+    start
+  };
+})();
+
+I18N.add({
+/* ---------- ทั่วไป ---------- */
+"กำลังโหลด…":"Loading…","กำลังส่ง…":"Sending…","บันทึก":"Save","บันทึกแล้ว":"Saved","ยืนยัน":"Confirm","ปิด":"Close","ยกเลิก":"Cancel","กลับ":"Back",
+"ทั้งหมด":"All","ใหม่":"New","กำลังดำเนินการ":"In progress","เสร็จสิ้น":"Done","เสร็จแล้ว":"Done","ค้างอยู่":"Open","ใช่":"Yes","ไม่บังคับ":"optional",
+"คัดลอก":"Copy","คัดลอกแล้ว":"Copied","โทร":"Call","อีเมล":"Email","รายละเอียด":"Details","หมายเหตุ":"Note","สถานะ":"Status","วันที่":"Date","เวลา":"Time","วันเวลา":"Date & time",
+"ลูกค้า":"Customers","ผู้ติดต่อ":"Contact","บริษัท":"Company","ชื่อบริษัท":"Company name","ระบบ":"System","หลัก":"Main","ปฏิบัติการ":"Operations","เพิ่มเติม":"More",
+"โหมดตัวอย่าง":"Demo mode","เมนูหลัก":"Main menu","ค้นหา":"Search","ไม่พบผลลัพธ์":"No results","วันนี้":"Today","เมื่อสักครู่":"Just now","ไม่ระบุชื่อ":"Anonymous",
+"น.":"","ชม.":"h","แถว":"rows","ไฟล์":"File","อื่นๆ":"Other","ต่อ":"ext.","฿":"฿",
+/* ---------- บทบาท ---------- */
+"ผู้ดูแลระบบ":"Admin","ไอที":"IT","ผู้จัดการฝ่ายขาย":"Sales Manager","ผู้จัดการ CS":"CS Manager","Sales":"Sales","CS":"CS","พนักงานใหม่":"New staff",
+"ผจก.ขาย":"Sales Mgr","ผจก.CS":"CS Mgr",
+/* ---------- ล็อกอิน / รหัสผ่าน ---------- */
+"เข้าสู่ระบบ":"Sign in","เข้าสู่ระบบ ATS CRM":"Sign in to ATS CRM","ใช้ชื่อผู้ใช้ที่ผู้ดูแลระบบสร้างให้":"Use the username your administrator created for you",
+"ชื่อผู้ใช้":"Username","รหัสผ่าน":"Password","ทดลองในมุมของแต่ละบทบาท (รหัสผ่านอะไรก็ได้)":"Try each role (any password)",
+"ตั้งรหัสผ่านใหม่ก่อนใช้งาน":"Set a new password to continue","เปลี่ยนรหัสผ่าน":"Change password","อย่างน้อย 8 ตัว มีทั้งตัวอักษรและตัวเลข":"At least 8 characters with letters and numbers",
+"รหัสผ่านเดิม":"Current password","รหัสผ่านเดิม (รหัสชั่วคราว)":"Current password (temporary)","รหัสผ่านใหม่":"New password","ยืนยันรหัสผ่านใหม่":"Confirm new password","บันทึกรหัสผ่าน":"Save password",
+"รหัสผ่านใหม่ไม่ตรงกัน":"New passwords do not match","เปลี่ยนรหัสผ่านแล้ว":"Password changed","ออกจากระบบ":"Sign out","เปิดระบบไม่ได้":"Unable to open the system","กลับไปหน้าเข้าสู่ระบบ":"Back to sign in",
+"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง":"Incorrect username or password","กรุณาเข้าสู่ระบบ":"Please sign in","กรุณาเปลี่ยนรหัสผ่านก่อนใช้งาน":"Please change your password first",
+"หมดเวลาการใช้งาน กรุณาเข้าสู่ระบบใหม่":"Session expired. Please sign in again","รหัสผ่านเดิมไม่ถูกต้อง":"Current password is incorrect",
+"รหัสผ่านใหม่ต้องยาวอย่างน้อย 8 ตัว มีทั้งตัวอักษรและตัวเลข":"New password must be at least 8 characters with letters and numbers",
+"ลองผิดหลายครั้งเกินไป กรุณารอ 15 นาที หรือติดต่อฝ่ายบริการลูกค้า":"Too many attempts. Please wait 15 minutes or contact customer service",
+"บัญชีนี้ไม่มีสิทธิ์ใช้เมนูนี้":"This account doesn't have access to this menu",
+/* ---------- เมนู CRM ---------- */
+"ภาพรวม":"Overview","ไปป์ไลน์ดีล":"Deal pipeline","ดีล":"Deals","งานติดตาม":"Follow-ups","งานขนส่ง":"Shipments","กล่องบริการ":"Service inbox","บริการ":"Service",
+"ค้นหาลูกค้า ดีล งาน…":"Search customers, deals, jobs…","พิมพ์ชื่อลูกค้า ดีล เลข Job หรือทะเบียนรถ":"Type a customer, deal, job no. or plate","งาน":"Jobs",
+"สลับโหมดสว่าง/มืด":"Toggle light/dark","โหมดมืด":"Dark mode","โหมดสว่าง":"Light mode","สลับธีมหน้าจอ":"Switch theme","ภาษา":"Language",
+/* ---------- ภาพรวม ---------- */
+"อรุณสวัสดิ์":"Good morning","สวัสดีตอนบ่าย":"Good afternoon","สวัสดีตอนเย็น":"Good evening",
+"มูลค่าไปป์ไลน์":"Pipeline value","ลีดใหม่":"New leads","จาก MINI App และบันทึกเอง":"From MINI App and manual entry","อัตราปิดการขาย":"Win rate",
+"งานกำลังขนส่ง":"Shipments in transit","เรื่องบริการใหม่":"New service cases","แจ้งปัญหา + ข้อเสนอแนะ":"Issues + feedback","ความพึงพอใจเฉลี่ย":"Avg. satisfaction",
+"งานติดตามวันนี้":"Follow-ups today","ต้องทำตอนนี้":"To do now","ไม่มีงานค้าง ทุกอย่างเรียบร้อย":"Nothing pending — all clear","ไปป์ไลน์ตามขั้น":"Pipeline by stage","ดูทั้งหมด":"View all",
+"ความเคลื่อนไหวล่าสุด":"Recent activity","ยังไม่มีกิจกรรม":"No activity yet","รับเรื่อง":"Take","อัปเดต":"Update","เปิดดู":"Open","เสร็จ":"Done","ด่วน":"Urgent","เลยกำหนด":"Overdue",
+"ทีมขาย":"Sales team","ทีม CS":"CS team","ดีลเปิด":"Open deals","มูลค่าเปิด":"Open value","ปิดได้":"Won","งานเลยกำหนด":"Overdue tasks","กำลังดูแล":"Handling","ปิดแล้ว":"Closed",
+/* ---------- ดีล ---------- */
+"ดีลใหม่":"New deal","บอร์ด":"Board","รายการ":"List","เปิดอยู่":"Open","ทุกคนในทีม":"Everyone","ยังไม่มอบหมาย":"Unassigned","ดีลของคุณ + ลีดใหม่ที่ยังไม่มีผู้ดูแล":"Your deals + unassigned new leads",
+"ติดต่อแล้ว":"Contacted","ส่งใบเสนอราคา":"Quoted","เจรจา":"Negotiating","ไม่สำเร็จ":"Lost","ยังไม่ระบุมูลค่า":"No value yet","ลากดีลมาวางที่นี่":"Drag deals here",
+"ลูกค้า ":"Customer","ขั้น":"Stage","มูลค่า":"Value","คาดว่าปิด":"Expected close","ผู้ดูแล":"Owner","ยังไม่มี":"None","ชื่อดีล":"Deal name","มูลค่า (บาท)":"Value (THB)",
+"ชื่อบริษัท (ถ้ายังไม่มีในระบบ)":"Company name (if not in the system)","บริการ":"Service","เส้นทาง / รายละเอียด":"Route / details","สร้างดีล":"Create deal","สร้างดีลแล้ว":"Deal created",
+"บันทึกกิจกรรม":"Log activity","เปิดลูกค้า":"Open customer","กิจกรรมของดีลนี้":"Activity on this deal","ที่มา":"Source","บันทึกเอง":"Manual","เหตุผลที่ไม่สำเร็จ":"Reason lost",
+"ราคาสูงกว่าคู่แข่ง":"Price higher than competitors","ลูกค้าเลื่อนโครงการ":"Customer postponed the project","เส้นทาง/บริการไม่ตรงความต้องการ":"Route/service didn't fit","ติดต่อลูกค้าไม่ได้":"Couldn't reach customer",
+"ตั้งชื่อดีลก่อน":"Name the deal first","เลือกลูกค้าหรือพิมพ์ชื่อบริษัท":"Select a customer or type a company name","กรองตามผู้ดูแล":"Filter by owner",
+"— ยังไม่มี —":"— None —","— ไม่ระบุ / ลูกค้าใหม่ —":"— Not specified / new customer —","เช่น สัญญารายปี เส้นลาว 8 เที่ยว/เดือน":"e.g. Annual contract, Laos lane, 8 trips/month",
+"การมอบหมายดีลให้คนอื่นทำได้เฉพาะผู้จัดการฝ่ายขาย":"Only the sales manager can assign deals to others","แก้ไขได้เฉพาะดีลที่คุณดูแล":"You can only edit deals you own",
+"ย้ายขั้นได้เฉพาะดีลที่คุณดูแล":"You can only move deals you own","ขั้นของดีลไม่ถูกต้อง":"Invalid deal stage","ไม่พบดีล":"Deal not found","ระบุลูกค้าหรือชื่อบริษัท":"Specify a customer or company name",
+"ดีล / ไปป์ไลน์":"Deals / pipeline","ทุกขั้น":"All stages","รหัสดีล":"Deal ID",
+/* ---------- ลูกค้า ---------- */
+"ลูกค้าใหม่":"New customer","ค้นหาชื่อบริษัท รหัสลูกค้า หรือกลุ่ม":"Search company, customer code or segment","ที่ฉันดูแล":"Mine","สุขภาพลูกค้า":"Health","งานขนส่ง ":"Shipments",
+"เชื่อมแล้ว":"Linked","ยังไม่เชื่อม":"Not linked","ไม่พบลูกค้า":"No customers found","ไม่ระบุกลุ่ม":"No segment","ยังไม่มี ":"None",
+"ดี":"Good","ต้องดูแล":"Needs care","เสี่ยง":"At risk","ลูกค้าทั้งหมด":"All customers","LINE เชื่อมแล้ว":"LINE linked","LINE ยังไม่เชื่อม":"LINE not linked","ยอดปิดได้":"Won",
+"ไทม์ไลน์":"Timeline","ข้อมูล":"Info","บันทึก ":"Note","ประชุม":"Meeting","ย้ายขั้น":"Stage change","งานติดตาม ":"Follow-up",
+"ยังไม่มีกิจกรรม เริ่มบันทึกการคุยกับลูกค้าได้เลย":"No activity yet — start logging your conversations","ยังไม่มีดีล":"No deals yet","ยังไม่มีงานขนส่ง":"No shipments yet",
+"ไม่มีเรื่องร้องเรียนหรือข้อเสนอแนะ":"No complaints or feedback","ยังไม่มีผู้ติดต่อ":"No contacts yet","รหัสลูกค้า":"Customer code","รหัสยืนยัน":"Verify code","กลุ่มลูกค้า":"Segment",
+"เบอร์โทร":"Phone","เป็นลูกค้าตั้งแต่":"Customer since","บัญชี LINE":"LINE account","แก้ไขข้อมูล":"Edit","คัดลอกข้อความเชิญเชื่อม LINE":"Copy LINE invite message",
+"แก้ไขข้อมูลลูกค้า":"Edit customer","เบอร์ผู้ติดต่อหลัก":"Main contact phone","ระบบใช้ 4 ตัวท้ายของเบอร์เป็นรหัสยืนยันสำหรับเชื่อม LINE":"The last 4 digits of the phone become the LINE verify code",
+"สร้างลูกค้า":"Create customer","คัดลอกข้อความส่งลูกค้า":"Copy message for customer","เปิดหน้าลูกค้า":"Open customer","กรอกชื่อบริษัท":"Enter the company name",
+"ผู้ติดต่อใหม่":"New contact","แก้ไขผู้ติดต่อ":"Edit contact","ชื่อ":"Name","ตำแหน่ง":"Position","เช่น ผู้ตัดสินใจ, ติดต่อเรื่องเอกสาร":"e.g. decision maker, handles documents",
+"กรอกชื่อผู้ติดต่อ":"Enter the contact name","ลูกค้าทั้งหมด ":"All customers","เลขอ้างอิง":"Reference","อ้างอิง":"Ref",
+"การเปลี่ยนผู้ดูแลลูกค้าทำได้เฉพาะผู้จัดการฝ่ายขาย":"Only the sales manager can change a customer's owner","ไม่พบผู้ติดต่อ":"Contact not found","ระบุลูกค้าและชื่อผู้ติดต่อ":"Specify customer and contact name",
+"ผู้ผลิต / โรงงาน":"Manufacturer / factory","ผู้ส่งออก":"Exporter","ผู้นำเข้า":"Importer","ค้าปลีก / FMCG":"Retail / FMCG","ตัวแทนขนส่ง (Forwarder)":"Forwarder",
+/* ---------- กิจกรรม / งานติดตาม ---------- */
+"รายละเอียด ":"Details","คุยเรื่องอะไร ลูกค้าต้องการอะไร ขั้นต่อไปคืออะไร":"What was discussed, what the customer needs, next step","สร้างงานติดตามต่อ":"Create a follow-up",
+"โทรกลับ / ส่งราคา":"Call back / send price","กำหนด":"Due","พิมพ์รายละเอียดก่อน":"Enter details first","พิมพ์รายละเอียดก่อนบันทึก":"Enter details before saving","ระบุลูกค้าหรือดีล":"Specify a customer or deal",
+"งานติดตามใหม่":"New follow-up","แก้ไขงานติดตาม":"Edit follow-up","ต้องทำอะไร":"What needs doing","โทรติดตามใบเสนอราคา":"Follow up on quotation","มอบหมายให้":"Assign to",
+"งานใหม่":"New","วันนี้ ":"Today","ถัดไป":"Upcoming","ไม่มีงานค้าง":"Nothing pending","ยังไม่มีงานที่เสร็จ":"No completed tasks yet","ทำเสร็จ":"Mark done",
+"เยี่ยม! ทำเสร็จแล้ว":"Nice! Marked as done","เปิดงานอีกครั้ง":"Reopened","พิมพ์ชื่องานก่อน":"Enter a task title","พิมพ์ชื่องานก่อนบันทึก":"Enter a task title before saving",
+"แก้ไขได้เฉพาะงานของตัวเองหรือลูกทีม":"You can only edit your own or your team's tasks","ไม่พบงาน":"Not found",
+/* ---------- งานขนส่ง ---------- */
+"ค้นหาเลข Job ทะเบียน ปลายทาง หรือลูกค้า":"Search job no., plate, destination or customer","ค้นหางาน":"Search jobs","กำลังขนส่ง":"In transit","ส่งถึงแล้ว":"Delivered",
+"อัปเดตสถานะ":"Update status","ยังไม่มีอัปเดต":"No updates yet","งานทั้งหมด":"All jobs","ข้อความที่ลูกค้าเห็น":"Message the customer sees","เลือกด้านบน หรือพิมพ์เอง":"Pick above or type your own",
+"ความคืบหน้า %":"Progress %","แจ้งลูกค้าทาง LINE ด้วย":"Also notify the customer on LINE","บันทึกสถานะ":"Save status","เลือกหรือพิมพ์ข้อความสถานะก่อน":"Pick or type a status message first",
+"เลข Job Booking":"Job booking no.","ต้นทาง":"Origin","ปลายทาง":"Destination","ประเทศ":"Country","ทะเบียนรถ":"Plate","ประเภทรถ/ตู้":"Truck / container","ประเภทรถ":"Truck type",
+"สถานะแรก (ไม่บังคับ)":"First status (optional)","รับงานแล้ว รอเข้ารับสินค้า":"Booked, awaiting pickup","สร้างงาน":"Create job","กรอกเลข Job ต้นทาง และปลายทาง":"Enter job no., origin and destination",
+"ออกจากคลังต้นทางแล้ว":"Departed origin warehouse","รถถึงหน้าด่านแล้วค่ะ":"Truck arrived at the border","รอตรวจปล่อยศุลกากร":"Awaiting customs clearance","รถข้ามด่านเรียบร้อยค่ะ":"Truck crossed the border",
+"รถถึงปลายทางแล้ว":"Truck arrived at destination","ส่งสินค้าเรียบร้อยค่ะ":"Delivered successfully","ออกจากคลังสินค้าต้นทาง SI RACHA":"Departed origin warehouse SI RACHA",
+"รถถึงหน้าด่านเวลา 12.00 น. ค่ะ":"Truck arrived at the border at 12:00","รถออกจากท่าเรือแหลมฉบังแล้วค่ะ":"Truck departed Laem Chabang port","รับตู้สินค้าเรียบร้อย":"Container picked up",
+"มีเลข Job นี้อยู่แล้ว":"This job no. already exists","เลือกงานและพิมพ์ข้อความสถานะ":"Select a job and enter a status message","งานใหม่ต้องมีรหัสลูกค้า ต้นทาง และปลายทาง":"New jobs need customer code, origin and destination",
+/* ---------- กล่องบริการ ---------- */
+"แจ้งปัญหา":"Report an issue","ข้อเสนอแนะ":"Feedback","ปิดเรื่อง":"Close","เปิดอีกครั้ง":"Reopen","ปิดเรื่องแล้ว":"Case closed","รับเรื่องแล้ว":"Case taken","เปิดเรื่องอีกครั้ง":"Case reopened",
+"ต้องตรวจรูป / ด่วน":"Check photos / urgent","คะแนนต่ำ ต้องติดตาม":"Low score — follow up","ผู้รับผิดชอบ":"Assignee","มอบหมายให้…":"Assign to…","รูป":"Photo",
+"ไม่มีเรื่องค้าง":"No open cases","ยังไม่มีเรื่องที่ปิดแล้ว":"No closed cases yet","อาการ":"Symptoms","โทรกลับ":"Call back","สะดวกติดต่อ":"Preferred time","การมอบหมายเรื่องทำได้เฉพาะผู้จัดการ CS":"Only the CS manager can assign cases",
+"สินค้าเสียหาย / สูญหาย":"Damaged / lost goods","ขนส่งล่าช้า / รถติดด่าน":"Delay / stuck at border","ค่าใช้จ่าย / บิล / เคลม":"Charges / billing / claims","เอกสารศุลกากร / ใบขนฯ":"Customs documents",
+"ปัญหารถ / ตู้คอนเทนเนอร์":"Truck / container problem","อื่นๆ / ประสานงาน":"Other / coordination",
+"กล่องบุบ/ฉีกขาด":"Dented/torn boxes","สินค้าเปียกน้ำ":"Wet goods","จำนวนไม่ครบ":"Missing quantity","ให้เจ้าหน้าที่โทรกลับ":"Please call me back","ติดตรวจปล่อย":"Held at inspection","คิวด่านยาว":"Long border queue",
+"รถยังไม่ถึงจุดรับ":"Truck hasn't reached pickup","ยอดในบิลไม่ตรง":"Billing amount incorrect","ค่าล่วงเวลา":"Overtime charges","ต้องการเคลม":"Want to claim","เอกสารไม่ครบ":"Missing documents",
+"ข้อมูลในเอกสารผิด":"Wrong document details","ซีลตู้ชำรุด":"Broken container seal","รถเสีย":"Truck breakdown","ตู้รั่ว":"Leaking container","เปลี่ยนจุดส่ง":"Change delivery point","เลื่อนวันรับสินค้า":"Reschedule pickup",
+"ความตรงต่อเวลา":"Punctuality","การสื่อสารของเจ้าหน้าที่":"Staff communication","สภาพสินค้าเมื่อส่งถึง":"Condition on delivery","เอกสารและพิธีการศุลกากร":"Documents & customs","พนักงานขับรถ":"Driver","ราคาและค่าใช้จ่าย":"Price & charges",
+/* ---------- เพิ่มเติม / ผู้ใช้ / ส่งออก / นำเข้า ---------- */
+"นำเข้า Excel tracking":"Import Excel tracking","อัปเดตหลายงานพร้อมกันจากไฟล์":"Update many jobs at once from a file","ส่งออกไฟล์":"Export","ดาวน์โหลดข้อมูลเป็น Excel หรือ CSV":"Download data as Excel or CSV",
+"ผู้ใช้ สำรองข้อมูล และประวัติ":"Users, backup & audit log","เพิ่มพนักงาน เปลี่ยนสิทธิ์ ดูว่าใครทำอะไร":"Add staff, change roles, see who did what","การแจ้งเตือนของฉัน":"My notifications",
+"ยังไม่ได้ใส่อีเมล ใส่เพื่อรับแจ้งเตือน":"No email yet — add one to get notifications","นำเข้า Excel":"Import Excel","ผู้ใช้และสิทธิ์":"Users & roles",
+"ระบบส่งอีเมลถึงคุณโดยตรงเมื่อมีเรื่องที่คุณต้องดูแล":"The system emails you directly when something needs your attention","อีเมลของคุณ":"Your email",
+"แจ้งทันที + สรุปทุกเช้า":"Instant + morning summary","สรุปทุกเช้าเท่านั้น":"Morning summary only","ปิดการแจ้งเตือน":"Notifications off",
+"ได้อีเมลทันทีเมื่อมีเรื่องของคุณ (ลีดใหม่ แจ้งปัญหา งานที่ถูกมอบหมาย) และสรุปงานทุกเช้า 08:00 น.":"Get an email right away for your items (new leads, issues, assigned tasks) plus a summary every morning at 08:00",
+"ได้อีเมลฉบับเดียวทุกเช้า สรุปงานที่ต้องทำวันนั้น":"One email each morning summarising the day's tasks","ไม่รับอีเมลจากระบบ ดูงานในหน้าภาพรวมแทน":"No emails from the system — check the app instead",
+"ส่งอีเมลทดสอบ":"Send test email","ส่งแล้ว ตรวจกล่องอีเมลของคุณ":"Sent — check your inbox","โหมดตัวอย่าง: ใช้งานจริงจะได้รับอีเมลทดสอบ":"Demo mode: a real test email is sent in production",
+"ใส่อีเมลและกดบันทึกก่อน":"Enter your email and save first","รูปแบบอีเมลไม่ถูกต้อง":"Invalid email format","เพิ่งส่งไป รอ 2 นาทีแล้วลองใหม่":"Just sent — try again in 2 minutes",
+"ทุกคน: งานติดตามที่มีคนมอบหมายให้คุณ":"Everyone: follow-ups assigned to you",
+"Sales: ลีดใหม่จาก MINI App (ลูกค้าที่คุณดูแล หรือทุกคนถ้ายังไม่มีผู้ดูแล), ดีลที่ถูกมอบหมายให้คุณ":"Sales: new MINI App leads (your customers, or everyone if unassigned), deals assigned to you",
+"CS: แจ้งปัญหาใหม่ (ด่วนขึ้น [ด่วน] ที่หัวเรื่อง), คะแนนประเมินต่ำ, ลูกค้าขอให้โทรกลับ":"CS: new issues ([Urgent] in subject), low ratings, call-back requests",
+"เพิ่มผู้ใช้":"Add user","ชื่อผู้ใช้ (ภาษาอังกฤษ)":"Username (English)","ชื่อที่แสดง":"Display name","อีเมล (สำหรับแจ้งเตือน)":"Email (for notifications)","บทบาท":"Role","สร้างผู้ใช้":"Create user",
+"ผู้ใช้ทั้งหมด":"All users","รีเซ็ตรหัสผ่าน":"Reset password","ปิดใช้งาน":"Deactivate","เปิดใช้งาน":"Activate","ปิดใช้งานแล้ว":"Deactivated","เปิดใช้งานแล้ว":"Activated","เปลี่ยนบทบาทแล้ว":"Role changed",
+"อีเมลแจ้งเตือน":"Notification email","ยังไม่มีอีเมล ไม่ได้รับแจ้งเตือน":"No email — not receiving notifications","ยังไม่เคย":"Never","กรอกชื่อผู้ใช้":"Enter a username",
+"คัดลอกส่งให้พนักงาน":"Copy to send to staff","รหัสชั่วคราวแสดงครั้งเดียว ส่งให้พนักงานทางช่องทางส่วนตัว":"The temporary password is shown once — send it privately",
+"เข้าครั้งแรกระบบจะให้ตั้งรหัสผ่านใหม่":"They'll be asked to set a new password on first sign-in",
+"CS เห็นงานขนส่ง กล่องบริการ และลูกค้า":"CS sees shipments, service inbox and customers","Sales เห็นไปป์ไลน์ดีลและลูกค้า":"Sales sees the pipeline and customers","ผู้ดูแลระบบเห็นทุกอย่าง":"Administrators see everything",
+"Sales – ดีลของตัวเอง ลูกค้า งานติดตาม":"Sales – own deals, customers, follow-ups","ผู้จัดการฝ่ายขาย – ดีลทั้งทีม มอบหมายดีลและลูกค้า":"Sales Manager – whole team's deals, assigns deals & customers",
+"CS – งานขนส่ง กล่องบริการ ลูกค้า งานติดตาม":"CS – shipments, service inbox, customers, follow-ups","ผู้จัดการ CS – ทุกอย่างของ CS + มอบหมายเรื่อง":"CS Manager – everything in CS + assigns cases",
+"ไอที – จัดการระบบทั้งหมด ไม่เห็นหน้าภาพรวม":"IT – manages the whole system, no overview","ผู้ดูแลระบบ – ทุกเมนู + จัดการผู้ใช้":"Administrator – all menus + user management",
+"ชื่อผู้ใช้ใช้ได้เฉพาะ a-z 0-9 . _ - ยาว 3-30 ตัว":"Usernames: a-z 0-9 . _ - (3–30 characters)","เลือกบทบาท":"Choose a role","ห้ามลดสิทธิ์หรือปิดบัญชีของตัวเอง":"You can't downgrade or deactivate yourself","ไม่พบผู้ใช้":"User not found",
+"สำรองข้อมูล":"Backup","ระบบสำรองอัตโนมัติทุกคืน กดปุ่มนี้ก่อนนำเข้าไฟล์ใหญ่หรือแก้ไขข้อมูลจำนวนมาก":"Backups run automatically every night. Press this before large imports or bulk edits.",
+"สำรองข้อมูลตอนนี้":"Back up now","ประวัติการใช้งาน":"Audit log","ทุกคน":"Everyone","กรองตามผู้ใช้":"Filter by user","ยังไม่มีประวัติ":"No history yet",
+"เพิ่งสำรองไปเมื่อไม่กี่นาทีที่แล้ว รอ 10 นาทีแล้วลองใหม่":"A backup just ran — try again in 10 minutes",
+"เลือกข้อมูลที่ต้องการ ระบบจะดาวน์โหลดเป็นไฟล์ให้ทันที":"Choose the data — the file downloads right away","ข้อมูล ":"Data","ตั้งแต่วันที่":"From","ถึงวันที่":"To","7 วันล่าสุด":"Last 7 days","เดือนนี้":"This month","เดือนที่แล้ว":"Last month",
+"รูปแบบไฟล์":"File format","ไฟล์ไม่มีรหัสผ่าน รหัสยืนยันลูกค้า และ LINE User ID เก็บไฟล์ไว้ในเครื่องของบริษัทเท่านั้น":"Files exclude passwords, customer verify codes and LINE user IDs. Keep files on company devices only.",
+"ไม่มีข้อมูลตามเงื่อนไขที่เลือก ลองขยายช่วงวันที่":"No data for these filters — try a wider date range","ตัวอย่าง 5 แถวแรก":"Preview of first 5 rows","(CSV มีเฉพาะแผ่นแรก ไทม์ไลน์ใช้ Excel)":"(CSV contains the first sheet only — use Excel for the timeline)",
+"โหมดตัวอย่าง: ใช้งานจริงไฟล์จะดาวน์โหลดลงเครื่อง":"Demo mode: in production the file downloads to your device","โหลดตัวสร้างไฟล์ Excel ไม่สำเร็จ":"Couldn't load the Excel builder","เลือกข้อมูลที่จะส่งออก":"Choose data to export",
+"งานขนส่ง + ไทม์ไลน์":"Shipments + timeline","เรื่องแจ้งปัญหา":"Issues","ข้อเสนอแนะ / คะแนนประเมิน":"Feedback / ratings","คำขอใบเสนอราคา":"Quote requests","รายชื่อลูกค้า":"Customer list",
+"เชื่อม LINE แล้ว":"LINE linked","อัปเดตล่าสุด":"Last updated","วันที่แจ้ง":"Reported","วันที่ส่ง":"Submitted","วันที่สร้าง":"Created",
+"นำเข้าไฟล์ Excel tracking":"Import Excel tracking file","อัปเดตหลายงานพร้อมกัน ใช้ไฟล์ .xlsx หรือ .csv แถวแรกเป็นหัวคอลัมน์":"Update many jobs at once with an .xlsx or .csv file (first row = headers)",
+"เลือกไฟล์":"Choose file","หรือแตะเพื่อเปิดไฟล์จากเครื่อง":"or tap to open a file from your device","นำเข้าข้อมูล":"Import","นำเข้าเสร็จ":"Import complete","แถวที่มีปัญหา":"Rows with problems",
+"โหลดตัวอ่าน Excel ไม่สำเร็จ":"Couldn't load the Excel reader",
+"คอลัมน์ที่อ่านได้: เลข Job*, รหัสลูกค้า (งานใหม่), ต้นทาง, ปลายทาง, ประเทศต้นทาง, ประเทศปลายทาง, ทะเบียนรถ, ประเภทรถ, ความคืบหน้า %, วันเวลาสถานะ, ข้อความสถานะ":"Recognised columns: Job no.*, customer code (new jobs), origin, destination, origin country, destination country, plate, truck type, progress %, status time, status message",
+/* ---------- ข้อความจากเซิร์ฟเวอร์ ---------- */
+"ระบบไม่ตอบกลับ ลองอีกครั้ง":"No response from the system — please try again","ไม่รู้จักคำสั่งนี้":"Unknown command","ไม่รู้จักคำสั่ง":"Unknown command","สถานะไม่ถูกต้อง":"Invalid status","แผ่นงานไม่ถูกต้อง":"Invalid sheet",
+"กรุณากรอกช่องที่จำเป็นให้ครบ":"Please fill in all required fields","กรุณายืนยันการให้ข้อมูลก่อนส่ง":"Please confirm consent before submitting","กรุณาเปิดผ่านแอป LINE":"Please open this in the LINE app",
+"เซสชันหมดอายุ ปิดแล้วเปิดแอปใหม่อีกครั้ง":"Session expired — close and reopen the app","รหัสลูกค้าหรือรหัสยืนยันไม่ถูกต้อง ตรวจกับฝ่ายขายของ ATS":"Incorrect customer or verify code — check with ATS sales",
+"รหัสลูกค้าหรือรหัสยืนยันไม่ถูกต้อง":"Incorrect customer or verify code","ไม่พบเลขงาน หรือรหัสยืนยันไม่ถูกต้อง":"Job not found or verify code incorrect",
+"ไม่พบเลขงานนี้ในบัญชีของคุณ ถ้าเป็นงานของบริษัทอื่น ให้ใส่รหัสยืนยันด้วย":"This job isn't in your account. If it belongs to another company, enter its verify code",
+"ระบบยังไม่พร้อมรับรูปภาพ กรุณาส่งรูปในแชท LINE แทน":"Photo upload isn't ready — please send photos in the LINE chat","รูปใหญ่เกินไป":"Photo is too large","ไฟล์รูปไม่ถูกต้อง":"Invalid image file",
+"หัวข้อนี้ต้องแนบรูปภาพอย่างน้อย 1 รูป":"This category needs at least 1 photo","ให้คะแนนความพึงพอใจก่อนส่ง":"Please rate your satisfaction first","เลือกหัวข้อที่ต้องการให้ข้อเสนอแนะ":"Choose a feedback topic",
+"โควตาอีเมลวันนี้ใกล้หมด ลองใหม่พรุ่งนี้":"Today's email quota is almost used up — try tomorrow","ไม่พบลูกค้า ":"Customer not found","ไม่พบลูกค้า":"Customer not found","ไม่มีเลข Job":"Missing job no.",
+"โหลด LIFF SDK ไม่สำเร็จ":"Couldn't load the LINE SDK",
+/* ---------- กิจกรรมจากระบบ (log) ---------- */
+"อัปเดตสถานะงาน":"Updated shipment status","สร้างงานใหม่":"Created job","สร้างลูกค้าใหม่":"Created customer","นำเข้า Excel tracking ":"Imported Excel tracking","ส่งออกไฟล์ ":"Exported file",
+"เข้าสู่ระบบ ":"Signed in","ล็อกอินไม่สำเร็จ":"Failed sign-in","ย้ายขั้นดีล":"Moved deal stage","สร้างดีล ":"Created deal","แก้ไขดีล":"Edited deal","สร้างผู้ใช้ ":"Created user","แก้ไขผู้ใช้":"Edited user",
+"เปลี่ยนรหัสผ่านตัวเอง":"Changed own password","ส่งอีเมลสรุปงานประจำวัน":"Sent daily summary emails","สำรองข้อมูลด้วยตนเอง":"Manual backup","ตั้งค่าการแจ้งเตือน":"Updated notifications",
+/* ---------- MINI App (11 ธ.ค. 2026) ---------- */
+"ค้นหาเลข INVOICE":"Search by INVOICE no.","เลข INVOICE":"INVOICE no.","ค้นด้วยเลข Job Booking, Booking สายเรือ หรือเลขตู้ได้เช่นกัน":"You can also search by job booking, shipping line booking or container no.",
+"เรือ / เที่ยว":"Vessel / voyage","เลขตู้":"Container no.","เลข B/L":"B/L no.","รอยืนยัน":"To be confirmed","เรื่องที่แจ้งไว้":"Your reported issues",
+"ได้รับเรื่องแล้ว":"Received","เจ้าหน้าที่กำลังดูแล":"Being handled","ดำเนินการเรียบร้อย":"Resolved","เลขที่ Invoice":"Invoice no.",
+"เบอร์ติดต่อกลับ (กรณีต้องการให้เจ้าหน้าที่ติดต่อกลับ)":"Call-back number (if you'd like us to call you)","พิมพ์รายละเอียดข้อเสนอแนะ":"Please describe your feedback","คำชม":"Compliment",
+/* ---------- MINI App ---------- */
+"TRACKING ติดตามสถานะการขนส่ง":"TRACKING · Shipment status","ค้นหาเลข JOB BOOKING":"Search JOB BOOKING no.","รหัสยืนยัน 4 หลัก":"4-digit verify code","เลข Job Booking ":"Job booking no.",
+"งานของบริษัทคุณดูได้เลยไม่ต้องใส่รหัส":"Your company's jobs open without a code","รหัสยืนยันคือ 4 ตัวท้ายเบอร์โทรที่แจ้งไว้กับ ATS":"The verify code is the last 4 digits of the phone number you gave ATS",
+"งานของคุณ:":"Your jobs:","กรอกเลข Job Booking ก่อน":"Enter a job booking no. first","กรอกเลข INV หรือ Job Booking ก่อน":"Enter an INV or job booking no. first","ค้นหาเลข INV หรือ JOB BOOKING":"Search INV or JOB BOOKING no.","กรอกเลข INV หรือ Job Booking เพื่อดูไทม์ไลน์":"Enter an INV or job booking no. to see the timeline","เลข INV / Job Booking":"INV no. / Job booking","เลข INV / Job Booking ที่มีปัญหา":"INV / Job booking no. with the issue","กรอกเลข INV หรือ Job Booking ที่มีปัญหา":"Enter the INV or job booking no. with the issue","เลข INV หรือ Job Booking":"INV or job booking no.","ทดลอง: INV2611-0012, JOB2700001 หรือ BKK2611588 (รหัส 5521)":"Try: INV2611-0012, JOB2700001 or BKK2611588 (code 5521)","ค้นหาเลข INV, JOB BOOKING หรือ BOOKING สายเรือ":"Search INV, JOB BOOKING or shipping line BOOKING","เลข INV / JOB / BOOKING สายเรือ":"INV / JOB / shipping BOOKING no.","กรอกเลข INV, Job Booking หรือ Booking สายเรือ เพื่อดูไทม์ไลน์":"Enter an INV, job booking or shipping line booking no. to see the timeline","กรอกเลข INV, Job Booking หรือ Booking สายเรือ ก่อน":"Enter an INV, job booking or shipping line booking no. first","เลข INV, Job Booking หรือ Booking สายเรือ":"INV, job booking or shipping line booking no.","เชื่อมบัญชีเพื่อดูงานทั้งหมด":"Link your account to see all jobs",
+"ทำครั้งเดียว งานของบริษัทจะขึ้นอัตโนมัติ ขอรหัสได้จากฝ่ายขาย":"One-time setup — your company's jobs appear automatically. Ask our sales team for the codes",
+"เชื่อมบัญชี":"Link account","TRACKING NUMBER":"TRACKING NUMBER","ไทม์ไลน์การเดินทาง":"Journey timeline","กรอกเลข Job Booking เพื่อดูไทม์ไลน์":"Enter a job booking no. to see the timeline",
+"แจ้งปัญหาการขนส่ง":"Report a shipping issue","ตู้":"Container","รถคันที่":"Truck","ตอนนี้:":"Now:","ลองแบบอื่น (งานบริษัทอื่น ใส่รหัสให้):":"Try other cases (other companies, code filled in):","รถคันเดียว":"Single truck","รถ 3 คัน":"3 trucks","รถ → เรือ → รถ":"Truck → ship → truck","ดูไทม์ไลน์ ▾":"Show timeline ▾","ซ่อนไทม์ไลน์ ▴":"Hide timeline ▴","ยังไม่มีอัปเดต":"No updates yet","เลขที่ INVOICE":"INVOICE no.","หัวข้อปัญหาที่พบ":"Problem type","เลือกประเภทปัญหาการขนส่ง":"Choose a problem type","กรอกเบอร์โทรศัพท์เพื่อให้เจ้าหน้าที่ติดต่อกลับ":"Phone number for our staff to call you back","รายละเอียดเพิ่มเติม":"More details","ระบุรายละเอียดปัญหาที่ต้องการแจ้ง...":"Describe the problem...","ส่งแจ้งปัญหาให้เจ้าหน้าที่":"Send to our staff","กรอกเลขที่ INVOICE":"Enter the invoice number","เลือกหัวข้อปัญหาที่พบ":"Choose a problem type","กรอกเบอร์ติดต่อกลับ":"Enter a call-back phone number","ปิด":"Close","ส่งแจ้งเรื่องเข้าห้องแชท / E-MAIL":"Send to chat / E-MAIL","ตัวอย่างเลข Invoice:":"Sample invoice no.:","Invoice ของคุณ:":"Your invoices:","กรอกเลข INVOICE เพื่อดูไทม์ไลน์":"Enter an invoice number to see the timeline","กรอกเลข INVOICE ก่อน":"Enter an invoice number first","ถ้าเป็นงานของบริษัทคุณ กรุณาใส่รหัสยืนยัน 4 หลักแล้วกดค้นหาอีกครั้ง":"If this is your company's job, enter the 4-digit code and search again","รหัสยืนยัน 4 หลัก (4 ตัวท้ายเบอร์โทรที่แจ้งไว้กับ ATS)":"4-digit code (last 4 digits of your phone on file)","พบปัญหา? ติดต่อฝ่ายบริการลูกค้า":"Problem? Contact Customer Service","ทดลอง: JOB2700000 หรือ JOB2700001 (รหัส 5521)":"Try: JOB2700000 or JOB2700001 (code 5521)",
+"แบบฟอร์มเพื่อขอใบเสนอราคา":"Request a quotation","ชื่อผู้ติดต่อ":"Contact name","เบอร์ติดต่อกลับ":"Call-back number","E-MAIL":"E-MAIL","บริการที่สนใจ":"Service of interest",
+"เลือกบริการที่ท่านสนใจ":"Select a service","เวลาที่สะดวก":"Preferred time","เลือกเวลาที่ลูกค้าสะดวกติดต่อกลับ":"Select a convenient call-back time","รายละเอียด (ต้นทาง-ปลายทาง)":"Details (origin – destination)",
+"ยินยอมให้ ATS ใช้ข้อมูลนี้เพื่อจัดทำใบเสนอราคาและติดต่อกลับ ตาม":"I agree that ATS may use this information to prepare a quotation and contact me, under the",
+"ยินยอมให้ ATS ใช้ข้อมูลและรูปภาพนี้เพื่อตรวจสอบและแก้ไขปัญหา ตาม":"I agree that ATS may use this information and photos to investigate and resolve the issue, under the",
+"นโยบายความเป็นส่วนตัว":"Privacy Policy","ส่งข้อมูล":"Submit","กรอกชื่อผู้ติดต่อ ชื่อบริษัท และเบอร์ติดต่อกลับ":"Enter contact name, company and call-back number","เลือกบริการที่สนใจ":"Select a service",
+"ใส่รายละเอียดต้นทาง-ปลายทาง":"Enter origin – destination details","ส่งคำขอแล้ว":"Request sent","ฝ่ายขายจะติดต่อกลับตามช่วงเวลาที่เลือก":"Our sales team will contact you at your preferred time",
+"ไปหน้าติดตามสถานะ":"Go to tracking","ส่งเรื่องใหม่":"Send another",
+"ขนส่งข้ามแดน (Cross Border)":"Cross-border trucking","ขนส่งทางเรือ (Sea Freight)":"Sea freight","บริการอื่นๆ":"Other services",
+"ช่วงเช้า 08:30 - 12:00 น.":"Morning 08:30 – 12:00","ช่วงบ่าย 13:00 - 17:30 น.":"Afternoon 13:00 – 17:30","สะดวกทุกช่วงเวลาทำการ":"Any time during business hours",
+"บริษัท อัลเทอร์เนทีฟ ทรัคกิ้ง โซลูชั่น จำกัด":"Alternative Trucking Solution Co., Ltd.","TEL.":"TEL.","E-mail :":"E-mail :","เวลาทำการ":"Business hours","จันทร์ - ศุกร์ 08:30 - 17:30 น.":"Mon – Fri 08:30 – 17:30",
+"Online Channels":"Online Channels","ATS ยินดีให้บริการ":"ATS at your service","ติดต่อฝ่ายบริการลูกค้า":"Contact Customer Service","ตำแหน่งที่ตั้งบริษัท":"Company location",
+"สำนักงานใหญ่ (Head Office)":"Head Office","สำนักงานใหญ่":"Head Office","187 ถนนพุทธบูชา แขวงบางมด เขตจอมทอง กรุงเทพมหานคร 10150":"187 Phutthabucha Rd., Bang Mot, Chom Thong, Bangkok 10150",
+"โทรศัพท์สำนักงานใหญ่:":"Head office phone:","อีเมลติดต่อ:":"Contact email:","เวลาทำการ:":"Business hours:","เปิดนำทาง Google Maps":"Navigate with Google Maps","แชร์พิกัด":"Share location",
+"เปิดแผนที่ใน Google Maps":"Open in Google Maps","ถนนพุทธบูชา":"Phutthabucha Rd.","ATS สำนักงานใหญ่":"ATS Head Office",
+"ข้อเสนอแนะด้านบริการ":"Service feedback","ทุกความคิดเห็นของท่านมีความสำคัญ เพื่อนำไปพัฒนาการให้บริการของ ATS ให้ดียิ่งขึ้น":"Every comment matters and helps ATS improve our service",
+"ความพึงพอใจโดยรวมในการใช้บริการ":"Overall satisfaction","เลือกหัวข้อที่ต้องการให้ข้อเสนอแนะ ":"Select a topic","ชื่อผู้ติดต่อ (ไม่บังคับ)":"Contact name (optional)","เลขที่ Job Booking":"Job booking no.",
+"เบอร์ติดต่อกลับ (ถ้าต้องการให้โทรกลับ)":"Call-back number (if you'd like a call)","รายละเอียดข้อเสนอแนะ คำติชม หรือสิ่งที่อยากให้เราพัฒนาเพิ่มเติม...":"Your suggestions, comments or what we could improve…",
+"ส่งข้อเสนอแนะ":"Send feedback","ขอบคุณสำหรับข้อเสนอแนะ":"Thank you for your feedback","ความเห็นนี้ส่งตรงถึงฝ่ายบริหารคุณภาพแล้ว":"Your comment went straight to our quality team",
+"ขอขอบคุณที่ไว้วางใจให้เราดูแลการขนส่งของคุณ ข้อมูลทั้งหมดจะถูกส่งตรงถึงฝ่ายบริหารคุณภาพเพื่อปรับปรุงบริการอย่างต่อเนื่อง":"Thank you for trusting us with your shipments. All feedback goes directly to our quality team for continuous improvement.",
+"ชื่อผู้แจ้ง *":"Your name *","เบอร์ติดต่อ *":"Phone *","ชื่อผู้แจ้ง":"Your name","เบอร์ติดต่อ":"Phone","เลข Job Booking ที่มีปัญหา":"Job booking no. with the issue","EX. JOB2700000":"e.g. JOB2700000",
+"พบปัญหาเรื่องอะไร":"What's the problem?","ต้องแนบรูป":"Photo required","รายละเอียด & รูปถ่ายหลักฐาน":"Details & photo evidence","จิ้มเลือกอาการที่พบ (ไม่ต้องพิมพ์เอง):":"Tap what applies (no typing needed):",
+"พิมพ์รายละเอียดเพิ่มเติม (ถ้ามี)...":"Add more details (optional)…","แนบรูปภาพหลักฐาน":"Attach photo evidence","(ไม่บังคับ)":"(optional)","(จำเป็นสำหรับหัวข้อนี้)":"(required for this category)",
+"เพิ่มรูปภาพ":"Add photo","ส่งแจ้งปัญหา":"Submit issue","กรอกชื่อผู้แจ้งและเบอร์ติดต่อ":"Enter your name and phone","กรอกเลข Job Booking ที่มีปัญหา":"Enter the job booking no.","เลือกเรื่องที่พบปัญหา":"Choose the problem type",
+"รับเรื่องแจ้งปัญหาแล้ว":"Issue received","เจ้าหน้าที่ได้รับแจ้งทันทีและจะติดต่อกลับโดยเร็ว":"Our team has been notified and will contact you shortly",
+"กล่องบุบ, เปียก, ของไม่ครบ":"Dented, wet, missing items","คิวด่านยาว, เช็กพิกัดรถ":"Long queue, truck location","ค่าล่วงเวลา, ค่าผ่านแดน":"Overtime, border fees","Invoice, Packing List, CMR":"Invoice, Packing List, CMR",
+"ซีลตู้ชำรุด, รถเสีย, ตู้รั่ว":"Broken seal, breakdown, leaks","เปลี่ยนจุดส่ง, ติดต่อเจ้าหน้าที่":"Change drop-off, contact staff",
+"CONTACT SALE":"CONTACT SALES","ติดต่อฝ่ายขาย":"Contact Sales","ฝ่ายขาย ATS":"ATS Sales","ขอราคา เปิดเส้นทางใหม่ งานข้ามแดนและทางเรือ":"Quotes, new lanes, cross-border and sea freight",
+"กรอกแบบฟอร์มขอใบเสนอราคา":"Fill in the quotation form","โทรฟรีผ่านอินเทอร์เน็ต":"Free internet call","ขอราคา":"Quote","ติดต่อ CS":"Contact CS","ฝ่ายขาย":"Sales",
+"ต้นทาง ":"Origin","ปลายทาง ":"Destination",
+"ตัวอย่าง":"sample","เปิด LINE OA Manager":"Open LINE OA Manager","ตอบแล้ว":"Replied","บันทึกว่าตอบแล้ว":"Marked as replied","คัดลอกไปวางใน OA Manager":"Copy to paste in OA Manager","คัดลอกแล้ว วางในแชท OA Manager ได้เลย":"Copied — paste it into the OA Manager chat",
+"แพ็กเกจ LINE OA ฟรี: ตอบลูกค้าใน":"Free LINE OA plan: reply in","(ไม่เสียโควตา) แล้วกด “ตอบแล้ว” ที่นี่ · ข้อความที่ตอบใน OA Manager จะไม่แสดงในประวัติแชทของ CRM":"(no quota used), then tap “Replied” here · replies sent in OA Manager don’t appear in the CRM chat history",
+"แชท LINE: วิธีตอบ (oa_manager = ตอบใน OA Manager ไม่เสียโควตา · crm = ตอบจาก CRM นับโควตา)":"LINE chat: reply mode (oa_manager = reply in OA Manager, no quota · crm = reply from CRM, uses quota)",
+"ตั้งค่าให้ตอบแชทใน LINE OA Manager (แพ็กเกจฟรี) เปลี่ยนเป็น crm ได้ที่ ตั้งค่าแอป เมื่ออัปเกรดแพ็กเกจ":"Chats are set to be answered in LINE OA Manager (free plan). Switch to crm in App settings after upgrading the plan","แชท LINE":"LINE chat","แชท":"Chat","ค้นหาชื่อหรือข้อความ":"Search name or message","ค้นหาแชท":"Search chats","ยังไม่มีคนดูแล":"Unassigned","อาจเป็นลีด":"Possible lead","เป็นลีดแล้ว":"Lead created",
+"ยังไม่เชื่อมลูกค้า":"Not linked","ไม่มีบทสนทนา":"No conversations","เลือกบทสนทนาทางซ้ายเพื่อเริ่มตอบลูกค้า":"Pick a conversation on the left to reply","ยังไม่เชื่อมกับลูกค้าในระบบ":"Not linked to a customer",
+"ลูกค้าบล็อก OA แล้ว":"Customer blocked the OA","— เชื่อมกับลูกค้า —":"— Link to customer —","เชื่อมกับลูกค้า":"Link to customer","— ยังไม่มีคนดูแล —":"— Unassigned —","คุณดูแลแชทนี้":"You own this chat","รับแชทนี้":"Take this chat",
+"รอลูกค้า":"Waiting on customer","สร้างลีดจากแชท":"Create lead from chat","ยังไม่มีข้อความ":"No messages yet","พิมพ์ข้อความถึงลูกค้า (Enter ส่ง · Shift+Enter ขึ้นบรรทัดใหม่)":"Message the customer (Enter to send · Shift+Enter for a new line)",
+"ส่ง":"Send","ทุกข้อความที่ส่งจากที่นี่นับโควตาข้อความ LINE OA 1 ข้อความ":"Each message sent here uses 1 message from the LINE OA quota","เชื่อมกับลูกค้าแล้ว":"Linked to customer","มอบหมายแล้ว":"Assigned","คุณรับแชทนี้แล้ว":"You took this chat",
+"อัปเดตสถานะแล้ว":"Status updated","ระบบแนบข้อความล่าสุดของลูกค้าไว้ในกิจกรรมของดีล":"The customer’s latest messages are attached to the deal activity","มูลค่าประมาณ (บาท)":"Estimated value (THB)","ถ้ายังไม่มีในระบบ":"If not in the system",
+"สร้างลีด":"Create lead","สร้างลีดแล้ว อยู่ในไปป์ไลน์ดีล":"Lead created — it’s in the deal pipeline","แชท LINE รอตอบ":"LINE chats awaiting reply","[รูปภาพ] เปิดดู":"[Photo] open","[สติกเกอร์]":"[Sticker]","[รูปภาพ]":"[Photo]",
+"ยังไม่มีแชท LINE ที่เชื่อมกับลูกค้ารายนี้ เชื่อมได้จากหน้าแชท LINE":"No LINE chats linked to this customer yet — link one from LINE chat","พิมพ์ข้อความก่อนส่ง":"Type a message first","แชทนี้สร้างลีดไปแล้ว":"A lead was already created from this chat",
+"บัญชีนี้ไม่มีสิทธิ์ใช้แชท":"This account can’t use chat","ไม่พบบทสนทนา":"Conversation not found","บัญชีนี้ไม่มีสิทธิ์ดูบทสนทนานี้":"This account can’t view this conversation","มอบหมายแชทให้คนอื่นได้เฉพาะผู้จัดการ":"Only managers can assign chats to others",
+"สร้างลีดได้เฉพาะฝ่ายขาย":"Only Sales can create leads","ลูกค้าบล็อกหรือเลิกเป็นเพื่อนกับ LINE OA แล้ว ส่งข้อความไม่ได้":"The customer blocked or unfriended the LINE OA — messages can’t be sent","ข้อความยาวเกิน 2,000 ตัวอักษร":"Message is over 2,000 characters",
+"แชท LINE: โควตาที่สำรองไว้แจ้งสถานะงาน (ข้อความ)":"LINE chat: quota reserved for status updates (messages)","แชท LINE: คำที่บ่งบอกว่าอาจเป็นลีด (คั่นด้วย |)":"LINE chat: possible-lead keywords (separate with |)","แชท LINE: ข้อความสำเร็จรูป (คั่นด้วย |)":"LINE chat: quick replies (separate with |)",
+"LINE Chat Edition":"LINE Chat Edition","ตอบแชท LINE":"Replied to LINE chat","อัปเดตแชท LINE":"Updated LINE chat","สร้างลีดจากแชท LINE":"Created lead from LINE chat","คุณ:":"You:","เรา:":"Us:","CS ผู้ดูแล":"CS owner","ยังไม่ระบุ (ระบบใส่ให้เมื่อมีคนอัปเดตสถานะครั้งแรก)":"Not set (filled automatically by the first status update)","CS ผู้ดูแลงาน (ใช้คิดคะแนนรายคน)":"CS owner (used for per-person scores)",
+"CS ผู้ดูแลงาน":"CS owner","— ยังไม่ระบุ —":"— Not set —","ผลงานปิดดีลรายคน":"Deals closed per salesperson","พนักงานขาย":"Salesperson","ไม่สำเร็จ ":"Lost","มูลค่าเฉลี่ย/ดีล":"Avg. deal value",
+"เวลาปิด (วัน)":"Days to close","ดีลเปิดอยู่":"Open deals","เลยกำหนดปิด":"Past close date","อันดับ 1":"Top",
+"ยอดปิดได้และอัตราปิดนับเฉพาะดีลที่ปิดในช่วงที่เลือก ดีลเปิดอยู่และเลยกำหนดปิดเป็นสถานะ ณ ตอนนี้":"Won value and win rate count deals closed in the selected period; open and overdue deals are as of now",
+"คะแนนรายคน (ฝ่ายบริการลูกค้า)":"Scores per person (Customer Service)","พนักงาน":"Staff","งานที่ดูแล":"Jobs handled","พึงพอใจ":"Satisfied","รับเรื่องแจ้งปัญหา":"Issues taken","เวลาตอบรับ":"First response",
+"คะแนนผูกกับ CS ผู้ดูแลงานตามเลข Job ที่ลูกค้าให้คะแนน":"Scores are linked to the CS owner of the job number the customer rated",
+"เปลี่ยนผู้ดูแลงานได้เฉพาะผู้จัดการฝ่ายบริการลูกค้าและกรรมการผู้จัดการ":"Only the Customer Service Manager and Managing Director can change the job owner","คะแนนความพึงพอใจจากลูกค้า":"Customer satisfaction scores","ส่งออกสรุปคะแนน":"Export score summary","คะแนนเฉลี่ย":"Average score","พึงพอใจ (4–5 ดาว)":"Satisfied (4–5 stars)","สัดส่วนลูกค้าที่พอใจ":"share of satisfied customers",
+"ไม่พอใจ (1–2 ดาว)":"Unhappy (1–2 stars)","ควรติดตามทุกราย":"follow up every one","ติดตามคะแนนต่ำแล้ว":"Low scores followed up","ปิดเรื่องแล้ว / คะแนนต่ำทั้งหมด":"closed / all low scores","การกระจายคะแนน":"Score distribution",
+"จำนวนความเห็น":"Reviews","คะแนนตามหัวข้อ (ต่ำสุดอยู่บน)":"Score by topic (lowest first)","ลูกค้าที่คะแนนต่ำสุด":"Lowest-scoring customers","คะแนนตามเส้นทาง":"Score by route","ความเห็น":"Reviews",
+"1–2 ดาว":"1–2 stars","ความเห็นคะแนนต่ำล่าสุด":"Latest low-score comments","ไม่มีคะแนนต่ำในช่วงที่เลือก":"No low scores in this period","ไม่ได้เชื่อมบัญชี":"Not linked","แจ้งปัญหา & ข้อเสนอแนะ":"Issues & feedback","ผู้ดูแลระบบ (Admin) – จัดการระบบ ผู้ใช้ สำรองข้อมูล ไม่เห็นข้อมูลธุรกิจ":"Admin – system, users, backups; no business data",
+"ใช้ชื่อผู้ใช้ที่ผู้ดูแลระบบสร้างให้":"Use the username your Admin created for you","กรอกรหัสชั่วคราวที่ได้รับจากผู้ดูแลระบบ":"Enter the temporary password from your Admin",
+"ฝ่ายบริการลูกค้าเห็นงานขนส่งและกล่องบริการ · ฝ่ายขายเห็นไปป์ไลน์ดีล · ผู้ดูแลระบบเห็นเฉพาะเมนูจัดการระบบ · กรรมการผู้จัดการเห็นทุกอย่าง":"Customer Service sees shipments and issues · Sales sees the pipeline · Admin sees system menus only · the Managing Director sees everything",
+"เพิ่งส่งจาก MINI App":"Just sent from MINI App","รูปภาพ":"Photos","ไม่มี":"None","กรรมการผู้จัดการ":"Managing Director","ผู้จัดการฝ่ายบริการลูกค้า":"Customer Service Manager","ฝ่ายบริการลูกค้า":"Customer Service","ผจก.ฝ่ายขาย":"Sales Mgr","ผจก.ฝ่ายบริการลูกค้า":"CS Mgr",
+"ฝ่ายขาย – ดีลของตัวเอง ลูกค้า งานติดตาม":"Sales – own deals, customers, follow-ups","ฝ่ายบริการลูกค้า – งานขนส่ง กล่องบริการ ลูกค้า งานติดตาม":"Customer Service – shipments, service inbox, customers, follow-ups",
+"ผู้จัดการฝ่ายบริการลูกค้า – ทุกอย่างของฝ่ายบริการ + มอบหมายเรื่อง":"Customer Service Manager – everything in service + assigns cases","Admin – จัดการระบบ ผู้ใช้ สำรองข้อมูล ไม่เห็นข้อมูลธุรกิจ":"Admin – system, users, backups; no business data",
+"กรรมการผู้จัดการ – ทุกเมนู + จัดการผู้ใช้":"Managing Director – all menus + user management",
+"ฝ่ายบริการลูกค้าเห็นงานขนส่งและกล่องบริการ · ฝ่ายขายเห็นไปป์ไลน์ดีล · Admin เห็นเฉพาะเมนูจัดการระบบ · กรรมการผู้จัดการเห็นทุกอย่าง":"Customer Service sees shipments and the service inbox · Sales sees the pipeline · Admin sees system menus only · the Managing Director sees everything",
+"ใช้ชื่อผู้ใช้ที่ Admin สร้างให้":"Use the username your Admin created for you","กรอกรหัสชั่วคราวที่ได้รับจาก Admin":"Enter the temporary password from your Admin",
+"แก้ราคาขายและต้นทุนได้เฉพาะกรรมการผู้จัดการและผู้จัดการฝ่ายขาย":"Only the Managing Director and the Sales Manager can edit price and cost",
+"ราคาและต้นทุนเห็นเฉพาะกรรมการผู้จัดการและผู้จัดการฝ่ายขาย ใช้คำนวณกำไรต่อเส้นทางในหน้ารายงาน":"Price and cost are visible only to the Managing Director and the Sales Manager, and feed the margin-by-route report",
+"กรอกชื่อที่แสดง":"Enter a display name","อีเมล (สำหรับแจ้งเตือน)":"Email (for notifications)","จัดการระบบ":"System admin","สถานะระบบ":"System status","สถานะ":"Status","ผู้ใช้":"Users","ประวัติ":"Log","ตั้งค่าแอป":"App settings","ตั้งค่า":"Settings","กำลังตรวจสอบ…":"Checking…",
+"ตั้งค่า Script Properties":"Script Properties","ครบทุกค่าที่จำเป็น":"All required values set","สำรองข้อมูลอัตโนมัติทุกคืน":"Nightly automatic backup","เปิดอยู่":"On",
+"ยังไม่ได้ตั้ง (เมนูในชีต: ตั้งสำรองข้อมูลอัตโนมัติทุกคืน)":"Not set (sheet menu: set nightly backup)","สำรองข้อมูลล่าสุด":"Last backup","ยังไม่เคยสำรอง":"Never backed up",
+"อีเมลสรุปงานทุกเช้า":"Morning summary emails","ยังไม่ได้ตั้ง (เมนูในชีต: ตั้งอีเมลสรุปงานถึงพนักงานทุกเช้า)":"Not set (sheet menu: set morning summary emails)","โควตาอีเมลคงเหลือวันนี้":"Email quota left today",
+"ตรวจไม่ได้":"Unavailable","พื้นที่ Google ชีต":"Google Sheets capacity","บัญชีเจ้าของระบบ":"System owner account","ล็อกอินไม่สำเร็จ 24 ชม.":"Failed sign-ins (24 h)","ตรวจอีกครั้ง":"Check again",
+"คัดลอกลิงก์ระบบ":"Copy system link","รายการตรวจสุขภาพระบบ":"Health checks","ใช้งานอยู่":"Active","ไม่ได้รับแจ้งเตือน":"Not receiving notifications","จัดการผู้ใช้":"Manage users","ความปลอดภัย":"Security",
+"ไม่มีการล็อกอินผิดใน 24 ชั่วโมง":"No failed sign-ins in 24 hours","ดูการล็อกอินไม่สำเร็จ":"View failed sign-ins","ข้อมูลในแต่ละแผ่นงาน":"Data per sheet","แผ่นงาน":"Sheet","แถวข้อมูล":"Rows","คอลัมน์":"Columns",
+"สัดส่วนพื้นที่":"Share of space","ไม่พบแผ่นงาน กดเมนู ตั้งค่าครั้งแรก":"Sheet missing — run First-time setup","ตั้งแล้ว":"Set","จำเป็น · ยังไม่ตั้ง":"Required · not set",
+"ระบบไม่แสดงค่าจริงเพื่อความปลอดภัย แก้ได้ใน Apps Script › Project Settings › Script properties":"Values are hidden for security. Edit them in Apps Script › Project Settings › Script properties",
+"เช่น ส่งออก, JOB2700000":"e.g. export, JOB2700000","เฉพาะล็อกอินไม่สำเร็จ":"Failed sign-ins only","ส่งออก Excel":"Export Excel","การกระทำ":"Action","ไม่พบรายการตามเงื่อนไข":"No matching entries",
+"แสดงล่าสุดไม่เกิน 300 รายการ ใช้ตัวกรองหรือส่งออก Excel เพื่อดูทั้งหมด":"Showing the latest 300 entries — use filters or export to see everything",
+"ระบบทำสำเนาไฟล์ฐานข้อมูลทั้งไฟล์ทุกคืน เก็บย้อนหลัง 30 ชุด กดสำรองเองได้ก่อนนำเข้าไฟล์ใหญ่หรือแก้ข้อมูลจำนวนมาก":"The whole database file is copied every night and 30 copies are kept. Back up manually before big imports or bulk edits.",
+"ไฟล์สำรองล่าสุด":"Recent backups","เปิด":"Open","ยังไม่มีไฟล์สำรอง":"No backups yet","ยังไม่ได้ตั้งค่า BACKUP_FOLDER_ID":"BACKUP_FOLDER_ID not set","ขนาด":"Size",
+"กู้คืน: เปิดไฟล์สำรองใน Google Drive แล้วคัดลอกแผ่นงานที่ต้องการกลับไปไฟล์หลัก หรือติดต่อไอทีเพื่อสลับไฟล์ทั้งชุด ควรทดลองกู้คืนอย่างน้อยปีละครั้ง":"Restore: open the backup in Google Drive and copy the sheets you need back to the main file, or have IT swap the whole file. Test a restore at least once a year.",
+"ข้อมูลที่ลูกค้าเห็นใน LINE MINI App แก้แล้วมีผลภายใน 5 นาที ไม่ต้องแก้โค้ดหรือเปิดชีต":"What customers see in the LINE MINI App — changes apply within 5 minutes, no code or sheet editing",
+"ข้อมูลติดต่อและลิงก์":"Contact details & links","พนักงานในหน้า Contact CS":"Staff on the Contact CS page","เพิ่ม":"Add","พนักงานลาออก: เอาเครื่องหมาย \"แสดง\" ออก หรือกดลบ":"When staff leave: untick “Show” or delete",
+"ชื่อเล่น":"Nickname","แสดง":"Show","ลบ":"Delete","ยังไม่มีรายชื่อ":"No staff yet","บันทึกการตั้งค่า":"Save settings","บันทึกแล้ว MINI App จะอัปเดตภายใน 5 นาที":"Saved — the MINI App updates within 5 minutes",
+"เบอร์สำนักงานใหญ่":"Head office phone","เบอร์ต่อฝ่ายขาย":"Sales extension","ลิงก์ Facebook":"Facebook link","ลิงก์ LINE OA":"LINE OA link","ลิงก์ Instagram":"Instagram link","ลิงก์ 3CX Talk ฝ่ายขาย":"Sales 3CX Talk link",
+"รายการบริการในฟอร์มขอราคา (บรรทัดละ 1 บริการ)":"Services in the quote form (one per line)","ลิงก์นโยบายความเป็นส่วนตัว":"Privacy policy link","บังคับออกจากระบบ":"Force sign-out","ออกจากระบบทุกเครื่องแล้ว":"Signed out on all devices",
+"ประวัติการใช้งาน (Audit log)":"Audit log","แก้ไขตั้งค่าแอป":"Edited app settings","แก้ไขข้อมูลลูกค้า":"Edited customer","รายงาน":"Reports","รายงานวิเคราะห์":"Analytics reports","ยอดขาย ลีด เวลาตอบรับ ส่งตรงเวลา กำไรต่อเส้นทาง":"Sales, leads, response time, on-time delivery, margin by route",
+"กำลังคำนวณ…":"Calculating…","ยอดขายและลีด":"Sales & leads","ยอดปิดได้":"Won value","ดีลใหม่ ":"New deals","ในช่วงที่เลือก":"in selected period","ระยะเวลาปิดการขาย":"Sales cycle",
+"มัธยฐาน ตั้งแต่สร้างจนปิดได้":"median, created to won","ยอดปิดได้ (บาท)":"Won value (THB)","ลีดจากช่องทางไหนปิดได้ดีที่สุด":"Which lead sources convert best","ลีด":"Leads","อัตราปิด":"Win rate",
+"ยังไม่มีข้อมูล":"No data yet","ยังไม่มีดีลที่ไม่สำเร็จ":"No lost deals yet","บริการลูกค้า":"Customer service","เวลาตอบรับครั้งแรก":"First response time","มัธยฐานเฉลี่ยรายเดือน":"avg. of monthly medians",
+"ตอบรับภายใน 1 ชม.":"Responded within 1 h","สัดส่วนเรื่องที่รับทันเวลา":"share of cases taken in time","เวลาแก้ไขจนปิดเรื่อง":"Time to resolve","ความพึงพอใจ":"Satisfaction",
+"เวลาตอบรับครั้งแรก (ชม.)":"First response (h)","ปัญหาที่พบบ่อย":"Most common issues","การส่งตรงเวลา":"On-time delivery","อัตราส่งตรงเวลา":"On-time rate","งานที่ส่งถึง":"Delivered jobs",
+"งานที่ไม่มีวันนัดส่ง":"Jobs without a planned date","ใส่วันนัดส่งเพื่อให้วัดได้ครบ":"Add planned dates for full coverage","รายได้และกำไรต่อเส้นทาง":"Revenue & margin by route",
+"ใส่ราคาขายและต้นทุนในหน้างานขนส่งให้ครบ ตัวเลขกำไรจะแม่นขึ้น":"Enter selling price and cost on each shipment for more accurate margins","รายได้":"Revenue","ต้นทุน":"Cost","กำไรขั้นต้น":"Gross margin",
+"อัตรากำไร":"Margin","เส้นทาง":"Route","กำไร":"Margin","ยังไม่มีงานที่ใส่ราคา":"No priced jobs yet","ไม่มีรายงานสำหรับบทบาทนี้":"No reports for this role",
+"วันนัดส่ง":"Planned delivery","ยังไม่ระบุ":"Not set","ส่งถึงจริง":"Delivered at","ตรงเวลา":"On time","ล่าช้า":"Late","ราคาขาย":"Selling price","แก้ไขข้อมูลงาน":"Edit job details",
+"ราคาขาย (บาท)":"Selling price (THB)","ต้นทุน (บาท)":"Cost (THB)","ราคาและต้นทุนเห็นเฉพาะผู้ดูแลระบบและผู้จัดการฝ่ายขาย ใช้คำนวณกำไรต่อเส้นทางในหน้ารายงาน":"Price and cost are visible only to administrators and the sales manager, and feed the margin-by-route report",
+"วันนัดส่ง (ใช้วัดอัตราส่งตรงเวลา)":"Planned delivery (used for on-time rate)","เลยกำหนดส่ง":"Past due","นัดส่ง":"Due",
+"แก้ราคาขายและต้นทุนได้เฉพาะผู้ดูแลระบบและผู้จัดการฝ่ายขาย":"Only administrators and the sales manager can edit price and cost","ลูกค้าเดิมแนะนำ":"Referral","ไม่ระบุ":"Not specified",
+"เปิดรายงาน":"Opened reports","แก้ไขข้อมูลงาน ":"Edited job","จดจำการเข้าสู่ระบบในเครื่องนี้ 6 ชั่วโมง":"Keep me signed in on this device for 6 hours","เข้าครั้งแรกด้วยรหัสชั่วคราว ต้องตั้งรหัสผ่านของตัวเองก่อน":"You signed in with a temporary password — set your own password first",
+"ตั้งรหัสผ่านใหม่สำหรับบัญชีนี้":"Set a new password for this account","บัญชีทดลอง: ช่องรหัสชั่วคราวใส่อะไรก็ได้ แล้วตั้งรหัสใหม่ เช่น Demo1234":"Demo account: type anything as the temporary password, then set a new one such as Demo1234",
+"แสดงรหัสผ่าน":"Show passwords","ยาวอย่างน้อย 8 ตัว":"At least 8 characters","มีตัวอักษร (a-z)":"Contains a letter (a-z)","มีตัวเลข (0-9)":"Contains a number (0-9)","ยืนยันรหัสผ่านตรงกัน":"Passwords match",
+"ใช้บัญชีอื่น / ออกจากระบบ":"Use another account / sign out","กรอกรหัสชั่วคราวที่ได้รับจากผู้ดูแลระบบ":"Enter the temporary password from your administrator","กรอกรหัสผ่านเดิม":"Enter your current password",
+"รหัสผ่านใหม่ยังไม่ครบเงื่อนไขด้านบน":"The new password doesn't meet the requirements above","ขนส่งข้ามแดน":"Cross-border","ศรีราชา → เวียงจันทน์":"Si Racha → Vientiane","ค้นหาลูกค้า":"Search customers","หัวข้อ":"Topic","ล่าสุด":"Latest"
+});
+I18N.pat([
+  [/^(อรุณสวัสดิ์|สวัสดีตอนบ่าย|สวัสดีตอนเย็น), (.+)$/, (_,g,n)=>({"อรุณสวัสดิ์":"Good morning","สวัสดีตอนบ่าย":"Good afternoon","สวัสดีตอนเย็น":"Good evening"})[g]+", "+n],
+  [/^(\d+) ดีลเปิดอยู่$/, "$1 open deals"], [/^(\d+) ดีล$/, "$1 deals"], [/^ปิดได้ (\d+)$/, "Won $1"], [/^ไม่สำเร็จ (\d+)$/, "Lost $1"],
+  [/^ค้างเกิน (\d+) ชม\. (\d+) งาน$/, "$2 stale > $1 h"], [/^จาก (\d+) ความเห็น \(เต็ม 5\)$/, "from $1 reviews (out of 5)"], [/^ทั้งหมดที่เปิดอยู่ (\d+)$/, "$1 open in total"],
+  [/^(.+) ไม่ได้อัปเดต (\d+) ชม\.$/, "$1 not updated for $2 h"], [/^งานไม่อัปเดตเกิน (\d+) ชม\.$/, "Not updated > $1 h"], [/^ค้าง > (\d+) ชม\.$/, "Stale > $1 h"],
+  [/^ไม่อัปเดต (\d+) ชม\.$/, "Not updated $1 h"], [/^(\d+) ชม\.$/, "$1 h"], [/^(\d+) กำลังขนส่ง$/, "$1 in transit"],
+  [/^ลีดยังไม่มอบหมาย (\d+)$/, "Unassigned leads $1"], [/^ยังไม่มีคนรับ (\d+)$/, "Unclaimed $1"], [/^รหัสลูกค้า:? (.+)$/, "Customer code: $1"], [/^รหัสยืนยัน:? (.+)$/, "Verify code: $1"],
+  [/^ผู้ดูแล (.+)$/, (_,n)=>"Owner: "+I18N.t(n)], [/^คาดว่าปิด (.+)$/, "Expected close $1"], [/^วันนี้ (\d{1,2}:\d{2}) น\.$/, "Today $1"], [/^เมื่อวาน (\d{1,2}:\d{2}) น\.$/, "Yesterday $1"],
+  [/^(\d{1,2}) (ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)(?: (\d{1,2}:\d{2}))?(?: น\.)?$/, (_,d,m,tm)=>d+" "+I18N.MON[m]+(tm?" "+tm:"")],
+  [/^(\d{1,2}\/\d{1,2}\/\d{4}(?: \d{1,2}:\d{2})?) น\.$/, "$1"], [/^(\d{1,2}:\d{2}) น\.$/, "$1"],
+  [/^ย้ายดีล “(.+)” ไปขั้น (.+?)(?: \(เหตุผล: (.+)\))?$/, (_,d,s,r)=>"Moved “"+d+"” to "+I18N.t(s)+(r?" (reason: "+I18N.t(r)+")":"")],
+  [/^สร้างดีล: (.+)$/, "Created deal: $1"], [/^แก้ไขดีล: (.+)$/, "Edited deal: $1"], [/^ทำงานติดตามเสร็จ: (.+)$/, "Completed follow-up: $1"],
+  [/^ลูกค้าส่งคำขอใบเสนอราคาผ่าน MINI App \((.+?)\) ผู้ติดต่อ (.+?)(?: โทร (.+))?$/, (_,r,c,p)=>"Customer requested a quote via MINI App ("+r+") — contact "+c+(p?", tel "+p:"")],
+  [/^ย้ายไปขั้น “(.+)” แล้ว$/, (_,s)=>"Moved to “"+I18N.t(s)+"”"], [/^สร้างงาน (.+) แล้ว$/, "Job $1 created"], [/^มอบหมายให้ (.+) แล้ว$/, "Assigned to $1"],
+  [/^แจ้งลูกค้า (\d+) บัญชี$/, "notified $1 LINE account(s)"], [/^เข้าใช้ล่าสุด (.+)$/, (_,v)=>"Last sign-in "+I18N.t(v)], [/^อีเมลแจ้งเตือน: (.+)$/, "Notification email: $1"],
+  [/^ส่งออก (\d+) แถว$/, "Exported $1 rows"], [/^(.+) ตั้งแต่$/, (_,v)=>I18N.t(v)+" from"], [/^ไฟล์ (.+)$/, "File $1"], [/^พบ (\d+) แถว$/, "Found $1 rows"], [/^คอลัมน์: (.+)$/, "Columns: $1"],
+  [/^งานใหม่ (\d+)$/, "New jobs $1"], [/^อัปเดต (\d+)$/, "Updated $1"], [/^สถานะใหม่ (\d+)$/, "New statuses $1"], [/^แถว (\d+): (.+)$/, (_,n,m)=>"Row "+n+": "+I18N.t(m)],
+  [/^เรียน (.+)$/, "Dear $1"], [/^ชื่อผู้ใช้: (.+)$/, "Username: $1"], [/^รหัสผ่านชั่วคราว: (.+)$/, "Temporary password: $1"], [/^ลิงก์: (.+)$/, "Link: $1"],
+  [/^สำรองแล้ว: (.+)$/, "Backed up: $1"], [/^(★+) (.+)$/, (_,s,t)=>s+" "+I18N.t(t)], [/^(\d) ดาว$/, (_,n)=>n+(n==="1"?" star":" stars")],
+  [/^รถ (.+)$/, "Truck $1"], [/^(.+) ต่อ (\d+)$/, (_,a,b)=>I18N.t(a)+" ext. "+b], [/^โทร (.+)$/, (_,v)=>"Call "+I18N.t(v)], [/^(\d+) \/ 3 รูป$/, "$1 / 3 photos"],
+  [/^รูปที่ (\d+)$/, "Photo $1"], [/^ลบรูปที่ (\d+)$/, "Remove photo $1"], [/^รูป (\d+)$/, "Photo $1"], [/^สถานะ: (.+)$/, (_,v)=>"Status: "+I18N.t(v)],
+  [/^อัปเดต (JOB.+)$/, "Update $1"], [/^บันทึกแล้ว$/, "Saved"], [/^รีเซ็ตรหัสผ่านของ (.+) \?$/, "Reset password for $1?"],
+  [/^บทบาทของ (.+)$/, "Role of $1"], [/^ความคืบหน้า (\d+)%$/, "Progress $1%"],
+  [/^ล่าสุด: (.+)$/, (_,v)=>"Latest: "+I18N.t(v)], [/^ที่มา: (.+)$/, (_,v)=>"Source: "+I18N.t(v)],
+  [/^เวอร์ชัน (.+) · ตรวจเมื่อ (.+)$/, (_,v,t)=>"Version "+v+" · checked "+I18N.t(t)], [/^ยังขาด: (.+)$/, "Missing: $1"], [/^(.+) \((\d+) ชม\.ที่แล้ว\)$/, (_,a,h)=>I18N.t(a)+" ("+h+" h ago)"],
+  [/^(\d+) ผู้รับ$/, "$1 recipients"], [/^ใช้ไป ([\d.]+)% ของ 10 ล้านช่อง$/, "$1% of 10 million cells used"], [/^(.+) · เป็นบัญชี Gmail ส่วนตัว ควรย้ายไปบัญชีบริษัท$/, "$1 · personal Gmail — move to a company account"],
+  [/^(\d+) ครั้ง$/, "$1 times"], [/^\((\d+)\/(\d+) ผ่าน\)$/, "($1/$2 passed)"], [/^จากทั้งหมด (\d+) บัญชี$/, "of $1 accounts"], [/^ยังไม่เคยเข้าใช้: (.+)$/, "Never signed in: $1"],
+  [/^ไม่ได้เข้าใช้เกิน 30 วัน \(ควรตรวจว่ายังทำงานอยู่ไหม\): (.+)$/, "Inactive over 30 days (check they still work here): $1"], [/^กิจกรรมทั้งหมด 7 วันล่าสุด: (\d+) รายการ$/, "Activity in the last 7 days: $1 entries"],
+  [/^บังคับให้ (.+) ออกจากระบบทุกเครื่อง \?$/, "Sign $1 out on all devices?"], [/^(\d[\d,]*) KB$/, "$1 KB"],
+  [/^ยังไม่อ่าน (\d+) บทสนทนา$/, "$1 unread"], [/^ลีด (D-.+)$/, "Lead $1"], [/^แชท LINE – (.+)$/, "LINE chat – $1"], [/^คุณ: (.+)$/, (_,v)=>"You: "+v],
+  [/^ทุกข้อความที่ส่งจากที่นี่นับโควตา LINE OA · เดือนนี้ใช้ไป ([\d,]+) \/ ([\d,]+) · สำรองไว้แจ้งสถานะงาน ([\d,]+)$/, "Each message here uses LINE OA quota · used $1 / $2 this month · $3 reserved for status updates"],
+  [/^โควตาข้อความ LINE เดือนนี้เหลือ (\d+) ข้อความ.*$/, "Only $1 LINE messages left this month (reserve kept for status updates). Ask a manager to upgrade the plan, or reply in LINE OA Manager instead"],
+  [/^กำลังเปิดหน้าโทรศัพท์ · ระบบจะกดเบอร์ต่อ (\d+) ให้เมื่อสายเชื่อมต่อ \(คัดลอกเบอร์ต่อไว้ให้แล้ว\)$/, "Opening your phone app · extension $1 is dialled automatically when the call connects (extension copied)"],
+  [/^คัดลอก (.+?) แล้ว · กำลังเปิดแอปโทรศัพท์$/, (_,n)=>"Copied "+n.replace(" ต่อ "," ext. ")+" · opening your phone app"],
+  [/^กำลังโทร (.+?) · โทรศัพท์จะกดเบอร์ต่อให้เองเมื่อสายติด$/, (_,n)=>"Calling "+n.replace(" ต่อ "," ext. ")+" · your phone dials the extension when the call connects"],
+  [/^กำลังโทร (.+?) · เมื่อสายติด กดเบอร์ต่อ (\d+)$/, "Calling $1 · when the call connects, dial extension $2"],
+  [/^คัดลอกเบอร์ (.+?) แล้ว$/, (_,n)=>"Copied "+n.replace(" ต่อ "," ext. ")],
+  [/^คัดลอกเบอร์ (.+)$/, (_,n)=>"Copy "+n.replace(" ต่อ "," ext. ")],
+  [/^ดูแลโดย (.+)$/, "Handled by $1"], [/^คะแนนผูกกับ CS ผู้ดูแลงานตามเลข Job ที่ลูกค้าให้คะแนน · มี (\d+) ความเห็นที่ยังระบุคนดูแลไม่ได้ \(ลูกค้าไม่ได้กรอกเลข Job หรืองานยังไม่มีผู้ดูแล\)$/, "Scores are linked to the CS owner of the rated job · $1 reviews couldn't be attributed (no job number or no owner)"],
+  [/^([\d.]+) \/ 5$/, "$1 / 5"], [/^จาก (\d+) ความเห็น$/, "from $1 reviews"], [/^ผู้รับผิดชอบ: (.+)$/, "Assignee: $1"],
+  [/^(\d+) รูป$/, "$1 photo(s)"], [/^แก้ไขข้อมูลผู้ใช้: (.+)$/, "Edit user: $1"],
+  [/^(\d+) เดือน$/, "$1 months"], [/^(\d+) วัน$/, "$1 days"], [/^(\d+) นาที$/, "$1 min"], [/^([\d.]+) ชม\.$/, "$1 h"], [/^คำนวณเมื่อ (.+)$/, (_,v)=>"Calculated "+I18N.t(v)],
+  [/^จาก (\d+) งานที่มีวันนัดส่ง$/, "of $1 jobs with a planned date"], [/^เต็ม 5 · ค้างอยู่ตอนนี้ (\d+) เรื่อง$/, "out of 5 · $1 open now"], [/^มีราคาแล้ว (\d+)\/(\d+) งาน \((\d+)%\)$/, "Priced $1/$2 jobs ($3%)"],
+  [/^ไม่มีต้นทุน (\d+)$/, "$1 without cost"], [/^([\d.]+)% ของรายได้$/, "$1% of revenue"], [/^(เลยกำหนดส่ง|นัดส่ง) (.+)$/, (_,a,b)=>(a==="นัดส่ง"?"Due ":"Past due ")+b], [/^แก้ไข (JOB.+)$/, "Edit $1"],
+  [/^(.+?) \((\d+%)\)$/, (all,a,n)=>{ const x=I18N.t(a); return x===a ? all : x+" ("+n+")"; }],
+  [/^(.+?) \(([^()]*[\u0E00-\u0E7F][^()]*)\)$/, (all,a,b)=>{ const x=I18N.t(a), y=I18N.t(b); return (x===a&&y===b) ? all : x+" ("+y+")"; }],
+  [/^(.+?) \((\d+)\)$/, (all,a,n)=>{ const x=I18N.t(a); return x===a ? all : x+" ("+n+")"; }],
+  [/^(.+?) (\d+)$/, (all,a,n)=>{ const x=I18N.t(a); return x===a ? all : x+" "+n; }]
+]);
+
+I18N.start();
+</script>
+<script>
+/* ============ ตั้งค่า (ทีมไอทีแก้เฉพาะส่วนนี้) ============ */
+const CONFIG = {
+  LIFF_ID: "",            // จาก LINE Developers Console
+  API_URL: "https://script.google.com/macros/s/AKfycbzytTsaQAo9PBA47cgAD7KIky5wSnI_U5ruFn6n9RCAMQXgE57S8Vur4JVCyG_G0-xx/exec",  // URL Web App ของ Apps Script (Code.gs)
+  LIFF_SDK: "https://static.line-scdn.net/liff/edge/versions/2.31.2/sdk.js", // ต้อง 2.31.1 ขึ้นไป
+  SOCIAL: { facebook:"#", line:"#", instagram:"#" },   // ใส่ลิงก์จริง
+  AUTO_EXT: true,          // กดโทรครั้งเดียว: บน iPhone/Android ใส่เบอร์ต่อท้ายเบอร์ให้โทรศัพท์กดต่อเองเมื่อสายติด (คอมพิวเตอร์โทรเบอร์หลักอย่างเดียว)
+  EXT_PAUSE: 2,            // จำนวน "," ก่อนกดเบอร์ต่อ (1 = รอประมาณ 2 วินาที) เพิ่มถ้าระบบตอบรับ 3CX รับเบอร์ต่อไม่ทัน
+  SALE_TALK: "#",         // ลิงก์ 3CX Talk ของคิวฝ่ายขาย (ถ้ามี)
+  PRIVACY_URL: "privacy.html" // หน้านโยบายความเป็นส่วนตัว (วางไฟล์ privacy.html ไว้คู่กัน)
+  // เมื่อต่อ API_URL แล้ว ค่าติดต่อด้านล่างทั้งหมดจะถูกแทนด้วยค่าในแผ่นงาน Settings และ ContactStaff อัตโนมัติ
+};
+const DEMO = !CONFIG.API_URL;
+const LOGO = "data:image/png;base64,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";
+
+const COMPANY = {
+  th:"บริษัท อัลเทอร์เนทีฟ ทรัคกิ้ง โซลูชั่น จำกัด", en:"Alternative Trucking Solution Co., Ltd.",
+  addr:"187 ถนนพุทธบูชา แขวงบางมด เขตจอมทอง กรุงเทพมหานคร 10150",
+  tel:"02-874-1600", telRaw:"028741600", saleExt:"1102", email:"sales@atsthailand.com", hours:"จันทร์ - ศุกร์ 08:30 - 17:30 น.",
+  maps:"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Alternative Trucking Solution 187 ถนนพุทธบูชา บางมด จอมทอง กรุงเทพ")
+};
+// ลิงก์โทรออก: เบอร์แบบสากล (+66) ใช้ได้ทั้งซิมไทยและซิมต่างประเทศ · "," = รอสายเชื่อมต่อแล้วกดเบอร์ต่อให้อัตโนมัติ
+function telLink(ext){ const raw=String(COMPANY.telRaw||"").replace(/\D/g,""); const intl=raw.startsWith("0")?"+66"+raw.slice(1):raw; return "tel:"+intl+(ext&&autoExtOn()?",".repeat(Math.max(1,Number(CONFIG.EXT_PAUSE)||1))+String(ext).replace(/\D/g,""):""); }
+// กดเบอร์ต่ออัตโนมัติเฉพาะมือถือ (แอปโทรของ iPhone/Android รองรับ "," ส่วนแอปบนคอมพิวเตอร์บางตัวเอาเบอร์ต่อไปต่อท้ายจนโทรไม่ติด)
+function autoExtOn(){ return !!CONFIG.AUTO_EXT && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent||""); }
+function dialAttrs(ext,who){ return `href="${telLink(ext)}" target="_top" data-dial="${esc(ext||"")}" data-who="${esc(who||"")}"`; }
+const STAFF = [
+  {nick:"จิ๊บ", ext:"1201", email:"siriwan.n@atsthailand.com"},
+  {nick:"พีพี", ext:"1206", email:"theerat.c@atsthailand.com"},
+  {nick:"มุกมิ๊ก", ext:"1205", email:"nutsara.i@atsthailand.com"},
+  {nick:"บีบี", ext:"1207", email:"sirilak.n@atsthailand.com"}
+];
+const SERVICES = ["ขนส่งข้ามแดน (Cross Border)","ขนส่งทางเรือ (Sea Freight)","บริการอื่นๆ"]; // แก้ได้ในแผ่นงาน Settings (key: services)
+const privacyLink = () => `<a href="${CONFIG.PRIVACY_URL}" target="_blank" rel="noopener" style="color:var(--red)">นโยบายความเป็นส่วนตัว</a>`;
+// นำค่าจากแผ่นงาน Settings / ContactStaff มาแทนค่าเริ่มต้น (เฉพาะช่องที่กรอกไว้)
+function applyConfig(c){
+  const s=(c&&c.settings)||{}, v=k=>String(s[k]||"").trim();
+  if(v("company_tel")){ COMPANY.tel=v("company_tel"); COMPANY.telRaw=COMPANY.tel.replace(/\D/g,""); }
+  if(v("sale_ext")) COMPANY.saleExt=v("sale_ext");
+  if(v("email")) COMPANY.email=v("email");
+  if(v("hours")) COMPANY.hours=v("hours");
+  ["facebook","line","instagram"].forEach(k=>{ if(v(k)) CONFIG.SOCIAL[k]=v(k); });
+  if(v("sale_talk")) CONFIG.SALE_TALK=v("sale_talk");
+  if(v("privacy_url")) CONFIG.PRIVACY_URL=v("privacy_url");
+  if(v("services")) SERVICES.splice(0,SERVICES.length,...v("services").split("|").map(x=>x.trim()).filter(Boolean));
+  if(c&&Array.isArray(c.staff)&&c.staff.length) STAFF.splice(0,STAFF.length,...c.staff);
+}
+const CALL_TIMES = ["ช่วงเช้า 08:30 - 12:00 น.","ช่วงบ่าย 13:00 - 17:30 น.","สะดวกทุกช่วงเวลาทำการ"];
+const FB_TOPICS = ["ความตรงต่อเวลา","การสื่อสารของเจ้าหน้าที่","สภาพสินค้าเมื่อส่งถึง","เอกสารและพิธีการศุลกากร","พนักงานขับรถ","ราคาและค่าใช้จ่าย","คำชม","อื่นๆ"];
+const CATS = [
+  {k:"damage", t:"สินค้าเสียหาย / สูญหาย", d:"กล่องบุบ, เปียก, ของไม่ครบ", need:true, c:"#FDEBDD", ic:"#E0702A", p:"M12 2 3 7v10l9 5 9-5V7zm0 2.3 6.4 3.6L12 11.4 5.6 7.9zM5 9.6l6 3.4v6.6l-6-3.4zm8 10V13l6-3.4v6.6z",
+   chips:["กล่องบุบ/ฉีกขาด","สินค้าเปียกน้ำ","จำนวนไม่ครบ","ให้เจ้าหน้าที่โทรกลับ"]},
+  {k:"delay", t:"ขนส่งล่าช้า / รถติดด่าน", d:"คิวด่านยาว, เช็กพิกัดรถ", c:"#FFF4CC", ic:"#C9920A", p:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m-1 3v6l5 3 1-1.6-4-2.4V7z",
+   chips:["ติดตรวจปล่อย","คิวด่านยาว","รถยังไม่ถึงจุดรับ","ให้เจ้าหน้าที่โทรกลับ"]},
+  {k:"cost", t:"ค่าใช้จ่าย / บิล / เคลม", d:"ค่าล่วงเวลา, ค่าผ่านแดน", c:"#FFF4CC", ic:"#C9920A", p:"M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zm3 5v2h8V8zm0 4v2h6v-2z",
+   chips:["ยอดในบิลไม่ตรง","ค่าล่วงเวลา","ต้องการเคลม","ให้เจ้าหน้าที่โทรกลับ"]},
+  {k:"docs", t:"เอกสารศุลกากร / ใบขนฯ", d:"Invoice, Packing List, CMR", c:"#EEE6FB", ic:"#7B4FD1", p:"M6 2h8l5 5v15H6zm7 1.5V8h4.5zM9 12v1.6h7V12zm0 3.5v1.6h7v-1.6z",
+   chips:["เอกสารไม่ครบ","ข้อมูลในเอกสารผิด","ติดตรวจปล่อย","ให้เจ้าหน้าที่โทรกลับ"]},
+  {k:"truck", t:"ปัญหารถ / ตู้คอนเทนเนอร์", d:"ซีลตู้ชำรุด, รถเสีย, ตู้รั่ว", need:true, c:"#DFF4E6", ic:"#2E9A57", p:"M12 2 3 7v10l9 5 9-5V7zm0 2.3 6.4 3.6L12 11.4 5.6 7.9z",
+   chips:["ซีลตู้ชำรุด","รถเสีย","ตู้รั่ว","ให้เจ้าหน้าที่โทรกลับ"]},
+  {k:"other", t:"อื่นๆ / ประสานงาน", d:"เปลี่ยนจุดส่ง, ติดต่อเจ้าหน้าที่", c:"#F1F1F1", ic:"#666", p:"M4 4h16v12H7l-3 3zm4 5v2h2V9zm4 0v2h2V9zm4 0v2h2V9z",
+   chips:["เปลี่ยนจุดส่ง","เลื่อนวันรับสินค้า","ให้เจ้าหน้าที่โทรกลับ"]}
+];
+const DEFAULT_CHIPS = ["กล่องบุบ/ฉีกขาด","ติดตรวจปล่อย","คิวด่านยาว","ให้เจ้าหน้าที่โทรกลับ"];
+
+/* ============ ข้อมูลตัวอย่าง (โหมดตัวอย่างเท่านั้น) ============ */
+// เวลาในตัวอย่างนับถอยหลังจากตอนเปิดหน้า (ชุดเดียวกับข้อมูลตัวอย่าง v5 ของ ATS CRM)
+const ago = h => { const d=new Date(Date.now()-h*36e5), p=n=>String(n).padStart(2,"0"); return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())} น.`; };
+const E = (h,msg) => ({at:ago(h),msg});
+const MOCK = {
+  customer:{code:"C-1042", name:"บริษัท สยามฟู้ดส์ เทรดดิ้ง จำกัด (ตัวอย่าง)"},
+  // งานของบริษัทลูกค้าที่เชื่อมบัญชีแล้ว
+  jobs:[
+    // รถลากตู้ไปท่า → ลงเรือ 2 ตู้ (ตู้ 1 ขึ้นเรือแล้ว ตู้ 2 ยังติดคิวเข้าท่า)
+    {no:"JOB2701003", inv:["INV2612-0104"], bk:["ONEY-BKK-2701104"], code:"5521", fromCC:"TH", from:"SI RACHA", toCC:"VN", to:"HAI PHONG", plate:"70-7701/70-7702, 70-7703/70-7704", truck:"1X40'HC", progress:42,
+     mode:"sea", vessel:"DEMO PACIFIC V.112N", cntr:["DEMU2701031","DEMU2701032"], bl:"",
+     legs:[{mode:"land",from:"SI RACHA",to:"LAEM CHABANG"},{mode:"sea",from:"LAEM CHABANG",to:"HAI PHONG"}],
+     events:[E(1.5,"ตู้ขึ้นเรือเรียบร้อย รอออกจากท่า ETD คืนนี้ 22:00"),E(3,"รถลากตู้ติดคิวเข้าท่าแหลมฉบัง ประมาณ 2 ชม."),E(18,"รับตู้เปล่าและบรรจุสินค้าที่ SI RACHA แล้ว")],
+     units:[
+      {unit:"U1", kind:"container", label:"DEMU2701031", plate:"70-7701/70-7702", size:"1X40'HC", cntr:"DEMU2701031", progress:55, leg:1,
+       events:[E(1.5,"ตู้ขึ้นเรือเรียบร้อย รอออกจากท่า ETD คืนนี้ 22:00"),E(18,"รับตู้เปล่าและบรรจุสินค้าที่ SI RACHA แล้ว")]},
+      {unit:"U2", kind:"container", label:"DEMU2701032", plate:"70-7703/70-7704", size:"1X40'HC", cntr:"DEMU2701032", progress:30, leg:0,
+       events:[E(3,"รถลากตู้ติดคิวเข้าท่าแหลมฉบัง ประมาณ 2 ชม."),E(18,"รับตู้เปล่าและบรรจุสินค้าที่ SI RACHA แล้ว")]}]},
+    // รถคันเดียว ใกล้ถึงด่านจีน
+    {no:"JOB2701011", inv:["INV2612-0113"], code:"5521", fromCC:"TH", from:"LAMPHUN", toCC:"CN", to:"MOHAN", plate:"70-3301/70-3302", truck:"1X40'HC", progress:85,
+     events:[E(3,"ถึงด่านโมฮาน รอผ่านพิธีการ"),E(26,"ออกจากนิคมฯ LAMPHUN")]}
+  ],
+  // งานของบริษัทอื่น: ค้นได้เมื่อใส่รหัสยืนยันของบริษัทนั้น
+  others:[
+    // รถคันเดียว (หน้าตาตามแบบ Google Sites)
+    {no:"JOB2701001", inv:["INV2612-0101"], code:"2287", fromCC:"TH", from:"SI RACHA", toCC:"LA", to:"THANALAENG", plate:"70-3026/70-3027", truck:"1X10'WD", progress:72,
+     events:[E(2,"รถข้ามด่านเรียบร้อยค่ะ"),E(4,"รถถึงหน้าด่านหนองคาย เวลา 12.00 น. ค่ะ"),E(22,"ออกจากคลังสินค้าต้นทาง SI RACHA")]},
+    // รถ 3 คันใน INV เดียว ไปคนละจังหวะ
+    {no:"JOB2701002", inv:["INV2612-0102","INV2612-0103"], code:"6630", fromCC:"TH", from:"CHIANG RAI", toCC:"CN", to:"KUNMING", plate:"70-5501/70-5502, 70-5503/70-5504, 70-5505/70-5506", truck:"Reefer 40'", progress:43,
+     legs:[{mode:"land",from:"CHIANG RAI",to:"KUNMING"}],
+     events:[E(1,"ผ่านด่านบ่อหาน เข้าเขตจีนแล้ว"),E(4,"ถึงด่านบ่อหานแล้ว รอผ่านพิธีการจีน"),E(6,"คันที่ 3 รอตรวจโรคพืช คาดว่าผ่านภายในวันนี้"),E(20,"ผ่านด่านเชียงของแล้ว"),E(27,"รับทุเรียนครบ 3 คัน ออกจากโรงคัดบรรจุ CHIANG RAI")],
+     units:[
+      {unit:"U1", kind:"truck", label:"รถ 70-5501/70-5502", plate:"70-5501/70-5502", size:"Reefer 40'", progress:70, leg:0, events:[E(1,"ผ่านด่านบ่อหาน เข้าเขตจีนแล้ว"),E(20,"ผ่านด่านเชียงของแล้ว"),E(27,"รับทุเรียนครบ 3 คัน ออกจากโรงคัดบรรจุ CHIANG RAI")]},
+      {unit:"U2", kind:"truck", label:"รถ 70-5503/70-5504", plate:"70-5503/70-5504", size:"Reefer 40'", progress:45, leg:0, events:[E(4,"ถึงด่านบ่อหานแล้ว รอผ่านพิธีการจีน"),E(20,"ผ่านด่านเชียงของแล้ว"),E(27,"รับทุเรียนครบ 3 คัน ออกจากโรงคัดบรรจุ CHIANG RAI")]},
+      {unit:"U3", kind:"truck", label:"รถ 70-5505/70-5506", plate:"70-5505/70-5506", size:"Reefer 40'", progress:15, leg:0, events:[E(6,"คันที่ 3 รอตรวจโรคพืช คาดว่าผ่านภายในวันนี้"),E(27,"รับทุเรียนครบ 3 คัน ออกจากโรงคัดบรรจุ CHIANG RAI")]}]},
+    // 3 ช่วง: รถ → เรือ → รถ (ตู้อยู่ช่วงเรือ)
+    {no:"JOB2701005", inv:["INV2612-0106"], bk:["KMTC-2701106"], code:"3307", fromCC:"TH", from:"BANGKOK", toCC:"KH", to:"PHNOM PENH", plate:"70-8801/70-8802", truck:"1X40'HC", progress:50, mode:"sea",
+     legs:[{mode:"land",from:"BANGKOK",to:"LAEM CHABANG"},{mode:"sea",from:"LAEM CHABANG",to:"SIHANOUKVILLE"},{mode:"land",from:"SIHANOUKVILLE",to:"PHNOM PENH"}],
+     events:[E(8,"เรือออกจากแหลมฉบังแล้ว คาดถึงสีหนุวิลล์ภายใน 2 วัน"),E(41,"ส่งตู้เข้าท่าแหลมฉบังแล้ว"),E(48,"รถลากตู้ออกจากคลังลูกค้า BANGKOK")],
+     units:[{unit:"U1", kind:"container", label:"DEMU2701051", plate:"70-8801/70-8802", size:"1X40'HC", cntr:"DEMU2701051", progress:50, leg:1,
+       events:[E(8,"เรือออกจากแหลมฉบังแล้ว คาดถึงสีหนุวิลล์ภายใน 2 วัน"),E(41,"ส่งตู้เข้าท่าแหลมฉบังแล้ว"),E(48,"รถลากตู้ออกจากคลังลูกค้า BANGKOK")]}]}
+  ]
+};
+
+/* ============ State & helpers ============ */
+const S = {profile:null, idToken:null, linked:false, customer:null, jobs:[], job:null, preJob:"", photos:[], done:{}};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const ref = p => p+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+const ICON = {
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v14H3zm2 2v.4l7 4.6 7-4.6V7z"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L3 9.4l6.2-.9z"/></svg>',
+  cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></svg>'
+};
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>no(new Error("โหลด LIFF SDK ไม่สำเร็จ"));document.head.appendChild(s);});}
+function render(h){$("#view").innerHTML=h;}
+function titlePill(t,plain){return `<div class="tpill ${plain?"plain":""}">${plain?"":`<img src="${LOGO}" alt="ATS">`}<h1>${t}</h1></div>`;}
+function showErr(el,msg){el.querySelector(":scope > .err")?.remove();el.insertAdjacentHTML("beforeend",`<div class="err" role="alert">${esc(msg)}</div>`);}
+async function busy(btn,fn){const t=btn.innerHTML;btn.disabled=true;btn.textContent="กำลังส่ง…";try{await fn();}finally{if(btn.isConnected){btn.disabled=false;btn.innerHTML=t;}}}
+function copyText(txt,btn){navigator.clipboard?.writeText(txt).then(()=>{const o=btn.textContent;btn.textContent="คัดลอกแล้ว";setTimeout(()=>btn.textContent=o,1500);});}
+function social(){const s=CONFIG.SOCIAL;return `<div class="social">
+  <a href="${esc(s.facebook)}" target="_blank" rel="noopener" style="background:#1877F2" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8"/></svg></a>
+  <a href="${esc(s.line)}" target="_blank" rel="noopener" style="background:#06C755" aria-label="LINE"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5l.1 1.3c0 .4.3 1.2 1.1.6 4.8-3 9.6-6.3 9.6-10.3C22 6.6 17.5 3 12 3"/></svg></a>
+  <a href="${esc(s.instagram)}" target="_blank" rel="noopener" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></div>`;}
+function infoCard(intro){return `<aside class="info"><h3>${COMPANY.th}</h3>${intro?`<p>${intro}</p>`:""}
+  <div class="irow" style="color:#D6336C">${ICON.phone}<span style="color:var(--ink)"><b>TEL.</b> <a ${dialAttrs(COMPANY.saleExt,"ฝ่ายขาย")}>${COMPANY.tel} ต่อ ${COMPANY.saleExt}</a></span></div>
+  <div class="irow" style="color:#8C6BF0">${ICON.mail}<span style="color:var(--ink)"><b>E-mail :</b> <a href="mailto:${COMPANY.email}">${COMPANY.email}</a></span><button class="copy" type="button" data-copy="${COMPANY.email}">คัดลอก</button></div>
+  <div class="irow" style="color:var(--muted)">${ICON.clock}<span style="color:var(--ink)"><b>เวลาทำการ</b> ${COMPANY.hours}</span></div>
+  <h3 style="font-size:16px;margin-top:18px">Online Channels</h3>${social()}</aside>`;}
+function bindCopy(){document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>copyText(b.dataset.copy,b)));}
+function okView(action,title,body,refNo){
+  render(`<div class="card ok" style="max-width:560px;margin:40px auto">${titlePill(esc(title),true)}<p class="note">เลขอ้างอิง</p><div class="ref">${esc(refNo)}</div><p class="note">${esc(body)}</p>
+  <div class="stack"><a class="btn gold" href="#track">ไปหน้าติดตามสถานะ</a><button class="btn light" id="again" type="button">ส่งเรื่องใหม่</button></div></div>`);
+  $("#again").addEventListener("click",()=>{delete S.done[action];VIEWS[action]();});
+}
+
+/* ============ API ============ */
+async function api(action,payload={}){
+  if(DEMO) return mock(action,payload);
+  const r=await fetch(CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,idToken:S.idToken,payload})});
+  const d=await r.json(); if(!d.ok) throw new Error(d.error||"ระบบไม่ตอบกลับ ลองอีกครั้ง"); return d;
+}
+async function mock(action,p){
+  await sleep(400);
+  if(action==="me") return {ok:true,linked:S.linked,customer:S.linked?MOCK.customer:null,jobs:S.linked?MOCK.jobs:[]};
+  if(action==="link"){ if(String(p.customerCode).trim().toUpperCase()==="C-1042"&&String(p.verifyCode).trim()==="5521"){S.linked=true;return{ok:true};} throw new Error("รหัสลูกค้าหรือรหัสยืนยันไม่ถูกต้อง"); }
+  if(action==="track"){
+    const no=String(p.jobNo||"").trim().toUpperCase(), A=MOCK.jobs.concat(MOCK.others); const j=A.find(x=>x.no===no)||A.find(x=>(x.inv||[]).includes(no))||A.find(x=>(x.bk||[]).includes(no))||A.find(x=>(x.cntr||[]).includes(no)||x.bl===no);
+    const mine=S.linked&&j&&S.jobs.some(x=>x.no===j.no);
+    if(!j||(!mine&&j.code!==String(p.code||"").trim())) throw new Error(S.linked?"ไม่พบเลขงานนี้ในบัญชีของคุณ ถ้าเป็นงานของบริษัทอื่น ให้ใส่รหัสยืนยันด้วย":"ไม่พบเลขงาน หรือรหัสยืนยันไม่ถูกต้อง");
+    return {ok:true,job:j};
+  }
+  if(action==="quote"||action==="issue"||action==="feedback"){
+    const r={ok:true,ref:ref({quote:"QT",issue:"IS",feedback:"FB"}[action])};
+    // โหมดตัวอย่าง: ส่งต่อให้ต้นแบบ CRM ที่เปิดในเบราว์เซอร์เดียวกัน (ระบบจริงส่งผ่าน Apps Script)
+    try{ const box=JSON.parse(localStorage.getItem("ats_demo_inbox")||"[]"); const q=Object.assign({},p); if(q.photos) q.photos=q.photos.length;
+      box.unshift({type:action,ref:r.ref,at:Date.now(),data:q,linked:S.linked}); localStorage.setItem("ats_demo_inbox",JSON.stringify(box.slice(0,50))); }catch(_){}
+    return r; }
+  throw new Error("ไม่รู้จักคำสั่งนี้");
+}
+
+/* ============ Boot & router ============ */
+async function boot(){
+  try{
+    if(CONFIG.LIFF_ID){
+      await loadScript(CONFIG.LIFF_SDK); await liff.init({liffId:CONFIG.LIFF_ID});
+      if(!liff.isLoggedIn()){liff.login();return;}
+      S.profile=await liff.getProfile(); S.idToken=liff.getIDToken();
+    } else { S.profile={displayName:""}; S.linked=true; document.body.insertAdjacentHTML("beforeend",'<span class="demo">โหมดตัวอย่าง</span>'); }
+    if(!DEMO){ try{ applyConfig(await api("config")); }catch(_){ /* ใช้ค่าเริ่มต้นในไฟล์ถ้าดึงไม่ได้ */ } }
+    const me=await api("me"); S.linked=me.linked; S.customer=me.customer; S.jobs=me.jobs||[];
+  }catch(e){ render(`<div class="err">${esc(e.message)}</div>`); return; }
+  // รองรับลิงก์จากริชเมนูแบบ ?page=track (ปลอดภัยกว่า # เมื่อเปิดผ่าน LIFF)
+  const pg=new URLSearchParams(location.search).get("page");
+  if(pg&&VIEWS[pg]&&!location.hash) history.replaceState(null,"","#"+pg);
+  addEventListener("hashchange",route); route();
+}
+const VIEWS={track:viewTrack,quote:viewQuote,contact:viewContact,feedback:viewFeedback,issue:viewIssue,sale:viewSale};
+function route(){
+  const n=VIEWS[location.hash.slice(1)]?location.hash.slice(1):"track";
+  document.querySelectorAll(".nav a").forEach(a=>a.dataset.tab===n?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  VIEWS[n](); scrollTo(0,0);
+}
+
+/* ============ 1) TRACKING ============ */
+function viewTrack(){
+  const j=S.job || (S.linked ? S.jobs[0] : null); S.job=j;
+  // ตามหน้า Google Sites ของทีมคอนเทนต์: คอลัมน์เดียว ค้นหา → TRACKING NUMBER → ไทม์ไลน์ → ปุ่มเหลือง
+  const chips=S.jobs.length?S.jobs.map(x=>(x.inv||[])[0]||x.no):(DEMO?["INV2612-0101","INV2612-0102"]:[]);
+  render(`<div class="tk">${titlePill("TRACKING ติดตามสถานะการขนส่ง")}
+    <form class="card" id="tf" novalidate>
+      <h2>ค้นหาเลข INVOICE</h2>
+      <div class="search"><input class="field grey" name="jobNo" placeholder="${esc(chips[0]||"เลข INVOICE")}" autocomplete="off" aria-label="เลข INVOICE" value="${esc(S.q||"")}"><button class="btn red sm" type="submit">ค้นหา</button></div>
+      ${S.needCode?`<div style="margin-top:10px"><input class="field grey" name="code" inputmode="numeric" placeholder="รหัสยืนยัน 4 หลัก (4 ตัวท้ายเบอร์โทรที่แจ้งไว้กับ ATS)" autocomplete="off" aria-label="รหัสยืนยัน"></div>`:""}
+      ${chips.length?`<div class="invchips"><span>${S.jobs.length?"Invoice ของคุณ:":"ตัวอย่างเลข Invoice:"}</span>${chips.map(c=>`<button type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}
+      ${DEMO?`<div class="invchips"><span>ลองแบบอื่น (งานบริษัทอื่น ใส่รหัสให้):</span>${[["INV2612-0101","2287","รถคันเดียว"],["INV2612-0102","6630","รถ 3 คัน"],["INV2612-0106","3307","รถ → เรือ → รถ"]].map(([v,c,t])=>`<button type="button" data-demo="${v}" data-code="${c}">${esc(t)}</button>`).join("")}</div>`:""}
+    </form>
+    ${j&&multiU(j)?trackMulti(j):j?`<div class="tcard"><div class="lbl">TRACKING NUMBER</div><div class="no" data-raw>${esc((j.inv||[])[0]||j.no)}</div>
+      <div class="leg"><div><div class="cc">${esc(j.fromCC)}</div><div class="city">${esc(j.from)}</div><div class="end">ต้นทาง</div></div>
+      <div><div class="bar" role="img" aria-label="ความคืบหน้า ${j.progress}%"><i style="width:${Math.max(4,Math.min(100,j.progress))}%"></i></div><div class="truck">${j.plate?`รถ ${esc(j.plate)}<br>`:""}${esc(j.truck)}</div></div>
+      <div><div class="cc">${esc(j.toCC)}</div><div class="city">${esc(j.to)}</div><div class="end">ปลายทาง</div></div></div></div>`:""}
+    ${j&&multiU(j)?"":`<section class="card"><h2>ไทม์ไลน์การเดินทาง</h2>
+      ${j?`<ol class="tl">${j.events.map(e=>`<li><div class="at">${esc(e.at)}</div><div class="msg">${esc(e.msg)}</div></li>`).join("")}</ol>`:`<p class="empty">กรอกเลข INVOICE เพื่อดูไทม์ไลน์</p>`}
+    </section>`}
+    <a class="btn gold" href="#issue" id="toIssue" style="color:var(--red)">${ICON.warn.replace("<svg",'<svg width="22" height="22"')} ส่งแจ้งเรื่องเข้าห้องแชท / E-MAIL</a>
+  </div>`);
+  const f=$("#tf");
+  const go=()=>{const d=Object.fromEntries(new FormData(f));
+    if(!d.jobNo.trim()) return showErr(f,"กรอกเลข INVOICE ก่อน"); S.q=d.jobNo.trim().toUpperCase();
+    busy(f.querySelector("button[type=submit]"),async()=>{try{const r=await api("track",d);S.job=r.job;S.needCode=false;S.q="";viewTrack();}
+      catch(err){ if(!S.needCode&&!d.code){S.needCode=true;viewTrack();showErr($("#tf"),"ถ้าเป็นงานของบริษัทคุณ กรุณาใส่รหัสยืนยัน 4 หลักแล้วกดค้นหาอีกครั้ง");} else showErr(f,err.message);}});};
+  f.addEventListener("submit",e=>{e.preventDefault();go();});
+  document.querySelectorAll("[data-chip]").forEach(b=>b.addEventListener("click",()=>{f.jobNo.value=b.dataset.chip;
+    const mine=S.jobs.find(x=>x.no===b.dataset.chip||(x.inv||[]).includes(b.dataset.chip)); if(mine){S.q="";S.job=mine;viewTrack();} else go();}));
+  $("#toIssue").addEventListener("click",()=>{S.preJob=(S.job?.inv||[])[0]||S.job?.no||"";});
+  document.querySelectorAll("[data-demo]").forEach(b=>b.addEventListener("click",()=>busy(b,async()=>{ try{ const r=await api("track",{jobNo:b.dataset.demo,code:b.dataset.code}); S.job=r.job; S.needCode=false; S.q=""; viewTrack(); }catch(err){ showErr(f,err.message); } })));
+}
+/* งานหลายคัน / หลายตู้ (1 INV = ทั้ง Job): การ์ดภาพรวม + การ์ดแยกทีละคัน/ตู้ แต่ละใบมีไทม์ไลน์ของตัวเอง
+   งานคันเดียวหน้าตาเหมือนเดิมตามแบบ Google Sites */
+const LEG_ICO={land:"🚚",sea:"🚢"}, LEG_TH={land:"รถ",sea:"เรือ"};
+function multiU(j){ const U=j.units||[]; return U.length>1||(U.length===1&&!U[0].implicit); }
+function trackMulti(j){
+  const U=j.units, L=(j.legs&&j.legs.length)?j.legs:[{mode:j.mode||"land",from:j.from,to:j.to}], nC=U.filter(u=>u.kind==="container").length, nT=U.length-nC;
+  const cnt=[nT?nT+" คัน":"",nC?nC+" ตู้":""].filter(Boolean).join(" · "), route=L.map(l=>LEG_ICO[l.mode]+" "+LEG_TH[l.mode]).join(" → ");
+  return `<div class="tcard"><div class="lbl">TRACKING NUMBER</div><div class="no" data-raw>${esc((j.inv||[])[0]||j.no)}</div>
+    <div class="leg"><div><div class="cc">${esc(j.fromCC)}</div><div class="city">${esc(L[0].from||j.from)}</div><div class="end">ต้นทาง</div></div>
+    <div><div class="bar" role="img" aria-label="ความคืบหน้ารวม ${j.progress}%"><i style="width:${Math.max(4,Math.min(100,j.progress))}%"></i></div><div class="truck">${esc(cnt)}<br>${route}</div></div>
+    <div><div class="cc">${esc(j.toCC)}</div><div class="city">${esc(L[L.length-1].to||j.to)}</div><div class="end">ปลายทาง</div></div></div></div>
+  ${U.map((u,i)=>{ const l=L[Math.min(u.leg||0,L.length-1)], kind=u.kind==="container"?"ตู้":"รถคันที่";
+    return `<details class="card ucard" ${i===0?"open":""}><summary><div class="uh"><b><span>${kind} ${i+1}/${U.length}</span> · <span data-raw>${esc(u.kind==="truck"&&u.plate?u.plate:u.label)}</span></b><span class="up">${u.progress}%</span></div>
+      <div class="ubar"><i style="width:${Math.max(3,Math.min(100,u.progress))}%"></i></div>
+      <div class="unote">${[u.size,u.kind==="container"&&u.plate?"รถ "+u.plate:""].filter(Boolean).map(esc).join(" · ")}${L.length>1?`<br><span>ตอนนี้:</span> ${LEG_ICO[l.mode]} ${esc(l.from)} → ${esc(l.to)}`:""}</div>
+      <div class="utog"><span class="c">ดูไทม์ไลน์ ▾</span><span class="o">ซ่อนไทม์ไลน์ ▴</span></div></summary>
+      ${(u.events||[]).length?`<ol class="tl">${u.events.map(e=>`<li><div class="at">${esc(e.at)}</div><div class="msg">${esc(e.msg)}</div></li>`).join("")}</ol>`:'<p class="empty">ยังไม่มีอัปเดต</p>'}</details>`; }).join("")}`;
+}
+/* สถานะเรื่องที่ลูกค้าแจ้งไว้ ในคำที่ลูกค้าเข้าใจ */
+const IS_TXT={"ใหม่":["ได้รับเรื่องแล้ว","new"],"กำลังดำเนินการ":["เจ้าหน้าที่กำลังดูแล","doing"],"เสร็จสิ้น":["ดำเนินการเรียบร้อย","done"]};
+function linkCard(){return `<form class="card" id="lf" novalidate><h2>เชื่อมบัญชีเพื่อดูงานทั้งหมด</h2>
+  <p class="note" style="margin-top:-6px">ทำครั้งเดียว งานของบริษัทจะขึ้นอัตโนมัติ ขอรหัสได้จากฝ่ายขาย</p>
+  <div class="row c2"><input class="field" name="customerCode" placeholder="รหัสลูกค้า" aria-label="รหัสลูกค้า"><input class="field" name="verifyCode" inputmode="numeric" placeholder="รหัสยืนยัน" aria-label="รหัสยืนยัน"></div>
+  <button class="btn red" type="submit" style="margin-top:14px">เชื่อมบัญชี</button></form>`;}
+
+/* ============ 2) QUOTATION ============ */
+function viewQuote(){
+  if(S.done.quote) return okView("quote","ส่งคำขอแล้ว","ฝ่ายขายจะติดต่อกลับตามช่วงเวลาที่เลือก",S.done.quote);
+  render(`<div class="grid fb" style="margin-top:24px">
+    <form id="qf" class="stack" novalidate>
+      <h1 style="margin:0 0 4px;font-size:28px">แบบฟอร์มเพื่อขอใบเสนอราคา</h1>
+      <div class="row c2"><input class="field" name="contact" placeholder="ชื่อผู้ติดต่อ" autocomplete="name" value="${esc(S.profile?.displayName||"")}" aria-label="ชื่อผู้ติดต่อ"><input class="field" name="company" placeholder="ชื่อบริษัท" autocomplete="organization" aria-label="ชื่อบริษัท"></div>
+      <div class="row c2"><input class="field" name="phone" type="tel" placeholder="เบอร์ติดต่อกลับ" autocomplete="tel" aria-label="เบอร์ติดต่อกลับ"><input class="field" name="email" type="email" placeholder="E-MAIL" autocomplete="email" aria-label="อีเมล"></div>
+      <select class="field" name="service" aria-label="บริการที่สนใจ"><option value="">เลือกบริการที่ท่านสนใจ</option>${SERVICES.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("")}</select>
+      <select class="field" name="callbackTime" aria-label="เวลาที่สะดวก"><option value="">เลือกเวลาที่ลูกค้าสะดวกติดต่อกลับ</option>${CALL_TIMES.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("")}</select>
+      <textarea class="field" name="detail" placeholder="รายละเอียด (ต้นทาง-ปลายทาง)" aria-label="รายละเอียด"></textarea>
+      <label class="check"><input type="checkbox" name="consent"><span>ยินยอมให้ ATS ใช้ข้อมูลนี้เพื่อจัดทำใบเสนอราคาและติดต่อกลับ ตาม${privacyLink()}</span></label>
+      <button class="btn gold" type="submit">ส่งข้อมูล</button>
+    </form>
+    ${infoCard("")}
+  </div>`);
+  bindCopy();
+  bindForm("#qf","quote",f=>{ if(!f.contact.trim()||!f.company.trim()||!f.phone.trim()) return "กรอกชื่อผู้ติดต่อ ชื่อบริษัท และเบอร์ติดต่อกลับ";
+    if(!f.service) return "เลือกบริการที่สนใจ"; if(!f.detail.trim()) return "ใส่รายละเอียดต้นทาง-ปลายทาง"; if(!f.consent) return "กรุณายืนยันการให้ข้อมูลก่อนส่ง"; });
+}
+
+/* ============ 3) CONTACT CS & LOCATION ============ */
+function heroBlock(h,pill){return `<div class="hero"><div class="in"><div class="blk"><span>ATS ยินดีให้บริการ</span><img class="logo-dot" src="${LOGO}" alt="ATS"></div><h1>${h}</h1><span class="rp">${pill}</span></div></div>`;}
+function viewContact(){
+  render(`${heroBlock("CONTACT CUSTOMER SERVICE","ติดต่อฝ่ายบริการลูกค้า")}
+  <div class="grid cgrid">
+    <div class="staff">${STAFF.map(s=>`<div class="sc"><div class="top"><div class="av">${esc(s.nick)}</div><div><h3>คุณ${esc(s.nick)}</h3>
+      <div class="telrow"><a class="tel" ${dialAttrs(s.ext,"คุณ"+s.nick)}>${ICON.phone} ${COMPANY.tel} ต่อ ${esc(s.ext)}</a></div></div></div>
+      <a class="mail" href="mailto:${esc(s.email)}">${ICON.mail} ${esc(s.email)}</a></div>`).join("")}</div>
+    <section class="loc">
+      <div class="hd"><div style="display:flex;gap:10px;align-items:center"><span style="color:var(--red);width:28px">${ICON.pin}</span><div><b>ตำแหน่งที่ตั้งบริษัท</b><div class="note" style="margin:0">สำนักงานใหญ่ (Head Office)</div></div></div><span class="tag">สำนักงานใหญ่</span></div>
+      <a class="map" href="${COMPANY.maps}" target="_blank" rel="noopener" aria-label="เปิดแผนที่ใน Google Maps" style="display:block">
+        <svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" fill="#EEF1EC"/>
+          <path d="M40 30 Q90 20 130 60 L120 170 L30 170Z" fill="#D7F2E0"/><path d="M250 20 Q330 30 340 120 L300 170 L230 170Z" fill="#D7F2E0"/>
+          <path d="M0 70 L400 55" stroke="#fff" stroke-width="10"/><path d="M110 0 L135 170" stroke="#fff" stroke-width="9"/><path d="M200 0 L215 170" stroke="#fff" stroke-width="8"/>
+          <path d="M350 0 Q330 90 320 170" stroke="#5B8DEF" stroke-width="10" fill="none"/>
+          <path d="M20 150 L400 70" stroke="#F6D36B" stroke-width="7"/><path d="M20 150 L400 70" stroke="#E9A23B" stroke-width="1.5" stroke-dasharray="8 6"/>
+          <text x="180" y="118" font-size="11" fill="#9E1B14" transform="rotate(-12 180 118)" font-family="Kanit,sans-serif">ถนนพุทธบูชา</text>
+          <circle cx="205" cy="80" r="16" fill="#7AC943"/><circle cx="205" cy="80" r="6" fill="#fff"/></svg></a>
+      <div class="addr"><b>${COMPANY.th}</b><div class="note" style="margin:2px 0">${COMPANY.en} (สำนักงานใหญ่)</div><div style="font-size:14px">${COMPANY.addr}</div>
+        <button class="copy" type="button" data-copy="${COMPANY.th} ${COMPANY.addr}">คัดลอก</button></div>
+      <dl class="kv"><dt>โทรศัพท์สำนักงานใหญ่:</dt><dd><a ${dialAttrs("","สำนักงานใหญ่")}>${COMPANY.tel}</a></dd><dt>อีเมลติดต่อ:</dt><dd><a href="mailto:${COMPANY.email}">${COMPANY.email}</a></dd><dt>เวลาทำการ:</dt><dd>${COMPANY.hours}</dd></dl>
+      <div class="two-btn"><a class="btn red" href="${COMPANY.maps}" target="_blank" rel="noopener" id="mapsBtn">เปิดนำทาง Google Maps</a><button class="btn light" type="button" id="share">แชร์พิกัด</button></div>
+    </section>
+  </div>`);
+  bindCopy();
+  $("#share").addEventListener("click",async e=>{const data={title:"ATS สำนักงานใหญ่",text:COMPANY.th+" "+COMPANY.addr,url:COMPANY.maps};
+    try{ if(window.liff&&liff.isApiAvailable&&liff.isApiAvailable("shareTargetPicker")) await liff.shareTargetPicker([{type:"text",text:data.text+"\n"+data.url}]);
+      else if(navigator.share) await navigator.share(data); else copyText(data.text+" "+data.url,e.target);}catch(_){} });
+  openExternal("#mapsBtn"); openExternal(".map");
+}
+function openExternal(sel){document.querySelectorAll(sel).forEach(a=>a.addEventListener("click",e=>{if(window.liff&&liff.isInClient&&liff.isInClient()){e.preventDefault();liff.openWindow({url:a.href,external:true});}}));}
+
+/* ============ 4) SERVICE FEEDBACK ============ */
+function viewFeedback(){
+  if(S.done.feedback) return okView("feedback","ขอบคุณสำหรับข้อเสนอแนะ","ความเห็นนี้ส่งตรงถึงฝ่ายบริหารคุณภาพแล้ว",S.done.feedback);
+  render(`<div class="grid fb">
+    <form id="ff" class="stack" novalidate>
+      ${titlePill("Service Feedback",true)}
+      <div><h2 style="margin:0;font-size:24px">ข้อเสนอแนะด้านบริการ</h2><p style="margin:4px 0 0">ทุกความคิดเห็นของท่านมีความสำคัญ เพื่อนำไปพัฒนาการให้บริการของ ATS ให้ดียิ่งขึ้น</p></div>
+      <select class="field" name="topic" aria-label="หัวข้อ"><option value="">เลือกหัวข้อที่ต้องการให้ข้อเสนอแนะ</option>${FB_TOPICS.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("")}</select>
+      <div class="row c2"><input class="field" name="name" placeholder="ชื่อผู้ติดต่อ (ไม่บังคับ)" aria-label="ชื่อผู้ติดต่อ" value="${esc(S.profile?.displayName||"")}">
+        ${S.jobs.length?`<select class="field" name="jobNo" aria-label="เลขที่ Job Booking"><option value="">เลขที่ Invoice</option>${S.jobs.flatMap(j=>(j.inv||[]).map(x=>`<option value="${esc(x)}">${esc(x)} / ${esc(j.no)}</option>`).concat(`<option value="${esc(j.no)}">${esc(j.no)}</option>`)).join("")}</select>`:`<input class="field" name="jobNo" placeholder="เลขที่ Invoice" aria-label="เลขที่ Invoice">`}</div>
+      <input class="field" name="phone" type="tel" placeholder="เบอร์ติดต่อกลับ (กรณีต้องการให้เจ้าหน้าที่ติดต่อกลับ)" aria-label="เบอร์ติดต่อกลับ">
+      <textarea class="field" name="detail" placeholder="รายละเอียดข้อเสนอแนะ คำติชม หรือสิ่งที่อยากให้เราพัฒนาเพิ่มเติม..." aria-label="รายละเอียด"></textarea>
+      <button class="btn gold" type="submit" style="background:var(--amber)">ส่งข้อเสนอแนะ</button>
+    </form>
+    ${infoCard("ขอขอบคุณที่ไว้วางใจให้เราดูแลการขนส่งของคุณ ข้อมูลทั้งหมดจะถูกส่งตรงถึงฝ่ายบริหารคุณภาพเพื่อปรับปรุงบริการอย่างต่อเนื่อง")}
+  </div>`);
+  bindCopy();
+  bindForm("#ff","feedback",f=>{ if(!f.topic) return "เลือกหัวข้อที่ต้องการให้ข้อเสนอแนะ"; if(String(f.detail||"").trim().length<5) return "พิมพ์รายละเอียดข้อเสนอแนะ"; });
+}
+
+/* ============ 5) REPORT AN ISSUE ============ */
+function viewIssue(){
+  if(S.done.issue) return okView("issue","รับเรื่องแจ้งปัญหาแล้ว","เจ้าหน้าที่ได้รับแจ้งทันทีและจะติดต่อกลับโดยเร็ว",S.done.issue);
+  // ตามหน้า Google Sites: เลข INVOICE · หัวข้อปัญหา · เบอร์ติดต่อกลับ · รายละเอียด · ปุ่มแดง
+  const pre=S.preJob||((S.job&&((S.job.inv||[])[0]||S.job.no))||"");
+  render(`<div class="tk">
+  <div class="ihead">${titlePill("แจ้งปัญหาการขนส่ง",true)}<a class="xbtn" href="#track" aria-label="ปิด">${ICON.x||"&times;"}</a></div>
+  <form id="isf" class="iform" novalidate>
+    <label>เลขที่ INVOICE<input class="field grey" name="jobNo" value="${esc(pre)}" placeholder="เลขที่ INVOICE" autocomplete="off" style="font-weight:700"></label>
+    <label>หัวข้อปัญหาที่พบ<select class="field" name="category"><option value="">เลือกประเภทปัญหาการขนส่ง</option>${CATS.map(c=>`<option value="${esc(c.t)}">${esc(c.t)}</option>`).join("")}</select></label>
+    <label>เบอร์ติดต่อกลับ<input class="field" name="phone" type="tel" autocomplete="tel" placeholder="กรอกเบอร์โทรศัพท์เพื่อให้เจ้าหน้าที่ติดต่อกลับ"></label>
+    <label>รายละเอียดเพิ่มเติม<textarea class="field" name="detail" placeholder="ระบุรายละเอียดปัญหาที่ต้องการแจ้ง..."></textarea></label>
+    <button class="btn red" type="submit">ส่งแจ้งปัญหาให้เจ้าหน้าที่</button>
+  </form></div>`);
+  S.preJob="";
+  bindForm("#isf","issue",f=>{
+    if(!f.jobNo.trim()) return "กรอกเลขที่ INVOICE";
+    if(!f.category) return "เลือกหัวข้อปัญหาที่พบ";
+    if(!f.phone.trim()) return "กรอกเบอร์ติดต่อกลับ";
+    f.name=S.profile?.displayName||S.customer?.customerName||"ลูกค้า LINE";
+  });
+}
+function drawPhotos(){
+  $("#photos").innerHTML=S.photos.map((p,i)=>`<div class="ph"><img src="${p.data}" alt="รูปที่ ${i+1}"><button type="button" data-i="${i}" aria-label="ลบรูปที่ ${i+1}">×</button></div>`).join("")+
+    (S.photos.length<3?`<button type="button" class="add" id="addp">${ICON.cam}เพิ่มรูปภาพ</button>`:"");
+  $("#pc").textContent=S.photos.length+" / 3 รูป";
+  $("#addp")?.addEventListener("click",()=>$("#pf").click());
+  document.querySelectorAll(".ph button").forEach(b=>b.addEventListener("click",()=>{S.photos.splice(+b.dataset.i,1);drawPhotos();}));
+}
+// ย่อรูปก่อนส่ง (ด้านยาวสุด 1280px, JPEG) เพื่อให้อัปโหลดเร็วบนเน็ตมือถือ
+function shrink(file){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height));const c=document.createElement("canvas");
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);ok({data:c.toDataURL("image/jpeg",0.75)});};
+  img.onerror=no;img.src=URL.createObjectURL(file);});}
+
+/* ============ 6) CONTACT SALE ============ */
+function viewSale(){
+  render(`${heroBlock("CONTACT SALE","ติดต่อฝ่ายขาย")}
+  <div class="grid fb">
+    <section class="sc" style="gap:14px">
+      <div class="top"><div class="av" style="font-size:16px">Sales</div><div><h3>ฝ่ายขาย ATS</h3><div class="note" style="margin:0">ขอราคา เปิดเส้นทางใหม่ งานข้ามแดนและทางเรือ</div></div></div>
+      <a class="btn red" ${dialAttrs(COMPANY.saleExt,"ฝ่ายขาย")}>${ICON.phone.replace("<svg",'<svg width="20" height="20"')} โทร ${COMPANY.tel} ต่อ ${COMPANY.saleExt}</a>
+      ${CONFIG.SALE_TALK&&CONFIG.SALE_TALK!=="#"?`<a class="btn light" id="talk" href="${esc(CONFIG.SALE_TALK)}" target="_blank" rel="noopener">โทรฟรีผ่านอินเทอร์เน็ต</a>`:""}
+      <a class="mail" href="mailto:${COMPANY.email}">${ICON.mail} ${COMPANY.email}</a>
+      <a class="btn gold" href="#quote">กรอกแบบฟอร์มขอใบเสนอราคา</a>
+    </section>
+    ${infoCard("")}
+  </div>`);
+  bindCopy(); openExternal("#talk");
+}
+
+/* ============ shared form ============ */
+function bindForm(sel,action,validate){
+  const form=$(sel);
+  form.addEventListener("submit",e=>{e.preventDefault();
+    const f=Object.fromEntries(new FormData(form)); form.querySelectorAll("input[type=checkbox]").forEach(c=>f[c.name]=c.checked);
+    const msg=validate(f); const box=form.matches(".grid")?form.lastElementChild:form;
+    if(msg) return showErr(box,msg);
+    busy(form.querySelector("button[type=submit]"),async()=>{try{const r=await api(action,f);S.done[action]=r.ref;VIEWS[action]();scrollTo(0,0);}catch(err){showErr(box,err.message);}});
+  });
+}
+/* ===== กดเบอร์แล้วเปิดหน้าโทรศัพท์ทันที ===== */
+function dialToast(msg){ let t=document.getElementById("dtoast"); if(!t){ t=document.createElement("div"); t.id="dtoast"; t.setAttribute("role","status"); document.body.appendChild(t); }
+  t.textContent=I18N.t(msg); t.classList.add("on"); clearTimeout(dialToast.h); dialToast.h=setTimeout(()=>t.classList.remove("on"),7000); }
+// คัดลอกเบอร์พร้อมเบอร์ต่อ (ใช้ได้แม้เปิดแอปโทรศัพท์ไม่ได้ เช่นบนคอมพิวเตอร์)
+function telText(ext){ return COMPANY.tel+(ext?" ต่อ "+ext:""); }
+function copyTel(ext, msg){
+  const txt=telText(ext);
+  try{ if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(txt).catch(()=>fallbackCopy(txt)); } else fallbackCopy(txt); }catch(_){ fallbackCopy(txt); }
+  dialToast(msg||("คัดลอกเบอร์ "+txt+" แล้ว"));
+}
+function fallbackCopy(txt){ try{ const t=document.createElement("textarea"); t.value=txt; t.setAttribute("readonly",""); t.style.cssText="position:fixed;left:-9999px;top:0"; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }catch(_){} }
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-copytel]"); if(!c) return;
+  e.preventDefault(); copyTel(c.dataset.copytel);
+});
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[data-dial]"); if(!a) return;
+  const href=a.getAttribute("href");
+  // กดเบอร์ = คัดลอกเบอร์ไว้ด้วย แล้วเปิดแอปโทรศัพท์
+  const ext=a.dataset.dial;
+  copyTel(ext, ext&&autoExtOn() ? "กำลังโทร "+telText(ext)+" · โทรศัพท์จะกดเบอร์ต่อให้เองเมื่อสายติด"
+    : ext ? "กำลังโทร "+COMPANY.tel+" · เมื่อสายติด กดเบอร์ต่อ "+ext
+    : "คัดลอก "+telText(ext)+" แล้ว · กำลังเปิดแอปโทรศัพท์");
+  // หน้าปกติ (แอป LINE / เบราว์เซอร์มือถือ): ปล่อยให้ลิงก์ tel: ทำงานเอง วิธีนี้เปิดแอปโทรศัพท์ได้แน่นอนที่สุดทั้ง iOS และ Android
+  let embedded=false; try{ embedded = window.self!==window.top; }catch(_){ embedded=true; }
+  if(!embedded) return;
+  // หน้าที่ถูกฝังในกรอบ (เช่น Google Sites, หน้าต้นแบบ): เปิดจากหน้าต่างบนสุด ถ้าถูกบล็อกให้เปิดเป็นหน้าต่างใหม่
+  e.preventDefault();
+  try{ window.top.location.href=href; return; }catch(_){}
+  const w=window.open(href,"_blank"); if(!w) window.location.href=href;
+});
+document.getElementById("lng").textContent = I18N.lang==="th" ? "EN" : "TH";
+document.getElementById("lng").onclick = () => I18N.set(I18N.lang==="th"?"en":"th", () => { document.getElementById("lng").textContent="TH"; route(); });
+boot();
+</script>
+</body>
+</html>
+
