@@ -615,7 +615,7 @@ const CONFIG = {
   LIFF_SDK: "https://static.line-scdn.net/liff/edge/versions/2.31.2/sdk.js", // ต้อง 2.31.1 ขึ้นไป
   SOCIAL: { facebook:"#", line:"#", instagram:"#" },   // ใส่ลิงก์จริง
   AUTO_EXT: true,          // กดโทรครั้งเดียว: บน iPhone/Android ใส่เบอร์ต่อท้ายเบอร์ให้โทรศัพท์กดต่อเองเมื่อสายติด (คอมพิวเตอร์โทรเบอร์หลักอย่างเดียว)
-  EXT_PAUSE: 2,            // จำนวน "," ก่อนกดเบอร์ต่อ (1 = รอประมาณ 2 วินาที) เพิ่มถ้าระบบตอบรับ 3CX รับเบอร์ต่อไม่ทัน
+  EXT_PAUSE: 1,            // จำนวน "," ก่อนกดเบอร์ต่อ (1 = รอประมาณ 2 วินาที) เพิ่มถ้าระบบตอบรับ 3CX รับเบอร์ต่อไม่ทัน
   SALE_TALK: "#",         // ลิงก์ 3CX Talk ของคิวฝ่ายขาย (ถ้ามี)
   PRIVACY_URL: "privacy.html" // หน้านโยบายความเป็นส่วนตัว (วางไฟล์ privacy.html ไว้คู่กัน)
   // เมื่อต่อ API_URL แล้ว ค่าติดต่อด้านล่างทั้งหมดจะถูกแทนด้วยค่าในแผ่นงาน Settings และ ContactStaff อัตโนมัติ
@@ -637,8 +637,7 @@ function dialAttrs(ext,who){ return `href="${telLink(ext)}" target="_top" data-d
 const STAFF = [
   {nick:"จิ๊บ", ext:"1201", email:"siriwan.n@atsthailand.com"},
   {nick:"พีพี", ext:"1206", email:"theerat.c@atsthailand.com"},
-  {nick:"มุกมิ๊ก", ext:"1205", email:"nutsara.i@atsthailand.com"},
-  {nick:"บีบี", ext:"1207", email:"sirilak.n@atsthailand.com"}
+  {nick:"มุกมิ๊ก", ext:"1205", email:"nutsara.i@atsthailand.com"}
 ];
 const SERVICES = ["ขนส่งข้ามแดน (Cross Border)","ขนส่งทางเรือ (Sea Freight)","บริการอื่นๆ"]; // แก้ได้ในแผ่นงาน Settings (key: services)
 const privacyLink = () => `<a href="${CONFIG.PRIVACY_URL}" target="_blank" rel="noopener" style="color:var(--red)">นโยบายความเป็นส่วนตัว</a>`;
