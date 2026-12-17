@@ -893,6 +893,7 @@ function viewTrack(){
     if(!ulb.dataset.sure){ ulb.dataset.sure="1"; ulb.textContent="กดอีกครั้งเพื่อยืนยัน (จะไม่ได้รับแจ้งสถานะทาง LINE)"; return; }
     busy(ulb,async()=>{ try{ await api("unlink"); S.linked=false; S.customer=null; S.jobs=[]; S.job=null; S.lkMode=""; S.lkSent=false; lkLater(false); viewTrack(); scrollTo(0,0); }catch(err){ showErr($("#tf"),err.message); } }); });
   document.querySelectorAll("[data-lkm]").forEach(b=>b.addEventListener("click",()=>{ lkLater(false); S.lkMode=b.dataset.lkm; viewTrack(); }));
+  $("#lkreq")?.addEventListener("click",e=>{ if(window.liff&&liff.isInClient&&liff.isInClient()){ e.preventDefault(); liff.openWindow({url:lkReqUrl(),external:false}); } });
   $("#lkx")?.addEventListener("click",()=>{ if(S.lkMode){ S.lkMode=""; } else { lkLater(true); S.lkMode=undefined; } viewTrack(); });
   const lr=$("#lr"); if(lr) lr.addEventListener("submit",e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(lr));
     if(!d.company.trim()||!d.name.trim()) return showErr(lr,"กรอกชื่อบริษัทและชื่อผู้ติดต่อ");
@@ -929,14 +930,12 @@ function linkCard(){
   const m=S.lkMode||"";
   return `<section class="card" id="lk"><h2>รับแจ้งสถานะงานทาง LINE</h2>
   <p class="note" style="margin-top:-6px">เชื่อมบัญชี LINE กับบริษัทของคุณ ทำครั้งเดียว เห็นงานทั้งหมดของบริษัท และได้รับแจ้งเมื่อสถานะเปลี่ยน</p>
-  ${S.lkSent?`<div class="err" style="background:#DDF3E4;color:#14532D">ส่งคำขอแล้ว เจ้าหน้าที่ ATS จะส่งลิงก์เชื่อมบัญชีให้ทางแชทนี้ กดลิงก์ครั้งเดียวก็เสร็จ</div>`
-  :m==="code"?`<form id="lf" novalidate><div class="row c2"><input class="field" name="customerCode" placeholder="รหัสลูกค้า" aria-label="รหัสลูกค้า"><input class="field" name="verifyCode" inputmode="numeric" placeholder="รหัสยืนยัน" aria-label="รหัสยืนยัน"></div>
-    ${DEMO&&typeof MOCK!=="undefined"?`<p class="note" style="margin:8px 0 0">โหมดตัวอย่าง: รหัสลูกค้า <b data-raw>${esc(MOCK.customer.code)}</b> · รหัสยืนยัน <b data-raw>${esc(MOCK.customer.verify)}</b></p>`:""}
-    <button class="btn red" type="submit" style="margin-top:14px">เชื่อมบัญชี</button></form>`
-  :m==="req"?`<form id="lr" novalidate class="stack"><input class="field" name="company" placeholder="ชื่อบริษัท *" aria-label="ชื่อบริษัท"><input class="field" name="name" placeholder="ชื่อผู้ติดต่อ *" aria-label="ชื่อผู้ติดต่อ"><input class="field" name="phone" type="tel" inputmode="tel" placeholder="เบอร์โทร (ไม่บังคับ)" aria-label="เบอร์โทร">
-    <button class="btn red" type="submit">ส่งคำขอเชื่อมบัญชี</button></form>`
-  :`<div class="two-btn"><button type="button" class="btn red" data-lkm="code">มีรหัสลูกค้าแล้ว</button><button type="button" class="btn ghost" data-lkm="req">ไม่มีรหัส ขอเชื่อม</button></div>`}
-  <p class="note" style="text-align:center;margin:12px 0 0"><button type="button" id="lkx" style="background:none;border:0;padding:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer">${m?"ย้อนกลับ":"ไว้ทีหลัง"}</button></p></section>`; }
+  ${/* 17 ธ.ค. 2026: ตกลงให้ CS ตั้งค่าให้ทั้งหมด ลูกค้าไม่ต้องกรอกอะไร · ปุ่มเปิดแชท OA พร้อมข้อความขอลิงก์ */""}
+  <p class="note" style="margin:0 0 12px">เจ้าหน้าที่ CS ตั้งค่าให้ทั้งหมด คุณแค่กดลิงก์เชื่อมที่ได้รับทางแชทครั้งเดียวก็เสร็จ</p>
+  <a class="btn red" id="lkreq" href="${esc(lkReqUrl())}" style="display:flex;justify-content:center;text-decoration:none">💬 ขอลิงก์เชื่อมจาก CS</a>
+  <p class="note" style="text-align:center;margin:12px 0 0"><button type="button" id="lkx" style="background:none;border:0;padding:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer">ไว้ทีหลัง</button></p></section>`; }
+const OA_CS="@583yqzej";
+function lkReqUrl(){ return "https:"+"\x2f\x2fline.me/R/oaMessage/"+encodeURIComponent(OA_CS)+"/?"+encodeURIComponent("ขอลิงก์เชื่อมบัญชี LINE กับ ATS"); }
 
 
 /* ============ 2) QUOTATION ============ */
