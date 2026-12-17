@@ -59,6 +59,7 @@ select.field{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 5
 .btn{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:18px;border:0;border-radius:999px;padding:15px 20px;cursor:pointer;text-decoration:none}
 .btn.gold{background:var(--gold);color:var(--gold-ink)}
 .btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid #CFCFCF}
 .btn.light{background:var(--soft);color:var(--ink);font-size:16px}
 .btn[disabled]{opacity:.6;cursor:progress}
 .btn.sm{width:auto;font-size:16px;padding:11px 24px}
@@ -70,11 +71,23 @@ select.field{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 5
 /* tracking */
 .search{display:flex;gap:10px}
 .search .field{flex:1;min-width:0}
+.invf{position:relative;display:block;flex:1;min-width:0}
+.invf .pfx{position:absolute;left:22px;top:50%;transform:translateY(-50%);font-weight:800;font-size:16px;color:var(--ink);pointer-events:none}
+.invf .field{padding-left:60px}
 .mine{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:14px;color:var(--muted)}
 .mine button{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
 .tcard{background:var(--tcard);color:var(--tcard-ink);border-radius:28px;padding:24px 28px}
 .tcard .lbl{font-weight:700;font-size:18px}
 .tcard .no{font-weight:700;font-size:28px;color:var(--ink);margin-bottom:14px;border-bottom:2px solid rgba(255,255,255,.8);padding-bottom:14px}
+.rv{margin:0 -16px}.rvh{background:var(--red);color:#fff;padding:20px 16px 24px}.rvr{display:flex;align-items:center;gap:12px}.rvr img{width:46px;height:46px;border-radius:50%;background:#fff;flex:none}
+.rvh h1{margin:0;background:#141414;color:#fff;border-radius:12px;padding:8px 18px;font-size:21px;line-height:1.35;box-shadow:0 6px 14px rgba(0,0,0,.25)}.rvh p{margin:12px 0 0 58px;color:var(--gold);font-weight:600;font-size:15.5px}
+.rvb{padding:24px 16px 8px;display:block}.rvl{display:block;font-weight:600;margin:0 0 8px}.rvl i{color:var(--red);font-style:normal}
+.rvo{display:grid;grid-template-columns:28px 110px 1fr;gap:12px;align-items:center;padding:7px 2px;cursor:pointer;font-weight:500}.rvo input{position:absolute;opacity:0;pointer-events:none}
+.rvd{width:24px;height:24px;border-radius:50%;border:2px solid #555;display:grid;place-items:center}.rvo input:checked+.rvd{border-color:var(--red)}.rvo input:checked+.rvd::after{content:"";width:13px;height:13px;border-radius:50%;background:var(--red)}.rvo input:focus-visible+.rvd{outline:3px solid var(--gold);outline-offset:2px}
+.rvst{color:var(--amber);letter-spacing:3px;font-size:19px}.rvc{margin-top:16px;min-height:100px;border:1.5px solid var(--amber)!important;border-radius:14px!important;background:var(--card)}
+.rvs{width:100%;margin-top:18px;border-radius:12px}.rvf{text-align:center;color:var(--muted);font-size:12px;margin:22px 0 0}.rvok{text-align:center;padding:24px 0}.rvok .rvst{font-size:36px}.rvok h2{margin:10px 0 6px}.rvok .btn{margin-top:18px}
+@media (min-width:700px){.rv{margin:0}.rvh{border-radius:0 0 20px 20px}.rvh h1{font-size:26px}}
+.jinv{display:grid;gap:8px;margin:-4px 0 14px;font-size:14px}.jinv span{display:block;font-size:12px;opacity:.75}.jinv b{font-size:16px}.jinv p{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}.jinv i{font-style:normal;padding:3px 10px;border-radius:999px;background:#fff;color:#2B2B2B;font-size:13px}.jinv i.on{background:var(--red,#C8102E);color:#fff;font-weight:700}
 :root[data-theme="dark"] .tcard .no{color:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tcard .no{color:#fff}}
 .leg{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;align-items:center;text-align:center}
@@ -87,7 +100,7 @@ select.field{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 5
 .bar i{display:block;height:100%;background:var(--amber);border-radius:999px}
 .leg .truck{font-size:14px;font-weight:600;line-height:1.35}
 .tk{display:grid;gap:18px;max-width:780px;margin:0 auto}
-.field.grey{background:#EFEFEF;border-color:#C9C9C9}
+.field.grey{background:#EFEFEF;border-color:#C9C9C9;color:#1A1A1A;caret-color:#1A1A1A}.field.grey::placeholder{color:#7A7A7A}.invf .pfx{color:#1A1A1A}
 .invchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;font-size:13px;color:var(--muted)}
 .invchips button{font:inherit;font-size:12px;font-weight:700;color:#7A4A00;background:#FFF3C4;border:1px solid #F3D46B;border-radius:999px;padding:3px 12px;cursor:pointer;min-height:28px}
 .tk .leg{grid-template-columns:minmax(0,auto) minmax(110px,1fr) minmax(0,auto);gap:14px}
@@ -98,6 +111,8 @@ select.field{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 5
 .xbtn svg{width:22px;height:22px}
 .iform{display:grid;gap:18px}
 .iform label{display:grid;gap:10px;font-weight:700}
+.iform label.check{display:flex;gap:12px;align-items:flex-start;font-weight:400}
+.iform label.check input{flex:none;margin-top:3px}
 .iform select.field{background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%231A1A1A' stroke-width='2.5'%2F%3E%3C%2Fsvg%3E") no-repeat right 22px center/18px;padding-right:52px}
 .iform textarea.field{border-radius:28px;min-height:150px;resize:vertical}
 .iform .field.grey{border-color:var(--amber)}
@@ -147,6 +162,16 @@ select.field{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 5
 .chips button{font:inherit;font-size:14px;background:var(--chip);color:var(--ink);border:1.5px solid #E2DDD6;border-radius:999px;padding:6px 14px;cursor:pointer}
 .chips button[aria-pressed="true"]{border-color:var(--red);color:var(--red);font-weight:600}
 .photos{display:flex;flex-wrap:wrap;gap:10px}
+.cl{margin:0 -16px;padding:0 16px 24px;background:var(--bg)}.clh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.clp{display:flex;align-items:center;gap:12px;background:var(--red);color:#fff;border-radius:999px;padding:8px 28px 8px 8px;box-shadow:0 6px 14px rgba(0,0,0,.18)}.clp img{width:52px;height:52px;border-radius:50%;background:#fff}.clp h1{margin:0;font-size:26px}
+.clh p{margin:0;background:#FFF6D6;border:1px solid #F3D27A;color:#7A5A00;border-radius:999px;padding:6px 14px;font-size:13px}
+.clg{display:grid;gap:16px}.clcol{display:grid;gap:16px;align-content:start}@media (min-width:760px){.clg{grid-template-columns:1.1fr .9fr}}
+.clc{background:var(--card);border:2px solid var(--amber);border-radius:22px;padding:16px 18px}.clc h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:17px}
+.clc h3 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#141414;color:#fff;font-size:14px}.clc h3 i{color:var(--red);font-style:normal}.clc h3 em{margin-left:auto;font-style:normal;font-weight:500;font-size:12px;background:var(--soft);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.clq{display:grid;grid-template-columns:1fr 120px;gap:10px}.cld{display:grid;grid-template-columns:1fr 1.4fr 1.1fr;gap:10px}.cls span{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.clc textarea{min-height:110px}.cldrop{width:100%;display:grid;justify-items:center;gap:6px;padding:22px 12px;border:2px dashed #CFCFCF;border-radius:16px;background:var(--soft);color:var(--ink);font:inherit;cursor:pointer}
+.cldrop.on{border-color:var(--amber);background:#FFF9EC}.cldrop small{color:var(--muted);font-size:12px}.clico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#FFE9B0;font-size:20px}
+.photos .add small{display:block;font-size:11px;color:var(--muted);font-weight:400}.clbtn{display:flex;justify-content:flex-end;gap:12px;margin-top:20px;flex-wrap:wrap}.clbtn .btn{width:auto;flex:0 0 auto;min-width:190px;padding-left:24px;padding-right:24px}@media (max-width:520px){.clbtn .btn{flex:1 1 100%}}
 .ph{width:118px;height:118px;border-radius:16px;position:relative;overflow:hidden;background:var(--soft)}
 .ph img{width:100%;height:100%;object-fit:cover}
 .ph button{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:1;cursor:pointer}
@@ -443,7 +468,7 @@ I18N.add({
 "เข้าสู่ระบบ ":"Signed in","ล็อกอินไม่สำเร็จ":"Failed sign-in","ย้ายขั้นดีล":"Moved deal stage","สร้างดีล ":"Created deal","แก้ไขดีล":"Edited deal","สร้างผู้ใช้ ":"Created user","แก้ไขผู้ใช้":"Edited user",
 "เปลี่ยนรหัสผ่านตัวเอง":"Changed own password","ส่งอีเมลสรุปงานประจำวัน":"Sent daily summary emails","สำรองข้อมูลด้วยตนเอง":"Manual backup","ตั้งค่าการแจ้งเตือน":"Updated notifications",
 /* ---------- MINI App (11 ธ.ค. 2026) ---------- */
-"ค้นหาเลข INVOICE":"Search by INVOICE no.","เลข INVOICE":"INVOICE no.","ค้นด้วยเลข Job Booking, Booking สายเรือ หรือเลขตู้ได้เช่นกัน":"You can also search by job booking, shipping line booking or container no.",
+"ค้นหาเลข INVOICE":"Search by INVOICE no.","เลข INVOICE":"INVOICE no.","งานที่ประเมิน":"Shipment to rate","ค้นด้วยเลข Job Booking, Booking สายเรือ หรือเลขตู้ได้เช่นกัน":"You can also search by job booking, shipping line booking or container no.",
 "เรือ / เที่ยว":"Vessel / voyage","เลขตู้":"Container no.","เลข B/L":"B/L no.","รอยืนยัน":"To be confirmed","เรื่องที่แจ้งไว้":"Your reported issues",
 "ได้รับเรื่องแล้ว":"Received","เจ้าหน้าที่กำลังดูแล":"Being handled","ดำเนินการเรียบร้อย":"Resolved","เลขที่ Invoice":"Invoice no.",
 "เบอร์ติดต่อกลับ (กรณีต้องการให้เจ้าหน้าที่ติดต่อกลับ)":"Call-back number (if you'd like us to call you)","พิมพ์รายละเอียดข้อเสนอแนะ":"Please describe your feedback","คำชม":"Compliment",
@@ -452,7 +477,7 @@ I18N.add({
 "งานของบริษัทคุณดูได้เลยไม่ต้องใส่รหัส":"Your company's jobs open without a code","รหัสยืนยันคือ 4 ตัวท้ายเบอร์โทรที่แจ้งไว้กับ ATS":"The verify code is the last 4 digits of the phone number you gave ATS",
 "งานของคุณ:":"Your jobs:","กรอกเลข Job Booking ก่อน":"Enter a job booking no. first","กรอกเลข INV หรือ Job Booking ก่อน":"Enter an INV or job booking no. first","ค้นหาเลข INV หรือ JOB BOOKING":"Search INV or JOB BOOKING no.","กรอกเลข INV หรือ Job Booking เพื่อดูไทม์ไลน์":"Enter an INV or job booking no. to see the timeline","เลข INV / Job Booking":"INV no. / Job booking","เลข INV / Job Booking ที่มีปัญหา":"INV / Job booking no. with the issue","กรอกเลข INV หรือ Job Booking ที่มีปัญหา":"Enter the INV or job booking no. with the issue","เลข INV หรือ Job Booking":"INV or job booking no.","ทดลอง: INV2611-0012, JOB2700001 หรือ BKK2611588 (รหัส 5521)":"Try: INV2611-0012, JOB2700001 or BKK2611588 (code 5521)","ค้นหาเลข INV, JOB BOOKING หรือ BOOKING สายเรือ":"Search INV, JOB BOOKING or shipping line BOOKING","เลข INV / JOB / BOOKING สายเรือ":"INV / JOB / shipping BOOKING no.","กรอกเลข INV, Job Booking หรือ Booking สายเรือ เพื่อดูไทม์ไลน์":"Enter an INV, job booking or shipping line booking no. to see the timeline","กรอกเลข INV, Job Booking หรือ Booking สายเรือ ก่อน":"Enter an INV, job booking or shipping line booking no. first","เลข INV, Job Booking หรือ Booking สายเรือ":"INV, job booking or shipping line booking no.","เชื่อมบัญชีเพื่อดูงานทั้งหมด":"Link your account to see all jobs",
 "ทำครั้งเดียว งานของบริษัทจะขึ้นอัตโนมัติ ขอรหัสได้จากฝ่ายขาย":"One-time setup — your company's jobs appear automatically. Ask our sales team for the codes",
-"เชื่อมบัญชี":"Link account","TRACKING NUMBER":"TRACKING NUMBER","ไทม์ไลน์การเดินทาง":"Journey timeline","กรอกเลข Job Booking เพื่อดูไทม์ไลน์":"Enter a job booking no. to see the timeline",
+"เชื่อมบัญชี":"Link account","เชื่อมบัญชี LINE":"Link LINE account","อื่นๆ · พิมพ์เลข INV เอง":"Other: type invoice no.","เลือกงาน (Invoice / Job)":"Choose shipment (Invoice / Job)","สินค้าเสียหาย สูญหาย หรือไม่ครบ?":"Goods damaged, lost or short?","แจ้งเคลมพร้อมแนบรูปและใบเคลม ทีม CS รับเรื่องและติดต่อกลับ":"File a claim with photos and the claim form. CS will follow up","📦 แจ้งเคลมสินค้า":"📦 File a cargo claim","รับแจ้งสถานะงานทาง LINE":"Get shipment updates on LINE","เชื่อมบัญชี LINE กับบริษัทของคุณ ทำครั้งเดียว เห็นงานทั้งหมดของบริษัท และได้รับแจ้งเมื่อสถานะเปลี่ยน":"Link your LINE to your company once to see all its shipments and get status updates","มีรหัสลูกค้าแล้ว":"I have a customer code","ไม่มีรหัส ขอเชื่อม":"No code: request link","ไว้ทีหลัง":"Later","ย้อนกลับ":"Back","ชื่อบริษัท *":"Company name *","ชื่อผู้ติดต่อ *":"Contact name *","เบอร์โทร (ไม่บังคับ)":"Phone (optional)","ส่งคำขอเชื่อมบัญชี":"Send link request","ส่งคำขอแล้ว เจ้าหน้าที่ ATS จะส่งลิงก์เชื่อมบัญชีให้ทางแชทนี้ กดลิงก์ครั้งเดียวก็เสร็จ":"Request sent. ATS staff will send you a link in this chat. One tap and you are done","เชื่อมบัญชีบริษัท เพื่อรับแจ้งสถานะงานทาง LINE ›":"Link your company to get LINE updates ›","กรอกชื่อบริษัทและชื่อผู้ติดต่อ":"Enter company and contact name","ส่งคำขอไปแล้ว เจ้าหน้าที่จะติดต่อกลับทางแชทนี้":"Request already sent. Staff will reply in this chat","บัญชี LINE นี้เชื่อมกับ":"This LINE account is linked to","ยกเลิกการเชื่อม":"Unlink","กดอีกครั้งเพื่อยืนยัน (จะไม่ได้รับแจ้งสถานะทาง LINE)":"Tap again to confirm (you will stop getting LINE updates)","กำลังเชื่อมบัญชี…":"Linking…","รอสักครู่":"Please wait","เชื่อมบัญชีไว้แล้ว":"Already linked","เชื่อมบัญชีเรียบร้อย":"Account linked","บัญชี LINE นี้เชื่อมกับ":"This LINE account is now linked to","ดูงานทั้งหมดของบริษัทได้ที่หน้า Tracking และจะได้รับแจ้งสถานะงานทาง LINE":"See all your company's shipments on Tracking and get status updates on LINE","ดูงานของบริษัท":"View company shipments","เชื่อมบัญชีไม่สำเร็จ":"Couldn't link account","เปิดลิงก์นี้ในแอป LINE บนมือถือ ระบบจะเชื่อมบัญชีให้อัตโนมัติ":"Open this link in the LINE app on your phone to link automatically","ลิงก์เชื่อมบัญชีนี้หมดอายุหรือถูกยกเลิกแล้ว ขอลิงก์ใหม่จากเจ้าหน้าที่ ATS":"This link has expired or was cancelled. Ask ATS staff for a new one","กรอกรหัสลูกค้าและรหัสยืนยัน":"Enter customer code and verify code","TRACKING NUMBER":"TRACKING NUMBER","ไทม์ไลน์การเดินทาง":"Journey timeline","กรอกเลข Job Booking เพื่อดูไทม์ไลน์":"Enter a job booking no. to see the timeline",
 "แจ้งปัญหาการขนส่ง":"Report a shipping issue","ตู้":"Container","รถคันที่":"Truck","ตอนนี้:":"Now:","ลองแบบอื่น (งานบริษัทอื่น ใส่รหัสให้):":"Try other cases (other companies, code filled in):","รถคันเดียว":"Single truck","รถ 3 คัน":"3 trucks","รถ → เรือ → รถ":"Truck → ship → truck","ดูไทม์ไลน์ ▾":"Show timeline ▾","ซ่อนไทม์ไลน์ ▴":"Hide timeline ▴","ยังไม่มีอัปเดต":"No updates yet","เลขที่ INVOICE":"INVOICE no.","หัวข้อปัญหาที่พบ":"Problem type","เลือกประเภทปัญหาการขนส่ง":"Choose a problem type","กรอกเบอร์โทรศัพท์เพื่อให้เจ้าหน้าที่ติดต่อกลับ":"Phone number for our staff to call you back","รายละเอียดเพิ่มเติม":"More details","ระบุรายละเอียดปัญหาที่ต้องการแจ้ง...":"Describe the problem...","ส่งแจ้งปัญหาให้เจ้าหน้าที่":"Send to our staff","กรอกเลขที่ INVOICE":"Enter the invoice number","เลือกหัวข้อปัญหาที่พบ":"Choose a problem type","กรอกเบอร์ติดต่อกลับ":"Enter a call-back phone number","ปิด":"Close","ส่งแจ้งเรื่องเข้าห้องแชท / E-MAIL":"Send to chat / E-MAIL","ตัวอย่างเลข Invoice:":"Sample invoice no.:","Invoice ของคุณ:":"Your invoices:","กรอกเลข INVOICE เพื่อดูไทม์ไลน์":"Enter an invoice number to see the timeline","กรอกเลข INVOICE ก่อน":"Enter an invoice number first","ถ้าเป็นงานของบริษัทคุณ กรุณาใส่รหัสยืนยัน 4 หลักแล้วกดค้นหาอีกครั้ง":"If this is your company's job, enter the 4-digit code and search again","รหัสยืนยัน 4 หลัก (4 ตัวท้ายเบอร์โทรที่แจ้งไว้กับ ATS)":"4-digit code (last 4 digits of your phone on file)","พบปัญหา? ติดต่อฝ่ายบริการลูกค้า":"Problem? Contact Customer Service","ทดลอง: JOB2700000 หรือ JOB2700001 (รหัส 5521)":"Try: JOB2700000 or JOB2700001 (code 5521)",
 "แบบฟอร์มเพื่อขอใบเสนอราคา":"Request a quotation","ชื่อผู้ติดต่อ":"Contact name","เบอร์ติดต่อกลับ":"Call-back number","E-MAIL":"E-MAIL","บริการที่สนใจ":"Service of interest",
 "เลือกบริการที่ท่านสนใจ":"Select a service","เวลาที่สะดวก":"Preferred time","เลือกเวลาที่ลูกค้าสะดวกติดต่อกลับ":"Select a convenient call-back time","รายละเอียด (ต้นทาง-ปลายทาง)":"Details (origin – destination)",
@@ -639,7 +664,7 @@ const STAFF = [
   {nick:"พีพี", ext:"1206", email:"theerat.c@atsthailand.com"},
   {nick:"มุกมิ๊ก", ext:"1205", email:"nutsara.i@atsthailand.com"}
 ];
-const SERVICES = ["ขนส่งข้ามแดน (Cross Border)","ขนส่งทางเรือ (Sea Freight)","บริการอื่นๆ"]; // แก้ได้ในแผ่นงาน Settings (key: services)
+const SERVICES = ["ขนส่งข้ามแดน (Cross Border)","ขนส่งทางเรือ (Sea Freight)","ขนส่งทางอากาศ (Air Freight)","บริการอื่นๆ"]; // แก้ได้ในแผ่นงาน Settings (key: services)
 const privacyLink = () => `<a href="${CONFIG.PRIVACY_URL}" target="_blank" rel="noopener" style="color:var(--red)">นโยบายความเป็นส่วนตัว</a>`;
 // นำค่าจากแผ่นงาน Settings / ContactStaff มาแทนค่าเริ่มต้น (เฉพาะช่องที่กรอกไว้)
 function applyConfig(c){
@@ -674,7 +699,7 @@ const DEFAULT_CHIPS = ["กล่องบุบ/ฉีกขาด","ติด�
 
 /* ============ ข้อมูลตัวอย่าง (โหมดตัวอย่างเท่านั้น) ============ */
 // เวลาในตัวอย่างนับถอยหลังจากตอนเปิดหน้า (ชุดเดียวกับข้อมูลตัวอย่าง v5 ของ ATS CRM)
-const ago = h => { const d=new Date(Date.now()-h*36e5), p=n=>String(n).padStart(2,"0"); return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())} น.`; };
+const ago = h => { const d=new Date(Date.now()-h*36e5), p=n=>String(n).padStart(2,"0"); return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())} น.`; };
 const E = (h,msg) => ({at:ago(h),msg});
 const MOCK = {
   customer:{code:"C-1042", name:"บริษัท สยามฟู้ดส์ เทรดดิ้ง จำกัด (ตัวอย่าง)"},
@@ -763,13 +788,19 @@ async function api(action,payload={}){
 async function mock(action,p){
   await sleep(400);
   if(action==="me") return {ok:true,linked:S.linked,customer:S.linked?MOCK.customer:null,jobs:S.linked?MOCK.jobs:[]};
+  if(action==="unlink"){ const was=S.linked; S.linked=false; return {ok:true,unlinked:was,customer:MOCK.customer}; }
+  if(action==="linkRequest"){ if(!String(p.company||"").trim()||!String(p.name||"").trim()) throw new Error("กรอกชื่อบริษัทและชื่อผู้ติดต่อ"); return {ok:true,matched:true}; }
+  if(action==="linkToken"){ if(!/DEMO|^[A-Za-z0-9]{20,40}$/.test(String(p.t||""))) throw new Error("ลิงก์เชื่อมบัญชีนี้หมดอายุหรือถูกยกเลิกแล้ว ขอลิงก์ใหม่จากเจ้าหน้าที่ ATS"); S.linked=true; return {ok:true,already:false,customer:MOCK.customer}; }
   if(action==="link"){ if(String(p.customerCode).trim().toUpperCase()==="C-1042"&&String(p.verifyCode).trim()==="5521"){S.linked=true;return{ok:true};} throw new Error("รหัสลูกค้าหรือรหัสยืนยันไม่ถูกต้อง"); }
   if(action==="track"){
-    const no=String(p.jobNo||"").trim().toUpperCase(), A=MOCK.jobs.concat(MOCK.others); const j=A.find(x=>x.no===no)||A.find(x=>(x.inv||[]).includes(no))||A.find(x=>(x.bk||[]).includes(no))||A.find(x=>(x.cntr||[]).includes(no)||x.bl===no);
+    const no=fullRef(p.jobNo), A=MOCK.jobs.concat(MOCK.others); const j=A.find(x=>x.no===no)||A.find(x=>(x.inv||[]).includes(no))||A.find(x=>(x.bk||[]).includes(no))||A.find(x=>(x.cntr||[]).includes(no)||x.bl===no);
     const mine=S.linked&&j&&S.jobs.some(x=>x.no===j.no);
-    if(!j||(!mine&&j.code!==String(p.code||"").trim())) throw new Error(S.linked?"ไม่พบเลขงานนี้ในบัญชีของคุณ ถ้าเป็นงานของบริษัทอื่น ให้ใส่รหัสยืนยันด้วย":"ไม่พบเลขงาน หรือรหัสยืนยันไม่ถูกต้อง");
+    if(!j) throw new Error("ไม่พบเลข INVOICE นี้ ตรวจตัวเลขอีกครั้ง หรือติดต่อเจ้าหน้าที่");
     return {ok:true,job:j};
   }
+  if(action==="rate"){ const no=fullRef(p.jobNo), A=MOCK.jobs.concat(MOCK.others), j=A.find(x=>x.no===no)||A.find(x=>(x.inv||[]).includes(no));
+    if(!j) throw new Error("ไม่พบเลข INVOICE นี้ ตรวจเลขอีกครั้ง หรือติดต่อเจ้าหน้าที่"); S.mockRated=S.mockRated||{};
+    if(S.mockRated[j.no]) return {ok:true,rated:S.mockRated[j.no],already:true,no}; S.mockRated[j.no]=p.rating; return {ok:true,rated:p.rating,no}; }
   if(action==="quote"||action==="issue"||action==="feedback"){
     const r={ok:true,ref:ref({quote:"QT",issue:"IS",feedback:"FB"}[action])};
     // โหมดตัวอย่าง: ส่งต่อให้ต้นแบบ CRM ที่เปิดในเบราว์เซอร์เดียวกัน (ระบบจริงส่งผ่าน Apps Script)
@@ -804,7 +835,20 @@ async function boot(){
   if(pg&&VIEWS[pg]&&!location.hash) history.replaceState(null,"","#"+pg);
   addEventListener("hashchange",route); route();
 }
-const VIEWS={track:viewTrack,quote:viewQuote,contact:viewContact,feedback:viewFeedback,issue:viewIssue,sale:viewSale};
+/* ============ เชื่อมบัญชีด้วยลิงก์เชิญ (?page=link&t=… · 16 ธ.ค. 2026) ============ */
+async function viewLink(){
+  const t=new URLSearchParams(location.search).get("t")||"";
+  if(S.web){ render(`<div class="card ok" style="max-width:560px;margin:40px auto">${titlePill("เชื่อมบัญชี LINE",true)}<p class="note">เปิดลิงก์นี้ในแอป LINE บนมือถือ ระบบจะเชื่อมบัญชีให้อัตโนมัติ</p><a class="btn gold" href="#track">ไปหน้าติดตามสถานะ</a></div>`); return; }
+  render(`<div class="card ok" style="max-width:560px;margin:40px auto">${titlePill("กำลังเชื่อมบัญชี…",true)}<p class="note">รอสักครู่</p></div>`);
+  try{ const r=await api("linkToken",{t,lineName:S.profile?.displayName||""}); const me=await api("me"); S.linked=me.linked; S.customer=me.customer; S.jobs=me.jobs||[]; S.job=null;
+    history.replaceState(null,"",location.pathname+"#track");
+    render(`<div class="card ok" style="max-width:560px;margin:40px auto">${titlePill(r.already?"เชื่อมบัญชีไว้แล้ว":"เชื่อมบัญชีเรียบร้อย",true)}
+      <p class="note">บัญชี LINE นี้เชื่อมกับ</p><div class="ref">${esc(r.customer.name)}</div>
+      <p class="note">ดูงานทั้งหมดของบริษัทได้ที่หน้า Tracking และจะได้รับแจ้งสถานะงานทาง LINE</p>
+      <div class="stack"><a class="btn gold" href="#track">ดูงานของบริษัท</a></div></div>`);
+  }catch(err){ render(`<div class="card ok" style="max-width:560px;margin:40px auto">${titlePill("เชื่อมบัญชีไม่สำเร็จ",true)}<p class="note">${esc(err.message)}</p><a class="btn gold" href="#track">ไปหน้าติดตามสถานะ</a></div>`); }
+}
+const VIEWS={link:viewLink,track:viewTrack,quote:viewQuote,contact:viewContact,feedback:viewFeedback,issue:viewIssue,sale:viewSale,claim:viewClaim,rate:viewRate};
 function route(){
   const n=VIEWS[location.hash.slice(1)]?location.hash.slice(1):"track";
   document.querySelectorAll(".nav a").forEach(a=>a.dataset.tab===n?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
@@ -812,72 +856,102 @@ function route(){
 }
 
 /* ============ 1) TRACKING ============ */
+/* ช่องเลข INVOICE: ลูกค้าพิมพ์แค่ตัวเลข ระบบเติม INV ให้เอง (15 ธ.ค. 2026 จาก UAT)
+   พิมพ์ตัวอักษรมาเอง (เช่น JOB… หรือเลข Booking) ใช้ตามที่พิมพ์ */
+const invDigits=v=>String(v||"").trim().toUpperCase().replace(/^INV[.\-\s]?/,"");
+const fullRef=v=>{ const t=String(v||"").trim().toUpperCase(); return /^\d[\d.\-\s]*$/.test(t)?"INV"+t.replace(/\s/g,""):t; };
+const invField=(name,val,extra)=>`<span class="invf"><span class="pfx" aria-hidden="true">INV</span><input class="field grey" name="${name}" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" value="${esc(invDigits(val))}" ${extra||""}></span>`;
 function viewTrack(){
   const j=S.job || (S.linked ? S.jobs[0] : null); S.job=j;
   // ตามหน้า Google Sites ของทีมคอนเทนต์: คอลัมน์เดียว ค้นหา → TRACKING NUMBER → ไทม์ไลน์ → ปุ่มเหลือง
-  const chips=S.jobs.length?S.jobs.map(x=>(x.inv||[])[0]||x.no):(DEMO?["INV2612-0101","INV2612-0102"]:[]);
+  const chips=S.jobs.length?S.jobs.map(x=>(x.inv||[])[0]||(x.bk||[])[0]||x.no):(DEMO?["INV2612-0101","INV2612-0102"]:[]);
   render(`<div class="tk">${titlePill("TRACKING ติดตามสถานะการขนส่ง")}
+    ${!S.linked&&!S.web?linkCard():""}
     <form class="card" id="tf" novalidate>
       <h2>ค้นหาเลข INVOICE</h2>
-      <div class="search"><input class="field grey" name="jobNo" placeholder="${esc(chips[0]||"เลข INVOICE")}" autocomplete="off" aria-label="เลข INVOICE" value="${esc(S.q||"")}"><button class="btn red sm" type="submit">ค้นหา</button></div>
-      ${S.needCode?`<div style="margin-top:10px"><input class="field grey" name="code" inputmode="numeric" placeholder="รหัสยืนยัน 4 หลัก (4 ตัวท้ายเบอร์โทรที่แจ้งไว้กับ ATS)" autocomplete="off" aria-label="รหัสยืนยัน"></div>`:""}
+      <div class="search">${invField("jobNo",S.q||"",`placeholder="${esc(invDigits(chips[0])||"ตัวเลขหลัง INV")}" aria-label="เลข INVOICE (พิมพ์เฉพาะตัวเลข)"`)}<button class="btn red sm" type="submit">ค้นหา</button></div>
       ${chips.length?`<div class="invchips"><span>${S.jobs.length?"Invoice ของคุณ:":"ตัวอย่างเลข Invoice:"}</span>${chips.map(c=>`<button type="button" data-chip="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}
-      ${DEMO?`<div class="invchips"><span>ลองแบบอื่น (งานบริษัทอื่น ใส่รหัสให้):</span>${[["INV2612-0101","2287","รถคันเดียว"],["INV2612-0102","6630","รถ 3 คัน"],["INV2612-0106","3307","รถ → เรือ → รถ"]].map(([v,c,t])=>`<button type="button" data-demo="${v}" data-code="${c}">${esc(t)}</button>`).join("")}</div>`:""}
+      ${DEMO?`<div class="invchips"><span>ลองแบบอื่น:</span>${[["INV2612-0101","2287","รถคันเดียว"],["INV2612-0102","6630","รถ 3 คัน"],["INV2612-0106","3307","รถ → เรือ → รถ"]].map(([v,c,t])=>`<button type="button" data-demo="${v}" data-code="${c}">${esc(t)}</button>`).join("")}</div>`:""}
     </form>
-    ${j&&multiU(j)?trackMulti(j):j?`<div class="tcard"><div class="lbl">TRACKING NUMBER</div><div class="no" data-raw>${esc((j.inv||[])[0]||j.no)}</div>
-      <div class="leg"><div><div class="cc">${esc(j.fromCC)}</div><div class="city">${esc(j.from)}</div><div class="end">ต้นทาง</div></div>
-      <div><div class="bar" role="img" aria-label="ความคืบหน้า ${j.progress}%"><i style="width:${Math.max(4,Math.min(100,j.progress))}%"></i></div><div class="truck">${j.plate?`รถ ${esc(j.plate)}<br>`:""}${esc(j.truck)}</div></div>
-      <div><div class="cc">${esc(j.toCC)}</div><div class="city">${esc(j.to)}</div><div class="end">ปลายทาง</div></div></div></div>`:""}
-    ${j&&multiU(j)?"":`<section class="card"><h2>ไทม์ไลน์การเดินทาง</h2>
+    ${j?trackCard(j):""}
+    ${`<section class="card"><h2>ไทม์ไลน์การเดินทาง</h2>
       ${j?`<ol class="tl">${j.events.map(e=>`<li><div class="at">${esc(e.at)}</div><div class="msg">${esc(e.msg)}</div></li>`).join("")}</ol>`:`<p class="empty">กรอกเลข INVOICE เพื่อดูไทม์ไลน์</p>`}
     </section>`}
     <a class="btn gold" href="#issue" id="toIssue" style="color:var(--red)">${ICON.warn.replace("<svg",'<svg width="22" height="22"')} ส่งแจ้งเรื่องเข้าห้องแชท / E-MAIL</a>
+    ${S.linked&&!S.web&&S.customer?`<p class="note" id="ulk" style="text-align:center;margin:4px 0 0">บัญชี LINE นี้เชื่อมกับ <b>${esc(S.customer.name)}</b> · <button type="button" id="ulb" style="background:none;border:0;padding:0;font:inherit;color:var(--red);text-decoration:underline;cursor:pointer">ยกเลิกการเชื่อม</button></p>`:""}
   </div>`);
   const f=$("#tf");
   const go=()=>{const d=Object.fromEntries(new FormData(f));
-    if(!d.jobNo.trim()) return showErr(f,"กรอกเลข INVOICE ก่อน"); S.q=d.jobNo.trim().toUpperCase();
-    busy(f.querySelector("button[type=submit]"),async()=>{try{const r=await api("track",d);S.job=r.job;S.needCode=false;S.q="";viewTrack();}
-      catch(err){ if(!S.needCode&&!d.code){S.needCode=true;viewTrack();showErr($("#tf"),"ถ้าเป็นงานของบริษัทคุณ กรุณาใส่รหัสยืนยัน 4 หลักแล้วกดค้นหาอีกครั้ง");} else showErr(f,err.message);}});};
+    if(!d.jobNo.trim()) return showErr(f,"กรอกเลข INVOICE ก่อน"); d.jobNo=fullRef(d.jobNo); S.q=d.jobNo;
+    busy(f.querySelector("button[type=submit]"),async()=>{try{const r=await api("track",d);S.job=r.job;S.qref=d.jobNo;S.q="";viewTrack();}
+      catch(err){ showErr(f,err.message); }});};
   f.addEventListener("submit",e=>{e.preventDefault();go();});
-  document.querySelectorAll("[data-chip]").forEach(b=>b.addEventListener("click",()=>{f.jobNo.value=b.dataset.chip;
+  document.querySelectorAll("[data-chip]").forEach(b=>b.addEventListener("click",()=>{f.jobNo.value=invDigits(b.dataset.chip);
     const mine=S.jobs.find(x=>x.no===b.dataset.chip||(x.inv||[]).includes(b.dataset.chip)); if(mine){S.q="";S.job=mine;viewTrack();} else go();}));
   $("#toIssue").addEventListener("click",()=>{S.preJob=(S.job?.inv||[])[0]||S.job?.no||"";});
-  document.querySelectorAll("[data-demo]").forEach(b=>b.addEventListener("click",()=>busy(b,async()=>{ try{ const r=await api("track",{jobNo:b.dataset.demo,code:b.dataset.code}); S.job=r.job; S.needCode=false; S.q=""; viewTrack(); }catch(err){ showErr(f,err.message); } })));
+  const ulb=$("#ulb"); if(ulb) ulb.addEventListener("click",()=>{
+    if(!ulb.dataset.sure){ ulb.dataset.sure="1"; ulb.textContent="กดอีกครั้งเพื่อยืนยัน (จะไม่ได้รับแจ้งสถานะทาง LINE)"; return; }
+    busy(ulb,async()=>{ try{ await api("unlink"); S.linked=false; S.customer=null; S.jobs=[]; S.job=null; S.lkMode=""; S.lkSent=false; lkLater(false); viewTrack(); scrollTo(0,0); }catch(err){ showErr($("#tf"),err.message); } }); });
+  document.querySelectorAll("[data-lkm]").forEach(b=>b.addEventListener("click",()=>{ lkLater(false); S.lkMode=b.dataset.lkm; viewTrack(); }));
+  $("#lkx")?.addEventListener("click",()=>{ if(S.lkMode){ S.lkMode=""; } else { lkLater(true); S.lkMode=undefined; } viewTrack(); });
+  const lr=$("#lr"); if(lr) lr.addEventListener("submit",e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(lr));
+    if(!d.company.trim()||!d.name.trim()) return showErr(lr,"กรอกชื่อบริษัทและชื่อผู้ติดต่อ");
+    busy(lr.querySelector("button[type=submit]"),async()=>{ try{ await api("linkRequest",Object.assign(d,{lineName:S.profile?.displayName||""})); S.lkSent=true; viewTrack(); }catch(err){ showErr(lr,err.message); } }); });
+  const lf=$("#lf"); if(lf) lf.addEventListener("submit",e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(lf));
+    if(!d.customerCode.trim()||!d.verifyCode.trim()) return showErr(lf,"กรอกรหัสลูกค้าและรหัสยืนยัน");
+    busy(lf.querySelector("button[type=submit]"),async()=>{ try{ await api("link",Object.assign(d,{lineName:S.profile?.displayName||""})); const me=await api("me"); S.linked=me.linked; S.customer=me.customer; S.jobs=me.jobs||[]; S.job=null; viewTrack(); }catch(err){ showErr(lf,err.message); } }); });
+  document.querySelectorAll("[data-demo]").forEach(b=>b.addEventListener("click",()=>busy(b,async()=>{ try{ const r=await api("track",{jobNo:b.dataset.demo}); S.job=r.job; S.q=""; viewTrack(); }catch(err){ showErr(f,err.message); } })));
 }
-/* งานหลายคัน / หลายตู้ (1 INV = ทั้ง Job): การ์ดภาพรวม + การ์ดแยกทีละคัน/ตู้ แต่ละใบมีไทม์ไลน์ของตัวเอง
-   งานคันเดียวหน้าตาเหมือนเดิมตามแบบ Google Sites */
 const LEG_ICO={land:"🚚",sea:"🚢"}, LEG_TH={land:"รถ",sea:"เรือ"};
 function multiU(j){ const U=j.units||[]; return U.length>1||(U.length===1&&!U[0].implicit); }
-function trackMulti(j){
-  const U=j.units, L=(j.legs&&j.legs.length)?j.legs:[{mode:j.mode||"land",from:j.from,to:j.to}], nC=U.filter(u=>u.kind==="container").length, nT=U.length-nC;
-  const cnt=[nT?nT+" คัน":"",nC?nC+" ตู้":""].filter(Boolean).join(" · "), route=L.map(l=>LEG_ICO[l.mode]+" "+LEG_TH[l.mode]).join(" → ");
-  return `<div class="tcard"><div class="lbl">TRACKING NUMBER</div><div class="no" data-raw>${esc((j.inv||[])[0]||j.no)}</div>
+/* 16 ธ.ค. 2026 (UAT): ลูกค้าเห็นภาพรวมทั้งงานเท่านั้น · Job > INV · ไม่แยกเปอร์เซ็นต์ทีละคัน/ตู้ */
+/* จำนวนคัน/ตู้นับจาก Volume (เช่น 4x40'HC + 1x20'DC = 5) · ไม่มีตัวเลขค่อยนับจากทะเบียน */
+function volCnt(v){ const m=String(v||"").match(/(^|[^\d.])(\d{1,3})\s*[xX×]\s*\d/g); return m?m.reduce((a,t)=>a+ +t.match(/(\d{1,3})\s*[xX×]/)[1],0):0; }
+function trackCard(j){ const invs=j.inv||[], q=String(S.qref||"").toUpperCase(), bks=j.bk||[], shown=invs.includes(q)?q:(invs[0]||(bks.includes(q)?q:bks[0])||j.no), U=(j.units||[]).filter(u=>!u.implicit);
+  const nC=U.filter(u=>u.kind==="container").length, nT=U.length-nC, vn=volCnt(j.truck), cnt=vn?vn+(j.mode==="sea"?" ตู้":" คัน"):[nT>1?nT+" คัน":"",nC>1?nC+" ตู้":""].filter(Boolean).join(" · ");
+  const L=(j.legs&&j.legs.length)?j.legs:[{mode:j.mode||"land",from:j.from,to:j.to}], route=L.length>1?L.map(l=>LEG_ICO[l.mode]+" "+LEG_TH[l.mode]).join(" → "):"";
+  const veh=cnt||(j.plate?`รถ ${esc(j.plate)}`:"");
+  return `<div class="tcard"><div class="lbl">TRACKING NUMBER</div><div class="no" data-raw>${esc(shown)}</div>
+    ${(()=>{ /* 17 ธ.ค. 2026: CS/Sales คุยกับลูกค้าด้วยเลข INV · เลข Job ใช้ภายใน (รวบหลาย INV) ไม่โชว์ลูกค้า · Booking สายเรือ (งานเรือ) เป็นเลขรอง
+                ไม่มี INV → ใช้ Booking สายเรือ → ไม่มีอีกค่อยใช้เลข Job */ const R=[];
+      if(invs.length>1) R.push(`<div><span>Invoice ในงานนี้ (${invs.length})</span><p>${invs.map(v=>`<i class="${v===shown?"on":""}" data-raw>${esc(v)}</i>`).join("")}</p></div>`);
+      if(bks.length&&(invs.length||bks.length>1)) R.push(`<div><span>Booking สายเรือ</span><b data-raw>${esc(bks.join(", "))}</b></div>`);
+      return R.length?`<div class="jinv">${R.join("")}</div>`:""; })()}
     <div class="leg"><div><div class="cc">${esc(j.fromCC)}</div><div class="city">${esc(L[0].from||j.from)}</div><div class="end">ต้นทาง</div></div>
-    <div><div class="bar" role="img" aria-label="ความคืบหน้ารวม ${j.progress}%"><i style="width:${Math.max(4,Math.min(100,j.progress))}%"></i></div><div class="truck">${esc(cnt)}<br>${route}</div></div>
-    <div><div class="cc">${esc(j.toCC)}</div><div class="city">${esc(L[L.length-1].to||j.to)}</div><div class="end">ปลายทาง</div></div></div></div>
-  ${U.map((u,i)=>{ const l=L[Math.min(u.leg||0,L.length-1)], kind=u.kind==="container"?"ตู้":"รถคันที่";
-    return `<details class="card ucard" ${i===0?"open":""}><summary><div class="uh"><b><span>${kind} ${i+1}/${U.length}</span> · <span data-raw>${esc(u.kind==="truck"&&u.plate?u.plate:u.label)}</span></b><span class="up">${u.progress}%</span></div>
-      <div class="ubar"><i style="width:${Math.max(3,Math.min(100,u.progress))}%"></i></div>
-      <div class="unote">${[u.size,u.kind==="container"&&u.plate?"รถ "+u.plate:""].filter(Boolean).map(esc).join(" · ")}${L.length>1?`<br><span>ตอนนี้:</span> ${LEG_ICO[l.mode]} ${esc(l.from)} → ${esc(l.to)}`:""}</div>
-      <div class="utog"><span class="c">ดูไทม์ไลน์ ▾</span><span class="o">ซ่อนไทม์ไลน์ ▴</span></div></summary>
-      ${(u.events||[]).length?`<ol class="tl">${u.events.map(e=>`<li><div class="at">${esc(e.at)}</div><div class="msg">${esc(e.msg)}</div></li>`).join("")}</ol>`:'<p class="empty">ยังไม่มีอัปเดต</p>'}</details>`; }).join("")}`;
-}
+    <div><div class="bar" role="img" aria-label="ความคืบหน้า ${j.progress}%"><i style="width:${Math.max(4,Math.min(100,j.progress))}%"></i></div><div class="truck">${j.progress}%${veh?`<br>${veh}`:""}${j.truck?`<br>${esc(j.truck)}`:""}${route?`<br>${route}`:""}</div></div>
+    <div><div class="cc">${esc(j.toCC)}</div><div class="city">${esc(L[L.length-1].to||j.to)}</div><div class="end">ปลายทาง</div></div></div></div>`; }
 /* สถานะเรื่องที่ลูกค้าแจ้งไว้ ในคำที่ลูกค้าเข้าใจ */
 const IS_TXT={"ใหม่":["ได้รับเรื่องแล้ว","new"],"กำลังดำเนินการ":["เจ้าหน้าที่กำลังดูแล","doing"],"เสร็จสิ้น":["ดำเนินการเรียบร้อย","done"]};
-function linkCard(){return `<form class="card" id="lf" novalidate><h2>เชื่อมบัญชีเพื่อดูงานทั้งหมด</h2>
-  <p class="note" style="margin-top:-6px">ทำครั้งเดียว งานของบริษัทจะขึ้นอัตโนมัติ ขอรหัสได้จากฝ่ายขาย</p>
-  <div class="row c2"><input class="field" name="customerCode" placeholder="รหัสลูกค้า" aria-label="รหัสลูกค้า"><input class="field" name="verifyCode" inputmode="numeric" placeholder="รหัสยืนยัน" aria-label="รหัสยืนยัน"></div>
-  <button class="btn red" type="submit" style="margin-top:14px">เชื่อมบัญชี</button></form>`;}
+/* 16 ธ.ค. 2026: เชิญเชื่อมบัญชีตอนเข้า (ลูกค้าที่ยังไม่เชื่อม · เปิดในแอป LINE) · มีรหัส → กรอกเอง · ไม่มี → ส่งคำขอให้ CS ส่งลิงก์ในแชท · "ไว้ทีหลัง" ย่อเหลือบรรทัดเดียว */
+function lkLater(v){ try{ if(v===undefined) return localStorage.getItem("ats_lk_later")==="1"; if(v) localStorage.setItem("ats_lk_later","1"); else localStorage.removeItem("ats_lk_later"); }catch(_){ return false; } }
+function linkCard(){
+  if(S.lkMode===undefined&&lkLater()) return `<p class="note" style="text-align:center;margin:-6px 0 0"><button type="button" class="lkopen" data-lkm="" style="background:none;border:0;padding:0;font:inherit;color:var(--red);text-decoration:underline;cursor:pointer">เชื่อมบัญชีบริษัท เพื่อรับแจ้งสถานะงานทาง LINE ›</button></p>`;
+  const m=S.lkMode||"";
+  return `<section class="card" id="lk"><h2>รับแจ้งสถานะงานทาง LINE</h2>
+  <p class="note" style="margin-top:-6px">เชื่อมบัญชี LINE กับบริษัทของคุณ ทำครั้งเดียว เห็นงานทั้งหมดของบริษัท และได้รับแจ้งเมื่อสถานะเปลี่ยน</p>
+  ${S.lkSent?`<div class="err" style="background:#DDF3E4;color:#14532D">ส่งคำขอแล้ว เจ้าหน้าที่ ATS จะส่งลิงก์เชื่อมบัญชีให้ทางแชทนี้ กดลิงก์ครั้งเดียวก็เสร็จ</div>`
+  :m==="code"?`<form id="lf" novalidate><div class="row c2"><input class="field" name="customerCode" placeholder="รหัสลูกค้า" aria-label="รหัสลูกค้า"><input class="field" name="verifyCode" inputmode="numeric" placeholder="รหัสยืนยัน" aria-label="รหัสยืนยัน"></div>
+    ${DEMO&&typeof MOCK!=="undefined"?`<p class="note" style="margin:8px 0 0">โหมดตัวอย่าง: รหัสลูกค้า <b data-raw>${esc(MOCK.customer.code)}</b> · รหัสยืนยัน <b data-raw>${esc(MOCK.customer.verify)}</b></p>`:""}
+    <button class="btn red" type="submit" style="margin-top:14px">เชื่อมบัญชี</button></form>`
+  :m==="req"?`<form id="lr" novalidate class="stack"><input class="field" name="company" placeholder="ชื่อบริษัท *" aria-label="ชื่อบริษัท"><input class="field" name="name" placeholder="ชื่อผู้ติดต่อ *" aria-label="ชื่อผู้ติดต่อ"><input class="field" name="phone" type="tel" inputmode="tel" placeholder="เบอร์โทร (ไม่บังคับ)" aria-label="เบอร์โทร">
+    <button class="btn red" type="submit">ส่งคำขอเชื่อมบัญชี</button></form>`
+  :`<div class="two-btn"><button type="button" class="btn red" data-lkm="code">มีรหัสลูกค้าแล้ว</button><button type="button" class="btn ghost" data-lkm="req">ไม่มีรหัส ขอเชื่อม</button></div>`}
+  <p class="note" style="text-align:center;margin:12px 0 0"><button type="button" id="lkx" style="background:none;border:0;padding:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer">${m?"ย้อนกลับ":"ไว้ทีหลัง"}</button></p></section>`; }
+
 
 /* ============ 2) QUOTATION ============ */
+// ลิงก์จากการ์ดบริการเลือกบริการไว้ให้: ?page=quote&svc=cross | sea | other (หรือชื่อบริการเต็ม) · 16 ธ.ค. 2026
+function quoteSvc(){ const v=String(new URLSearchParams(location.search).get("svc")||"").trim().toLowerCase(); if(!v) return "";
+  const K={cross:/cross|ข้ามแดน/i,sea:/sea|เรือ/i,air:/air|อากาศ/i,other:/อื่น/i}; const re=K[v]; return SERVICES.find(x=>re?re.test(x):x.toLowerCase()===v)||""; }
 function viewQuote(){
   if(S.done.quote) return okView("quote","ส่งคำขอแล้ว","ฝ่ายขายจะติดต่อกลับตามช่วงเวลาที่เลือก",S.done.quote);
+  const svc0=quoteSvc();
   render(`<div class="grid fb" style="margin-top:24px">
     <form id="qf" class="stack" novalidate>
       <h1 style="margin:0 0 4px;font-size:28px">แบบฟอร์มเพื่อขอใบเสนอราคา</h1>
       <div class="row c2"><input class="field" name="contact" placeholder="ชื่อผู้ติดต่อ" autocomplete="name" value="${esc(S.profile?.displayName||"")}" aria-label="ชื่อผู้ติดต่อ"><input class="field" name="company" placeholder="ชื่อบริษัท" autocomplete="organization" aria-label="ชื่อบริษัท"></div>
       <div class="row c2"><input class="field" name="phone" type="tel" placeholder="เบอร์ติดต่อกลับ" autocomplete="tel" aria-label="เบอร์ติดต่อกลับ"><input class="field" name="email" type="email" placeholder="E-MAIL" autocomplete="email" aria-label="อีเมล"></div>
-      <select class="field" name="service" aria-label="บริการที่สนใจ"><option value="">เลือกบริการที่ท่านสนใจ</option>${SERVICES.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("")}</select>
+      <select class="field" name="service" aria-label="บริการที่สนใจ"><option value="">เลือกบริการที่ท่านสนใจ</option>${SERVICES.map(s=>`<option value="${esc(s)}" ${s===svc0?"selected":""}>${esc(s)}</option>`).join("")}</select>
       <select class="field" name="callbackTime" aria-label="เวลาที่สะดวก"><option value="">เลือกเวลาที่ลูกค้าสะดวกติดต่อกลับ</option>${CALL_TIMES.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("")}</select>
       <textarea class="field" name="detail" placeholder="รายละเอียด (ต้นทาง-ปลายทาง)" aria-label="รายละเอียด"></textarea>
       <label class="check"><input type="checkbox" name="consent"><span>ยินยอมให้ ATS ใช้ข้อมูลนี้เพื่อจัดทำใบเสนอราคาและติดต่อกลับ ตาม${privacyLink()}</span></label>
@@ -894,6 +968,9 @@ function viewQuote(){
 function heroBlock(h,pill){return `<div class="hero"><div class="in"><div class="blk"><span>ATS ยินดีให้บริการ</span><img class="logo-dot" src="${LOGO}" alt="ATS"></div><h1>${h}</h1><span class="rp">${pill}</span></div></div>`;}
 function viewContact(){
   render(`${heroBlock("CONTACT CUSTOMER SERVICE","ติดต่อฝ่ายบริการลูกค้า")}
+  <section class="card" style="margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+    <div style="min-width:0;flex:1 1 260px"><b style="font-size:18px">สินค้าเสียหาย สูญหาย หรือไม่ครบ?</b><p class="note" style="margin:4px 0 0">แจ้งเคลมพร้อมแนบรูปและใบเคลม ทีม CS รับเรื่องและติดต่อกลับ</p></div>
+    <a class="btn red sm" href="#claim" id="toClaim" style="flex:0 0 auto">📦 แจ้งเคลมสินค้า</a></section>
   <div class="grid cgrid">
     <div class="staff">${STAFF.map(s=>`<div class="sc"><div class="top"><div class="av">${esc(s.nick)}</div><div><h3>คุณ${esc(s.nick)}</h3>
       <div class="telrow"><a class="tel" ${dialAttrs(s.ext,"คุณ"+s.nick)}>${ICON.phone} ${COMPANY.tel} ต่อ ${esc(s.ext)}</a></div></div></div>
@@ -931,7 +1008,7 @@ function viewFeedback(){
       <div><h2 style="margin:0;font-size:24px">ข้อเสนอแนะด้านบริการ</h2><p style="margin:4px 0 0">ทุกความคิดเห็นของท่านมีความสำคัญ เพื่อนำไปพัฒนาการให้บริการของ ATS ให้ดียิ่งขึ้น</p></div>
       <select class="field" name="topic" aria-label="หัวข้อ"><option value="">เลือกหัวข้อที่ต้องการให้ข้อเสนอแนะ</option>${FB_TOPICS.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("")}</select>
       <div class="row c2"><input class="field" name="name" placeholder="ชื่อผู้ติดต่อ (ไม่บังคับ)" aria-label="ชื่อผู้ติดต่อ" value="${esc(S.profile?.displayName||"")}">
-        ${S.jobs.length?`<select class="field" name="jobNo" aria-label="เลขที่ Job Booking"><option value="">เลขที่ Invoice</option>${S.jobs.flatMap(j=>(j.inv||[]).map(x=>`<option value="${esc(x)}">${esc(x)} / ${esc(j.no)}</option>`).concat(`<option value="${esc(j.no)}">${esc(j.no)}</option>`)).join("")}</select>`:`<input class="field" name="jobNo" placeholder="เลขที่ Invoice" aria-label="เลขที่ Invoice">`}</div>
+        ${S.jobs.length?`<select class="field" name="jobNo" aria-label="เลขที่ Invoice"><option value="">เลือกเลข Invoice</option>${S.jobs.flatMap(j=>(j.inv||[]).length?j.inv.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`):[`<option value="${esc(j.no)}">${esc((j.bk||[])[0]||j.no)} (ยังไม่มีเลข INV)</option>`]).join("")}<option value="__other">อื่นๆ · พิมพ์เลข INV เอง</option></select><div id="fbOther" hidden style="margin-top:12px">${invField("jobNoOther","",`placeholder="เลขที่ Invoice (ตัวเลขหลัง INV)" aria-label="เลขที่ Invoice"`).replace("field grey","field")}</div>`:invField("jobNo","",`placeholder="เลขที่ Invoice (ตัวเลขหลัง INV)" aria-label="เลขที่ Invoice"`).replace("field grey","field")}</div>
       <input class="field" name="phone" type="tel" placeholder="เบอร์ติดต่อกลับ (กรณีต้องการให้เจ้าหน้าที่ติดต่อกลับ)" aria-label="เบอร์ติดต่อกลับ">
       <textarea class="field" name="detail" placeholder="รายละเอียดข้อเสนอแนะ คำติชม หรือสิ่งที่อยากให้เราพัฒนาเพิ่มเติม..." aria-label="รายละเอียด"></textarea>
       <button class="btn gold" type="submit" style="background:var(--amber)">ส่งข้อเสนอแนะ</button>
@@ -939,7 +1016,8 @@ function viewFeedback(){
     ${infoCard("ขอขอบคุณที่ไว้วางใจให้เราดูแลการขนส่งของคุณ ข้อมูลทั้งหมดจะถูกส่งตรงถึงฝ่ายบริหารคุณภาพเพื่อปรับปรุงบริการอย่างต่อเนื่อง")}
   </div>`);
   bindCopy();
-  bindForm("#ff","feedback",f=>{ if(!f.topic) return "เลือกหัวข้อที่ต้องการให้ข้อเสนอแนะ"; if(String(f.detail||"").trim().length<5) return "พิมพ์รายละเอียดข้อเสนอแนะ"; });
+  { const sel=$("#ff select[name=jobNo]"), oth=$("#fbOther"); if(sel&&oth) sel.addEventListener("change",()=>{ oth.hidden=sel.value!=="__other"; if(!oth.hidden) oth.querySelector("input").focus(); }); }
+  bindForm("#ff","feedback",f=>{ if(f.jobNo==="__other") f.jobNo=f.jobNoOther||""; delete f.jobNoOther; if(f.jobNo) f.jobNo=fullRef(f.jobNo); if(!f.topic) return "เลือกหัวข้อที่ต้องการให้ข้อเสนอแนะ"; if(String(f.detail||"").trim().length<5) return "พิมพ์รายละเอียดข้อเสนอแนะ"; });
 }
 
 /* ============ 5) REPORT AN ISSUE ============ */
@@ -950,7 +1028,7 @@ function viewIssue(){
   render(`<div class="tk">
   <div class="ihead">${titlePill("แจ้งปัญหาการขนส่ง",true)}<a class="xbtn" href="#track" aria-label="ปิด">${ICON.x||"&times;"}</a></div>
   <form id="isf" class="iform" novalidate>
-    <label>เลขที่ INVOICE<input class="field grey" name="jobNo" value="${esc(pre)}" placeholder="เลขที่ INVOICE" autocomplete="off" style="font-weight:700"></label>
+    <label>เลขที่ INVOICE${invField("jobNo",pre,`placeholder="ตัวเลขหลัง INV" style="font-weight:700"`)}</label>
     <label>หัวข้อปัญหาที่พบ<select class="field" name="category"><option value="">เลือกประเภทปัญหาการขนส่ง</option>${CATS.map(c=>`<option value="${esc(c.t)}">${esc(c.t)}</option>`).join("")}</select></label>
     <label>เบอร์ติดต่อกลับ<input class="field" name="phone" type="tel" autocomplete="tel" placeholder="กรอกเบอร์โทรศัพท์เพื่อให้เจ้าหน้าที่ติดต่อกลับ"></label>
     <label>รายละเอียดเพิ่มเติม<textarea class="field" name="detail" placeholder="ระบุรายละเอียดปัญหาที่ต้องการแจ้ง..."></textarea></label>
@@ -958,7 +1036,7 @@ function viewIssue(){
   </form></div>`);
   S.preJob="";
   bindForm("#isf","issue",f=>{
-    if(!f.jobNo.trim()) return "กรอกเลขที่ INVOICE";
+    if(!f.jobNo.trim()) return "กรอกเลขที่ INVOICE"; f.jobNo=fullRef(f.jobNo);
     if(!f.category) return "เลือกหัวข้อปัญหาที่พบ";
     if(!f.phone.trim()) return "กรอกเบอร์ติดต่อกลับ";
     f.name=S.profile?.displayName||S.customer?.customerName||(S.web?"ลูกค้า (เว็บไซต์)":"ลูกค้า LINE");
@@ -966,8 +1044,8 @@ function viewIssue(){
 }
 function drawPhotos(){
   $("#photos").innerHTML=S.photos.map((p,i)=>`<div class="ph"><img src="${p.data}" alt="รูปที่ ${i+1}"><button type="button" data-i="${i}" aria-label="ลบรูปที่ ${i+1}">×</button></div>`).join("")+
-    (S.photos.length<3?`<button type="button" class="add" id="addp">${ICON.cam}เพิ่มรูปภาพ</button>`:"");
-  $("#pc").textContent=S.photos.length+" / 3 รูป";
+    (S.photos.length<(S.photoMax||3)?`<button type="button" class="add" id="addp">${ICON.cam}เพิ่มรูปภาพ${S.photoMax>3?"<small>เลือกได้หลายรูป</small>":""}</button>`:"");
+  $("#pc").textContent=S.photoMax>3?S.photos.length+" รูป":S.photos.length+" / 3 รูป";
   $("#addp")?.addEventListener("click",()=>$("#pf").click());
   document.querySelectorAll(".ph button").forEach(b=>b.addEventListener("click",()=>{S.photos.splice(+b.dataset.i,1);drawPhotos();}));
 }
@@ -975,6 +1053,86 @@ function drawPhotos(){
 function shrink(file){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height));const c=document.createElement("canvas");
   c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);ok({data:c.toDataURL("image/jpeg",0.75)});};
   img.onerror=no;img.src=URL.createObjectURL(file);});}
+
+/* ============ 7) แจ้งเคลมสินค้า (16 ธ.ค. 2026 · ตามแบบที่ทีมผู้ใช้ทำใน Google Sites "ระบบเคลมสินค้า (Product Claim Form)")
+   เปิดจากริชเมสเสจ "แจ้งเคลมสินค้า" (?page=claim) · ช่อง 1–6 บังคับทั้งหมด · ใบเคลม 1 ไฟล์ (≤10 MB) + รูปสินค้าเสียหายสูงสุด 8 รูป ============ */
+const TH_MONTH=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+const CLAIM_UNITS=["ชิ้น","กล่อง","ลัง","แพ็ค","พาเลท","ถุง","ม้วน","ชุด"];
+const CLAIM_DOC_MAX=10*1024*1024, CLAIM_DOC_OK=/\.(pdf|docx?|jpe?g|png)$/i;
+function viewClaim(){
+  if(S.done.claim) return okView("claim","รับเรื่องเคลมสินค้าแล้ว","เจ้าหน้าที่ฝ่ายบริการลูกค้าจะตรวจสอบหลักฐานและติดต่อกลับโดยเร็ว",S.done.claim);
+  const pre=S.preJob||new URLSearchParams(location.search).get("inv")||((S.job&&((S.job.inv||[])[0]||S.job.no))||""), now=new Date(), y=now.getFullYear()+543;
+  const sel=(name,opts,v,lab)=>`<label class="cls"><span>${lab}</span><select class="field" name="${name}">${opts.map(o=>`<option value="${o[0]}" ${String(o[0])===String(v)?"selected":""}>${o[1]}</option>`).join("")}</select></label>`;
+  const box=(n,t,body,extra)=>`<section class="clc"><h3><b>${n}</b>${t} <i>*</i>${extra||""}</h3>${body}</section>`;
+  render(`<div class="cl">
+  <div class="clh"><div class="clp"><img src="${LOGO}" alt="ATS"><h1>เคลมสินค้า</h1></div><p>กรุณากรอกข้อมูลให้ครบถ้วนและแนบหลักฐานเพื่อความรวดเร็วในการตรวจสอบ</p></div>
+  <form id="clf" novalidate><div class="clg"><div class="clcol">
+    ${box(1,"เลข INVOICE",invField("jobNo",pre,`placeholder="ตัวเลขหลัง INV" style="font-weight:600"`))}
+    ${box(2,"จำนวนสินค้า",`<div class="clq"><input class="field" name="qty" inputmode="decimal" placeholder="ระบุจำนวน เช่น 1" autocomplete="off"><select class="field" name="unit">${CLAIM_UNITS.map(u=>`<option>${u}</option>`).join("")}</select></div>`)}
+    ${box(3,"วันที่เกิดเหตุการณ์",`<div class="cld">${sel("d",Array.from({length:31},(_,i)=>[i+1,i+1]),now.getDate(),"วัน")}${sel("m",TH_MONTH.map((m,i)=>[i+1,m]),now.getMonth()+1,"เดือน")}${sel("y",[y,y-1].map(v=>[v,v]),y,"ปี (พ.ศ.)")}</div>`)}
+    ${box(4,"รายละเอียด",`<textarea class="field" name="detail" maxlength="2000" placeholder="ระบุอาการชำรุดเสียหายที่พบ..."></textarea>`)}
+  </div><div class="clcol">
+    ${box(5,"ใบเคลมสินค้า",`<button type="button" class="cldrop" id="cdoc"><span class="clico">📄</span><b id="cdn">คลิกเพื่อเลือกไฟล์ใบเคลมสินค้า</b><small>รองรับ PDF, DOC, DOCX, JPG, PNG (ไม่เกิน 10MB)</small></button><input type="file" id="cdf" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" hidden>`,`<em>อัปโหลดเอกสาร</em>`)}
+    ${box(6,"รูปสินค้าเสียหาย",`<div class="photos" id="photos"></div><input type="file" id="pf" accept="image/jpeg,image/png,image/webp" multiple hidden><p class="note" style="margin:10px 0 0">* สามารถอัปโหลดรูปภาพสินค้าที่เสียหายได้สูงสุด 8 รูป (JPG, PNG, WEBP)</p>`,`<em id="pc">0 รูป</em>`)}
+  </div></div>
+  <div class="clbtn"><button type="button" class="btn ghost" id="clr">ล้างข้อมูลฟอร์ม</button><button class="btn red" type="submit">ส่งข้อมูลเคลมสินค้า</button></div>
+  <p class="note" style="text-align:center;margin-top:12px">ข้อมูลและรูปภาพใช้เพื่อตรวจสอบเรื่องเคลมเท่านั้น ตาม${privacyLink()}</p>
+  </form></div>`);
+  S.preJob=""; S.photos=S.photos||[]; S.photoMax=8; S.claimDoc=S.claimDoc||null; drawPhotos();
+  const docName=()=>{ $("#cdn").textContent=S.claimDoc?"📎 "+S.claimDoc.name:"คลิกเพื่อเลือกไฟล์ใบเคลมสินค้า"; $("#cdoc").classList.toggle("on",!!S.claimDoc); };
+  docName(); $("#cdoc").onclick=()=>$("#cdf").click();
+  $("#cdf").addEventListener("change",async e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) return;
+    if(!CLAIM_DOC_OK.test(f.name)) return showErr($("#clf"),"ใบเคลมต้องเป็นไฟล์ PDF, DOC, DOCX, JPG หรือ PNG");
+    if(f.size>CLAIM_DOC_MAX) return showErr($("#clf"),"ไฟล์ใบเคลมใหญ่เกิน 10MB");
+    const data=await new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=no; r.readAsDataURL(f); });
+    S.claimDoc={name:f.name,data}; docName(); });
+  $("#pf").addEventListener("change",async e=>{ for(const f of [...e.target.files].slice(0,8-S.photos.length)){ try{ S.photos.push(await shrink(f)); }catch(_){} } e.target.value=""; drawPhotos(); });
+  const form=$("#clf");
+  $("#clr").onclick=()=>{ S.photos=[]; S.claimDoc=null; viewClaim(); };
+  form.addEventListener("submit",e=>{ e.preventDefault();
+    const f=Object.fromEntries(new FormData(form)), q=String(f.qty||"").trim();
+    const err=!String(f.jobNo||"").trim()?"กรอกเลข INVOICE":!(+q>0)?"ระบุจำนวนสินค้าเป็นตัวเลข":!String(f.detail||"").trim()?"กรอกรายละเอียดความเสียหาย":!S.claimDoc?"แนบไฟล์ใบเคลมสินค้า":!S.photos.length?"แนบรูปสินค้าเสียหายอย่างน้อย 1 รูป":"";
+    if(err) return showErr(form,err);
+    const when=`${f.d} ${TH_MONTH[f.m-1]} ${f.y}`;
+    const payload={jobNo:fullRef(f.jobNo),category:"เคลมสินค้า",chips:[],phone:"",consent:true,
+      name:S.profile?.displayName||S.customer?.customerName||(S.web?"ลูกค้า (เว็บไซต์)":"ลูกค้า LINE"),
+      detail:`จำนวนสินค้า: ${q} ${f.unit}\nวันที่เกิดเหตุการณ์: ${when}\n\n${String(f.detail).trim()}`,photos:S.photos.map(x=>x.data),doc:S.claimDoc};
+    busy(form.querySelector("button[type=submit]"),async()=>{ try{ const r=await api("issue",payload); S.photos=[]; S.claimDoc=null; S.done.claim=r.ref; viewClaim(); scrollTo(0,0); }catch(err){ showErr(form,err.message); } });
+  });
+}
+
+/* ============ 8) แบบประเมินหลังจบงาน (16 ธ.ค. 2026 · เปิดจากริชเมสเสจ ?page=rate&inv=…)
+   หน้าตาตามแบบที่ทีมผู้ใช้ปรับใน Google Sites "Service Feedback Preview" · ประเมินได้ครั้งเดียวต่องาน ============ */
+const RATE_LB={5:"ดีที่สุด",4:"ดีมาก",3:"ปานกลาง",2:"พอใช้",1:"ปรับปรุง"};
+function viewRate(){
+  const qs=new URLSearchParams(location.search), pre=S.rateInv||qs.get("inv")||((S.job&&((S.job.inv||[])[0]||S.job.no))||"");
+  /* 17 ธ.ค. 2026: คนที่เชื่อม LINE แล้ว ไม่ต้องกรอกเลข INV · เลือกงานที่จบแล้วและยังไม่ประเมินล่าสุดให้อัตโนมัติ · ไม่เชื่อม = กรอกเอง */
+  const rref=j=>(j.inv||[])[0]||j.no, isR=j=>!!(j.rated||(S.mockRated&&S.mockRated[j.no]));
+  const rdone=S.linked?S.jobs.filter(j=>j.progress>=100).slice().reverse():[];
+  let rpick=""; if(rdone.length){ const pj=pre&&rdone.find(j=>j.no===fullRef(pre)||(j.inv||[]).includes(fullRef(pre)));
+    rpick=pj?rref(pj):pre?"__other":rref(rdone.find(j=>!isR(j))||rdone[0]); }
+  const rsel=rdone.map(j=>{ const v=rref(j); return `<option value="${esc(v)}"${v===rpick?" selected":""}>${esc((j.inv||[]).length?v:((j.bk||[])[0]||v))}${(j.inv||[]).length?"":" (ยังไม่มีเลข INV)"}${isR(j)?" · ประเมินแล้ว":""}</option>`; }).join("");
+  const head=`<div class="rvh"><div class="rvr"><img src="${LOGO}" alt="ATS"><h1>ประเมินความพึงพอใจการให้บริการ</h1></div><p>🧡 เพื่อนำไปปรับปรุงการให้บริการค่ะ</p></div>`;
+  if(S.done.rate){ const d=S.done.rate; render(`<div class="rv">${head}<div class="rvb"><div class="rvok"><div class="rvst" aria-label="${d.n} ดาว">${"★".repeat(d.n)}</div><h2>ขอบคุณสำหรับการประเมินค่ะ</h2>
+      <p class="note">${d.already?"งานนี้ได้รับการประเมินแล้ว · ":""}${esc(d.no)} · คะแนน ${RATE_LB[d.n]} (${d.n})</p><a class="btn red" href="#track" onclick="S.done.rate=null">กลับหน้า Tracking</a></div></div></div>`); return; }
+  render(`<div class="rv">${head}<form class="rvb" id="rvf" novalidate>
+    ${rsel?`<label class="rvl" for="rvs">งานที่ประเมิน <i>*</i></label><select class="field" id="rvs" name="jobNo" style="font-weight:600">${rsel}<option value="__other">อื่นๆ · พิมพ์เลข INV เอง</option></select>
+    <div id="rvo" ${rpick==="__other"?"":"hidden"} style="margin-top:12px">${invField("jobNoOther",rpick==="__other"?pre:"",`id="rvi" placeholder="ตัวเลขหลัง INV" style="font-weight:600"`)}</div>`
+    :`<label class="rvl" for="rvi">เลข INVOICE <i>*</i></label>${invField("jobNo",pre,`id="rvi" placeholder="ตัวเลขหลัง INV" style="font-weight:600"`)}`}
+    <p class="rvl" style="margin-top:20px">คุณพึงพอใจกับการให้บริการในครั้งนี้ระดับใด? <i>*</i></p>
+    <div role="radiogroup" aria-label="ระดับความพึงพอใจ">${[5,4,3,2,1].map(n=>`<label class="rvo"><input type="radio" name="rating" value="${n}"><span class="rvd"></span><span class="rvst" aria-hidden="true">${"★".repeat(n)}</span><span>${RATE_LB[n]} (${n})</span></label>`).join("")}</div>
+    <textarea class="field rvc" name="detail" maxlength="1000" placeholder="รายละเอียดข้อเสนอแนะ" aria-label="รายละเอียดข้อเสนอแนะ (ไม่บังคับ)"></textarea>
+    <button class="btn red rvs" type="submit">Submit</button>
+    <p class="rvf">บริษัท อัลเทอร์เนทีฟ ทรัคกิ้ง โซลูชั่น จำกัด (ATS)</p></form></div>`);
+  { const sel=$("#rvs"), oth=$("#rvo"); if(sel&&oth) sel.addEventListener("change",()=>{ oth.hidden=sel.value!=="__other"; if(!oth.hidden) oth.querySelector("input").focus(); }); }
+  const form=$("#rvf");
+  form.addEventListener("submit",e=>{ e.preventDefault(); const f=Object.fromEntries(new FormData(form)); if(f.jobNo==="__other") f.jobNo=f.jobNoOther||""; delete f.jobNoOther;
+    const err=!String(f.jobNo||"").trim()?"กรอกเลข INVOICE":!f.rating?"เลือกระดับความพึงพอใจก่อนกด Submit":"";
+    if(err) return showErr(form,err);
+    busy(form.querySelector("button[type=submit]"),async()=>{ try{ const r=await api("rate",{jobNo:fullRef(f.jobNo),rating:+f.rating,detail:String(f.detail||"").trim()});
+      { const rj=S.jobs.find(j=>j.no===fullRef(f.jobNo)||(j.inv||[]).includes(fullRef(f.jobNo))); if(rj) rj.rated=true; }
+      S.rateInv=""; S.done.rate={n:r.rated,no:r.no||fullRef(f.jobNo),already:!!r.already}; viewRate(); scrollTo(0,0); }catch(x){ showErr(form,x.message); } }); });
+}
 
 /* ============ 6) CONTACT SALE ============ */
 function viewSale(){
